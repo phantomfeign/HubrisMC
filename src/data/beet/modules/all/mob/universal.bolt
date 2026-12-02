@@ -130,6 +130,7 @@ function bswt:mob/universal/route:
     #prevent trial goons from being modified
     as @s[tag=bswt.trialChamberSpawn] run return run effect give @s minecraft:glowing 2 0 true
     MOBS = [
+        "horse",
         "zombie",
         "husk",
         "drowned",

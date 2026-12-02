@@ -6,7 +6,6 @@ item_tag minecraft:enchantable/sharp_weapon {
         "#minecraft:axes"
     ]
 }
-
 item_tag minecraft:enchantable/melee_weapon {
     "replace": true,
     "values": [        
@@ -16,7 +15,6 @@ item_tag minecraft:enchantable/melee_weapon {
         "#minecraft:enchantable/mace"
     ]
 }
-
 item_tag minecraft:enchantable/weapon {
     "replace": true,
     "values": [        
@@ -45,14 +43,19 @@ item_tag bswt:enchantable/ranged_weapon {
         "#minecraft:enchantable/bow"
     ]
 }
-
+item_tag bswt:enchantable/wind_burst {
+    "values": [
+        "minecraft:mace",
+        "minecraft:bow",
+        "minecraft:crossbow"
+    ]
+}
 enchantment_tag bswt:exclusive_set/bounding {
     "values": [        
         "bswt:bounding",
         "minecraft:feather_falling"
     ]
 }
-
 enchantment_tag bswt:exclusive_set/crossbow_type {
     "values": [        
         "minecraft:power",
@@ -60,15 +63,14 @@ enchantment_tag bswt:exclusive_set/crossbow_type {
         "bswt:overload"
     ]
 }
-
-enchantment_tag bswt:exclusive_set/knockback {
+enchantment_tag bswt:exclusive_set/force {
     "values": [        
         "minecraft:knockback",
-        "minecraft:flame",
+        "minecraft:wind_burst",
+        "bswt:shadowbolt",
         "bswt:hooking"
     ]
 }
-
 enchantment_tag bswt:exclusive_set/multishot {
     "values": [        
         "minecraft:multishot",
@@ -76,7 +78,6 @@ enchantment_tag bswt:exclusive_set/multishot {
         "bswt:overload"
     ]
 }
-
 enchantment_tag bswt:exclusive_set/riptide {
     "values": [
         "minecraft:loyalty",
@@ -84,11 +85,11 @@ enchantment_tag bswt:exclusive_set/riptide {
         "bswt:viper"
     ]
 }
-
 enchantment_tag minecraft:curse {
     "replace": true,
     "values": [        
-      "bswt:bow_mechanics",
+        "bswt:bow_mechanics",
+        "bswt:short_draw",
         "bswt:hefty",
         "bswt:hooking"
     ]
@@ -97,7 +98,7 @@ enchantment_tag minecraft:curse {
 enchantment_tag minecraft:exclusive_set/mining {
     "replace": true,
     "values": [        
-      "minecraft:fortune",
+        "minecraft:fortune",
         "minecraft:silk_touch",
         "minecraft:fire_aspect"
     ]
@@ -106,14 +107,15 @@ enchantment_tag minecraft:exclusive_set/mining {
 enchantment_tag minecraft:exclusive_set/leg {
     "replace": true,
     "values": [        
-      "minecraft:depth_strider",
+        "minecraft:depth_strider",
         "minecraft:swift_sneak"
     ]
 }
 
 enchantment_tag minecraft:exclusive_set/damage {
     "replace": true,
-    "values": [        
+    "values": [
+        "#bswt:exclusive_set/status",
         "minecraft:sharpness",
         "bswt:cleaving",
         "bswt:giant_slayer",

@@ -1,0 +1,14 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "minecraft:rose_gold"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "minecraft:rose_gold"
+			}
+		]
+	}
+}

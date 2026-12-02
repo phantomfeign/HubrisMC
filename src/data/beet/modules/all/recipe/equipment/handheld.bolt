@@ -116,13 +116,13 @@ def build_components(_base_tier, _item_type):
         # spear reach
         if _item_type == "spear":
             _components["minecraft:lore"].append(
-                {"text": "1-4.5→", "color": "green", "italic": false}
+                {"text": "+1→", "color": "green", "italic": false}
             )
             _components["minecraft:attack_range"] = {
                 "min_reach": 1.0,
-                "max_reach": 4.5,
-                "min_creative_reach": 2.0,
-                "max_creative_reach": 6.5,
+                "max_reach": 4.0,
+                "min_creative_reach": 0,
+                "max_creative_reach": 0,
                 "hitbox_margin": 0.125,
                 "mob_factor": 0.5,
             }

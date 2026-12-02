@@ -1,0 +1,74 @@
+enchantment bswt:short_draw {
+    "anvil_cost": 0,
+    "description": {
+        "translate": "enchantment.bswt.short_draw"
+    },
+    "effects": {
+        "minecraft:projectile_spawned": [
+            {
+                "effect": {
+                    "type": "run_function",
+                    "function": "bswt:enchantment/short_draw/call"
+                }
+            }
+        ]
+    },
+    "max_cost": {
+        "base": 0,
+        "per_level_above_first": 0
+    },
+    "max_level": 1,
+    "min_cost": {
+        "base": 0,
+        "per_level_above_first": 0
+    },
+    "slots": [
+        "mainhand"
+    ],
+    "supported_items": "#minecraft:enchantable/bow",
+    "weight": 10
+}
+
+function bswt:enchantment/short_draw/call:
+    # get initial velocity
+    for i, axis in enumerate(["X", "Y", "Z"]):
+        execute store result score f"#projectile{axis}" bswt.Math run data get entity @s Motion[i] 1000
+
+    # boost by 1.5x (150%)
+    scoreboard players set #150 bswt.Math 150
+    scoreboard players set #100 bswt.Math 100
+    for axis in ["X", "Y", "Z"]:
+        scoreboard players operation f"#projectile{axis}" bswt.Math *= #150 bswt.Math
+        scoreboard players operation f"#projectile{axis}" bswt.Math /= #100 bswt.Math
+
+    # calculate squared speed (X^2 + Y^2 + Z^2)
+    scoreboard players set #speedSq bswt.Math 0
+    for axis in ["X", "Y", "Z"]:
+        scoreboard players operation f"#sq{axis}" bswt.Math = f"#projectile{axis}" bswt.Math
+        scoreboard players operation f"#sq{axis}" bswt.Math *= f"#projectile{axis}" bswt.Math
+        scoreboard players operation #speedSq bswt.Math += f"#sq{axis}" bswt.Math
+
+    # 60% of normal bow max (3.0 * 0.6 = 1.8 -> 1800 scaled -> 1800^2 = 3240000)
+    # If speedSq > 3240000, scale down proportionally
+    execute if score #speedSq bswt.Math matches 3240001.. run function bswt:enchantment/short_draw/cap
+
+    # write velocity back
+    for i, axis in enumerate(["X", "Y", "Z"]):
+        execute store result entity @s Motion[i] double 0.001 run scoreboard players get f"#projectile{axis}" bswt.Math
+
+function bswt:enchantment/short_draw/cap:
+    # Integer square root of #speedSq using Newton's method
+    scoreboard players set #speed bswt.Math 1800
+    scoreboard players set #2 bswt.Math 2
+
+    for _ in range(5):
+        scoreboard players operation #temp bswt.Math = #speedSq bswt.Math
+        scoreboard players operation #temp bswt.Math /= #speed bswt.Math
+        scoreboard players operation #speed bswt.Math += #temp bswt.Math
+        scoreboard players operation #speed bswt.Math /= #2 bswt.Math
+
+    # Scale each axis by (1800 / #speed)
+    scoreboard players set #cap bswt.Math 1800
+    for axis in ["X", "Y", "Z"]:
+        scoreboard players operation f"#projectile{axis}" bswt.Math *= #cap bswt.Math
+        scoreboard players operation f"#projectile{axis}" bswt.Math /= #speed bswt.Math

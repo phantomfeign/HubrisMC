@@ -1,0 +1,48 @@
+{
+	"parent": "block/orientable_with_bottom",
+	"textures": {
+		"stone_top": "minecraft:block/stone_top",
+		"stone_side": "minecraft:block/stone",
+        "particle": "#stone_side"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"down": {
+					"texture": "#stone_top",
+					"cullface": "down"
+				},
+				"up": {
+					"texture": "#stone_top",
+					"cullface": "up"
+				},
+				"north": {
+					"texture": "#stone_side",
+					"cullface": "north"
+				},
+				"south": {
+					"texture": "#stone_side",
+					"cullface": "south"
+				},
+				"west": {
+					"texture": "#stone_side",
+					"cullface": "west"
+				},
+				"east": {
+					"texture": "#stone_side",
+					"cullface": "east"
+				}
+			}
+		}
+	]
+}

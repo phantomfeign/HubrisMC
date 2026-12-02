@@ -3,9 +3,9 @@ enchantment bswt:bow_mechanics {
 		"translate": "enchantment.bswt.bow_mechanics"
 	},
 	"supported_items": [
-        "minecraft:bow",
-        "minecraft:crossbow"
-        ],
+		"minecraft:bow",
+		"minecraft:crossbow"
+	],
 	"weight": 1,
 	"max_level": 1,
 	"min_cost": {
@@ -18,7 +18,7 @@ enchantment bswt:bow_mechanics {
 	},
 	"anvil_cost": 0,
 	"slots": [
-		"mainhand"
+		"hand"
 	],
 	"effects": {
 		"minecraft:projectile_spawned": [
@@ -45,9 +45,9 @@ block_tag bswt:flammable_torches {
 
 function bswt:enchantment/bow_mechanics/ignite:
     tag @s add FlintArrow
+    on origin unless items entity @s weapon.offhand minecraft:flint_and_steel unless block ~ ~ ~ #bswt:flammable_torches unless block ~ ~1 ~ #bswt:flammable_torches run return fail
     on origin:
-		unless items entity @s weapon.offhand minecraft:flint_and_steel unless block ~ ~ ~ #bswt:flammable_torches unless block ~ ~1 ~ #bswt:flammable_torches run return fail
-        function utility:damage_item/call {heal:0,dmg:1,hand_slot:SelectedItem,damaged_slot:weapon.mainhand}
+	    function utility:damage_item/call {heal:0,dmg:1,hand_slot:SelectedItem,damaged_slot:weapon.mainhand}
         playsound minecraft:item.flintandsteel.use player @a
     as @s run data modify entity @s Fire set value 1000
     particle minecraft:flame ^ ^ ^ 0 0 0 0.2 3

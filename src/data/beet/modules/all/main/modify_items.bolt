@@ -1,4 +1,5 @@
 from beet import ItemTag
+
 STACK = [
     "snowball",
     "egg",
@@ -6,6 +7,7 @@ STACK = [
     "blue_egg",
     "milk_bucket"
 ]
+
 REPLACE = [
     "fire_charge",
     "breeze_rod",
@@ -15,92 +17,88 @@ REPLACE = [
     "tropical_fish",
     "honey_bottle",
 ]
-ctx.data.item_tags["main:modify_items/stack_list"] = ItemTag ({
-    "values": (STACK)
+
+SLOTS = ["container.*", "weapon.offhand"]
+
+ctx.data.item_tags["main:modify_items/stack_list"] = ItemTag({
+    "values": STACK
 })
-ctx.data.item_tags["main:modify_items/replace_list"] = ItemTag ({
-    "values": (REPLACE)
+
+ctx.data.item_tags["main:modify_items/replace_list"] = ItemTag({
+    "values": REPLACE
 })
 
 function main:modify_items/process/replace:
-    for entry in ["fire_charge","breeze_rod","blaze_rod","tropical_fish"]:
-        item=f"{entry}[!custom_data={{adjusted_item:1b}}]"
-        replacement=f"bswt:misc/{entry}"
-        if items entity @s container.* (item):
-            loot give @s loot (replacement)
-            clear @s (item) 1
-    for entry in ["brown_mushroom","red_mushroom","honey_bottle"]:
-        item=f"{entry}[!custom_data={{adjusted_item:1b}}]"
-        replacement=f"bswt:food/{entry}"
-        if items entity @s container.* (item):
-            loot give @s loot (replacement)
-            clear @s (item) 1
+    for entry in ["fire_charge", "breeze_rod", "blaze_rod", "tropical_fish"]:
+        item = f"{entry}[!custom_data={{adjusted_item:1b}}]"
+        replacement = f"bswt:misc/{entry}"
+        for slot in SLOTS:
+            if items entity @s (slot) (item):
+                loot give @s loot (replacement)
+                clear @s (item) 1
+
+    for entry in ["brown_mushroom", "red_mushroom", "honey_bottle"]:
+        item = f"{entry}[!custom_data={{adjusted_item:1b}}]"
+        replacement = f"bswt:food/{entry}"
+        for slot in SLOTS:
+            if items entity @s (slot) (item):
+                loot give @s loot (replacement)
+                clear @s (item) 1
+
     #retrigger
-    if items entity @s container.* #main:modify_items/replace_list[!custom_data={adjusted_item:1b}] run function main:modify_items/process/replace
+    for slot in SLOTS:
+        if items entity @s (slot) #main:modify_items/replace_list[!custom_data={adjusted_item:1b}] run function main:modify_items/process/replace
+
+function main:modify_items/process/stack:
+    for entry in STACK:
+        item = f"{entry}[!max_stack_size=64]"
+        replacement = f"{entry}[max_stack_size=64]"
+        for slot in SLOTS:
+            if items entity @s (slot) (item):
+                give @s (replacement)
+                clear @s (item) 1
+
+    #retrigger
+    for slot in SLOTS:
+        if items entity @s (slot) #main:modify_items/stack_list[!max_stack_size=64] run function main:modify_items/process/stack
 
 advancement main:modify_items/check {
     "parent": "temp:root",
-	"criteria": {
-		"inventory_changed": {
-			"trigger": "minecraft:inventory_changed",
-			"conditions": {}
-		}
-	},
-	"rewards": {
-		"function": "main:modify_items/check"
-	}
+    "criteria": {
+        "inventory_changed": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {}
+        }
+    },
+    "rewards": {
+        "function": "main:modify_items/check"
+    }
 }
 
 function main:modify_items/check:
     advancement revoke @s only main:modify_items/check
-    execute if entity @s[tag=bswt.modifyingItems] run return fail
+    if entity @s[tag=bswt.modifyingItems] run return fail
     tag @s add bswt.modifyingItems
 
-    if items entity @s container.* #main:modify_items/replace_list[!custom_data={adjusted_item:1b}] run function main:modify_items/process/replace
-
-    if items entity @s container.* #main:modify_items/stack_list run function main:modify_items/process/stack
-
-    if items entity @s container.* minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] run function main:modify_items/process/water
-
-    if items entity @s container.* minecraft:arrow[minecraft:equippable={slot:"saddle"}] run function main:modify_items/process/arrow
+    for slot in SLOTS:
+        if items entity @s (slot) #main:modify_items/replace_list[!custom_data={adjusted_item:1b}] run function main:modify_items/process/replace
+        if items entity @s (slot) #main:modify_items/stack_list[!max_stack_size=64] run function main:modify_items/process/stack
+        if items entity @s (slot) minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] run function main:modify_items/process/water
+        if items entity @s (slot) minecraft:arrow[minecraft:equippable={slot:"saddle"}] run function main:modify_items/process/arrow
 
     tag @s remove bswt.modifyingItems
 
 function main:modify_items/process/water:
     #water
-    if items entity @s container.* minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] run give @s minecraft:potion[max_stack_size=64,minecraft:custom_name={"text":"Vial of Water","italic":false},potion_contents={potion:"minecraft:water"}]
-    
-    if items entity @s container.* minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] run clear @s minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] 1
+    for slot in SLOTS:
+        if items entity @s (slot) minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64]:
+            give @s minecraft:potion[max_stack_size=64,minecraft:custom_name={"text":"Vial of Water","italic":false},potion_contents={potion:"minecraft:water"}]
+            clear @s minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] 1
+            return run function main:modify_items/process/water
 
 function main:modify_items/process/arrow:
-    if items entity @s container.* minecraft:arrow[minecraft:equippable={slot:"saddle"}] run give @s minecraft:arrow
-    if items entity @s container.* minecraft:arrow[minecraft:equippable={slot:"saddle"}] run clear @s minecraft:arrow[minecraft:equippable={slot:"saddle"}] 1
-
-    if items entity @s container.* minecraft:arrow[minecraft:equippable={slot:"saddle"}] run return run function main:modify_items/process/arrow
-
-advancement main:modify_items/process/stack/snowball {
-	"parent": "temp:root",
-	"criteria": {
-		"get": {
-			"trigger": "minecraft:inventory_changed",
-			"conditions": {
-				"items": [
-					{
-						"items": "minecraft:snowball",
-						"components": {
-							"minecraft:max_stack_size": 16
-						}
-					}
-				]
-			}
-		}
-	},
-	"rewards": {
-		"function": "main:modify_items/process/stack/snowball"
-	}
-}
-
-function main:modify_items/process/stack/snowball:
-    advancement revoke @s only main:modify_items/process/stack/snowball
-    clear @s minecraft:snowball[!max_stack_size=64] 1
-    give @s minecraft:snowball[max_stack_size=64]
+    for slot in SLOTS:
+        if items entity @s (slot) minecraft:arrow[minecraft:equippable={slot:"saddle"}]:
+            give @s minecraft:arrow
+            clear @s minecraft:arrow[minecraft:equippable={slot:"saddle"}] 1
+            return run function main:modify_items/process/arrow

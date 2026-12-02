@@ -35,6 +35,115 @@ recipe bswt:equipment/crafted/ranged/bundle_arrows {
 		}
 	}
 }
+recipe bswt:equipment/crafted/ranged/bow {
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:stick",
+    "~": [
+            "minecraft:string",
+            "minecraft:zombie_spawn_egg"
+        ]
+  },
+  "pattern": [
+    " #~",
+    "# ~",
+    " #~"
+  ],
+  "result": {
+    "id": "minecraft:bow",
+        "components": {
+        "minecraft:max_damage": 250,
+	      "minecraft:item_name": {
+				"text": "Longbow",
+				"color": "white",
+				"italic": false          
+				},
+      "minecraft:repairable":{
+        "items": [
+          "stick"
+        ]
+      },
+			"enchantments":{
+				"bswt:bow_mechanics": 1
+			},
+			"enchantment_glint_override": false
+        }
+    }
+}
+recipe bswt:equipment/crafted/ranged/shortbow {
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:stick",
+    "~": [
+            "minecraft:string",
+            "minecraft:zombie_spawn_egg"
+        ]
+  },
+  "pattern": [
+    "##",
+    "#~",
+  ],
+  "result": {
+    "id": "minecraft:bow",
+        "components": {
+        "minecraft:max_damage": 250,
+	      "minecraft:item_name": {
+				"text": "Shortbow",
+				"color": "white",
+				"italic": false          
+				},
+	  "minecraft:item_model":"bswt_texture:shortbow",
+      "minecraft:repairable":{
+        "items": [
+          "stick"
+        ]
+      },
+			"enchantments":{
+				"bswt:bow_mechanics": 1,
+				"bswt:short_draw": 1
+			},
+			"enchantment_glint_override": false
+        }
+    }
+}
+recipe bswt:equipment/crafted/ranged/wood_crossbow {
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "minecraft:stick",
+    "~": [
+            "minecraft:string",
+            "minecraft:zombie_spawn_egg"
+        ]
+  },
+  "pattern": [
+    "###",
+    "~~~",
+    " # "
+  ],
+  "result": {
+    "id": "minecraft:crossbow",
+        "components": {
+        "minecraft:max_damage": 250,
+	      "minecraft:item_name": {
+				"text": "Wooden Crossbow",
+				"color": "white",
+				"italic": false          
+				},
+      "minecraft:repairable":{
+        "items": [
+          "stick"
+        ]
+      },
+			"enchantments":{
+				"bswt:bow_mechanics": 1
+			},
+			"enchantment_glint_override": false
+        }
+    }
+}
 recipe bswt:equipment/crafted/ranged/iron_crossbow {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
@@ -60,6 +169,7 @@ recipe bswt:equipment/crafted/ranged/iron_crossbow {
 				"color": "white",
 				"italic": false          
 				},
+	  "minecraft:item_model":"bswt_texture:iron_crossbow",
       "minecraft:repairable":{
         "items": [
           "iron_ingot"
@@ -98,7 +208,7 @@ recipe bswt:equipment/crafted/ranged/gilded_crossbow {
 				"color": "white",
 				"italic": false          
 				},
-        "minecraft:item_model":"bswt_texture:gilded_crossbow",
+	  "minecraft:item_model":"bswt_texture:gilded_crossbow",
       "minecraft:repairable":{
         "items": [
           "gold_ingot"

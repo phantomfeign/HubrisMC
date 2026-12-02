@@ -1423,7 +1423,7 @@ enchantment knockback {
 		"mainhand"
 	],
 	"supported_items": "#bswt:enchantable/knockback",
-	"exclusive_set": "#bswt:exclusive_set/knockback",
+	"exclusive_set": "#bswt:exclusive_set/force",
 	"weight": 2
 }
 enchantment flame {
@@ -1457,39 +1457,7 @@ enchantment flame {
 		"minecraft:bow",
 		"minecraft:crossbow"
 	],
-	"exclusive_set": "#bswt:exclusive_set/knockback",
 	"weight": 2
-}
-enchantment power {
-  "anvil_cost": 0,
-  "description": {
-    "translate": "enchantment.minecraft.power"
-  },
-  "effects": {
-    "minecraft:projectile_spawned": [
-      {
-        "effect": {
-          "type": "run_function",
-          "function": "bswt:enchantment/sharpshooter/call"
-        }
-      }
-    ]
-  },
-  "max_cost": {
-    "base": 0,
-    "per_level_above_first": 0
-  },
-  "max_level": 1,
-  "min_cost": {
-    "base": 0,
-    "per_level_above_first": 0
-  },
-  "slots": [
-    "mainhand"
-  ],
-  "supported_items": "#minecraft:enchantable/crossbow",
-  "exclusive_set": "#bswt:exclusive_set/crossbow_type",
-  "weight": 10
 }
 enchantment quick_charge {
 	"anvil_cost": 2,

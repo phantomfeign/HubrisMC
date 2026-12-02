@@ -190,7 +190,7 @@ recipe bswt:block/blast_furnace {
     "id": "minecraft:blast_furnace"
   }
 }
-recipe bswt:rail {
+recipe bswt:block/rail {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"#": "minecraft:stick",
@@ -206,7 +206,7 @@ recipe bswt:rail {
 		"id": "minecraft:rail"
 	}
 }
-recipe bswt:powered_rail {
+recipe bswt:block/powered_rail {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"#": "minecraft:rail",
@@ -223,7 +223,7 @@ recipe bswt:powered_rail {
 		"id": "minecraft:powered_rail"
 	}
 }
-recipe bswt:detector_rail {
+recipe bswt:block/detector_rail {
 	"type": "minecraft:crafting_shapeless",
 	"ingredients": [
 		"minecraft:redstone",
@@ -236,7 +236,7 @@ recipe bswt:detector_rail {
 		"id": "minecraft:detector_rail"
 	}
 }
-recipe bswt:activator_rail {
+recipe bswt:block/activator_rail {
 	"type": "minecraft:crafting_shapeless",
 	"ingredients": [
 		"minecraft:redstone",
@@ -247,5 +247,17 @@ recipe bswt:activator_rail {
 	"result": {
 		"count": 2,
 		"id": "minecraft:activator_rail"
+	}
+}
+recipe bswt:block/gravel {
+	"type": "minecraft:crafting_shapeless",
+	"category": "equipment",
+	"group": "gravel",
+	"ingredients": [
+		"minecraft:dirt",
+		"minecraft:flint"
+	],
+	"result": {
+		"id": "minecraft:gravel"
 	}
 }

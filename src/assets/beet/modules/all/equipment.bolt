@@ -1,0 +1,102 @@
+from typing import ClassVar
+from beet import JsonFile, NamespaceFile, Model
+
+class Equipment(JsonFile, NamespaceFile):
+    scope: ClassVar[tuple[str, ...]] = ("equipment",)
+    extension: ClassVar[str] = ".json"
+
+colors = [
+    "white", "orange", "magenta", "light_blue",
+    "yellow", "lime", "pink", "gray",
+    "light_gray", "cyan", "purple", "blue",
+    "brown", "green", "red", "black"
+]
+
+# generate equipment files for all 16 colors + leather_bundle for default
+bundle_variants = ["leather"] + colors
+
+for variant in bundle_variants:
+    ctx.assets[f"minecraft:{variant}_bundle"] = Equipment({
+        "layers": {
+            "humanoid": [
+                {
+                    "texture": f"minecraft:{variant}_bundle"
+                }
+            ]
+        }
+    })
+# generate sprite models and item definitions for crossbows
+for crossbow in [
+    "iron_crossbow",
+    "gilded_crossbow",
+    "chambered_crossbow"
+]:
+    for state in [
+        "_standby",
+        "_pulling_0",
+        "_pulling_1",
+        "_pulling_2",
+        "_arrow",
+        "_firework"
+    ]:
+        ctx.assets[f"bswt_texture:item/{crossbow}{state}"] = Model({
+            "parent": "minecraft:item/crossbow",
+            "textures": {
+                "layer0": f"bswt_texture:item/{crossbow}{state}"
+            }
+        })
+
+    ctx.assets.extra[f"assets/bswt_texture/items/{crossbow}.json"] = JsonFile({
+        "model": {
+            "type": "minecraft:select",
+            "cases": [
+                {
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": f"bswt_texture:item/{crossbow}_arrow"
+                    },
+                    "when": "arrow"
+                },
+                {
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": f"bswt_texture:item/{crossbow}_firework"
+                    },
+                    "when": "rocket"
+                }
+            ],
+            "fallback": {
+                "type": "minecraft:condition",
+                "on_false": {
+                    "type": "minecraft:model",
+                    "model": f"bswt_texture:item/{crossbow}_standby"
+                },
+                "on_true": {
+                    "type": "minecraft:range_dispatch",
+                    "entries": [
+                        {
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": f"bswt_texture:item/{crossbow}_pulling_1"
+                            },
+                            "threshold": 0.58
+                        },
+                        {
+                            "model": {
+                                "type": "minecraft:model",
+                                "model": f"bswt_texture:item/{crossbow}_pulling_2"
+                            },
+                            "threshold": 1
+                        }
+                    ],
+                    "fallback": {
+                        "type": "minecraft:model",
+                        "model": f"bswt_texture:item/{crossbow}_pulling_0"
+                    },
+                    "property": "minecraft:crossbow/pull"
+                },
+                "property": "minecraft:using_item"
+            },
+            "property": "minecraft:charge_type"
+        }
+    })

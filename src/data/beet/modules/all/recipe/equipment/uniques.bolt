@@ -91,12 +91,11 @@ recipe bswt:uniques/hadal_trident {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
-		"#": "minecraft:prismarine_shard",
+		"#": "minecraft:heart_of_the_sea",
 		"X": "minecraft:iron_ingot",
-		"E": "minecraft:emerald"
 	},
 	"pattern": [
-		"#E#",
+		"X#X",
 		" X ",
 		" X "
 	],

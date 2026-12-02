@@ -34,12 +34,17 @@
 				},
 				{
 					"type": "minecraft:item",
-					"name": "minecraft:beetroot_soup",
+					"name": "minecraft:poisonous_potato",
 					"weight": 12,
 					"functions": [
 						{
 							"function": "minecraft:set_components",
 							"components": {
+								"minecraft:item_name": {
+									"text": "Goulash",
+									"italic": false
+								},
+								"minecraft:item_model": "minecraft:rabbit_stew",
 								"minecraft:lore": [
 									{
 										"text": "❤❤❤❤",
@@ -47,12 +52,12 @@
 										"italic": false
 									},
 									{
-										"text": "A gentle warmth slowly settles",
+										"text": "A burst of energy and a soothing warmth",
 										"color": "gray",
 										"italic": false
 									},
 									{
-										"text": "in as you indulge yourself.",
+										"text": "courses steadily within as you indulge yourself.",
 										"color": "gray",
 										"italic": false
 									}
@@ -65,8 +70,21 @@
 											"effects": [
 												{
 													"id": "minecraft:regeneration",
+													"amplifier": 1,
+													"duration": 200,
+													"show_particles": false
+												},
+												{
+													"id": "minecraft:speed",
 													"amplifier": 0,
-													"duration": 400
+													"duration": 1200,
+													"show_particles": false
+												},
+												{
+													"id": "minecraft:jump_boost",
+													"amplifier": 0,
+													"duration": 1200,
+													"show_particles": false
 												}
 											]
 										}

@@ -14,7 +14,9 @@ TIERS=[
         [
             "percussive_firestarter"
         ],
-        []
+        [
+            "bswt:block/gravel"
+        ]
     ),
     (
         "primative","stick",
@@ -168,8 +170,9 @@ BASIC = [
     {"item": "netherite_scrap", "recipe": "bswt:material/netherite_ingot"},
     {"item": "lapis_lazuli", "recipe": "bswt:material/upgrade_smithing_template"},
     {"item": "arrow", "recipe": ["bswt:equipment/crafted/ranged/arrow", "bswt:equipment/crafted/ranged/bundle_arrows"]},
-    {"item": "phantom_membrane" ,"recipe": "bswt:misc_equipment/elytra"}
-
+    {"item": "string", "recipe": ["bswt:equipment/crafted/ranged/bow", "bswt:equipment/crafted/ranged/shortbow", "bswt:equipment/crafted/ranged/wood_crossbow"]},
+    {"item": "phantom_membrane" ,"recipe": "bswt:misc_equipment/elytra"},
+    {"item": "heart_of_the_sea", "recipe": "bswt:uniques/hadal_trident"}
 ]
 recipe_list = []
 
