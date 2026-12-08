@@ -11,7 +11,7 @@
 							"function": "minecraft:set_count"
 						}
 					],
-					"value": "bswt:generic/rough_diamond"
+					"value": "hbrs:generic/rough_diamond"
 				},
 				{
 					"type": "minecraft:item",
@@ -44,7 +44,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/iron/iron_pickaxe",
+					"value": "hbrs:equipment/iron/iron_pickaxe",
 					"weight": 1,
 					"functions": [
 						{
@@ -87,7 +87,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/iron/iron_shovel",
+					"value": "hbrs:equipment/iron/iron_shovel",
 					"weight": 1,
 					"functions": [
 						{

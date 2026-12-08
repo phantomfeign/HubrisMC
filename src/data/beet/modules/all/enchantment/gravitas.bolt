@@ -1,14 +1,14 @@
-enchantment bswt:gravitas {
+enchantment hbrs:gravitas {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.gravitas",
+		"translate": "enchantment.hbrs.gravitas",
 		"fallback": "Gravitas"
 	},
 	"effects": {
 		"minecraft:attributes": [
 			{
 				"attribute": "minecraft:gravity",
-				"id": "bswt:gravitas",
+				"id": "hbrs:gravitas",
 				"amount": 0.2,
 				"operation": "add_value"
 			}

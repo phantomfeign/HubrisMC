@@ -6,7 +6,7 @@
 			{
         "model": {
 				"type": "minecraft:model",
-				"model": "bswt_texture:item/netherite_helmet"
+				"model": "hbrs:item/netherite_helmet"
 				},
 				"when": [
 				"head"

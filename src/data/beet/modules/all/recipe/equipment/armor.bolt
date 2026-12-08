@@ -53,8 +53,8 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
                 "text": f"{CUSTOM_NAMES[_base_tier]} {_armor_type.capitalize()}",
                 "color": "aqua",
             },
-            "minecraft:item_model": f"bswt_texture:bronze_{_armor_type}",
-            "minecraft:max_damage": TIERS[4]["durability"],
+            "minecraft:item_model": f"hbrs:bronze_{_armor_type}",
+            "minecraft:max_damage": TIERS["diamond"]["durability"],
             "minecraft:tooltip_display": {"hidden_components": ["minecraft:attribute_modifiers"]},
             "minecraft:equippable": {
                 "slot": _slot,
@@ -63,14 +63,14 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
             "minecraft:attribute_modifiers": [
                 {
                     "type": "minecraft:attack_damage",
-                    "id": f"bswt:bronze_{_armor_type}",
+                    "id": f"hbrs:bronze_{_armor_type}",
                     "amount": 2,
                     "operation": "add_value",
                     "slot": _slot,
                 },
                 {
                     "type": "minecraft:max_health",
-                    "id": f"bswt:bronze_{_armor_type}",
+                    "id": f"hbrs:bronze_{_armor_type}",
                     "amount": -2,
                     "operation": "add_value",
                     "slot": _slot,
@@ -104,7 +104,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
         "minecraft:attribute_modifiers": [
             {
                 "type": "minecraft:armor",
-                "id": f"bswt:{_base_tier}_{_armor_type}",
+                "id": f"hbrs:{_base_tier}_{_armor_type}",
                 "amount": _armor_points,
                 "operation": "add_value",
                 "slot": _slot,
@@ -121,14 +121,14 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
 
     # custom model and worn texture for rose gold
     if _base_tier == "rose_gold":
-        _components["minecraft:item_model"] = f"bswt_texture:rose_gold_{_armor_type}"
+        _components["minecraft:item_model"] = f"hbrs:rose_gold_{_armor_type}"
         _components["minecraft:equippable"] = {
             "slot": _slot,
             "equip_sound": f"minecraft:item.armor.equip_{_config['sound']}",
             "asset_id": "minecraft:rose_gold"
         }
         _components["minecraft:custom_data"] = {
-            "bswt.rose_gold": true
+            "hbrs.rose_gold": true
         }
         _components["minecraft:lore"].extend([
             {
@@ -156,7 +156,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     if _base_tier == "golden":
         _components["minecraft:attribute_modifiers"].append({
             "type": "minecraft:burning_time",
-            "id": f"bswt:golden_{_armor_type}_burn_time",
+            "id": f"hbrs:golden_{_armor_type}_burn_time",
             "amount": -0.125,
             "operation": "add_multiplied_base",
             "slot": _slot,
@@ -171,7 +171,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     if _base_tier == "diamond":
         _components["minecraft:attribute_modifiers"].append({
             "type": "minecraft:movement_speed",
-            "id": f"bswt:diamond_{_armor_type}",
+            "id": f"hbrs:diamond_{_armor_type}",
             "amount": 0.003,
             "operation": "add_value",
             "slot": _slot,
@@ -186,7 +186,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     if _base_tier == "netherite":
         _components["minecraft:attribute_modifiers"].append({
             "type": "minecraft:movement_speed",
-            "id": f"bswt:netherite_{_armor_type}_slow",
+            "id": f"hbrs:netherite_{_armor_type}_slow",
             "amount": -0.005,
             "operation": "add_value",
             "slot": _slot,
@@ -221,8 +221,8 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
                 "text": f"{CUSTOM_NAMES[_base_tier]} {_armor_type.capitalize()}",
                 "color": "aqua",
             },
-            "minecraft:item_model": f"bswt_texture:bronze_{_armor_type}",
-            "minecraft:max_damage": TIERS[4]["durability"],
+            "minecraft:item_model": f"hbrs:bronze_{_armor_type}",
+            "minecraft:max_damage": TIERS["diamond"]["durability"],
             "minecraft:tooltip_display": {"hidden_components": ["minecraft:attribute_modifiers"]},
             "minecraft:equippable": {
                 "slot": _slot,
@@ -231,14 +231,14 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
             "minecraft:attribute_modifiers": [
                 {
                     "type": "minecraft:attack_damage",
-                    "id": f"bswt:bronze_{_armor_type}",
+                    "id": f"hbrs:bronze_{_armor_type}",
                     "amount": 2,
                     "operation": "add_value",
                     "slot": _slot,
                 },
                 {
                     "type": "minecraft:max_health",
-                    "id": f"bswt:bronze_{_armor_type}",
+                    "id": f"hbrs:bronze_{_armor_type}",
                     "amount": -2,
                     "operation": "add_value",
                     "slot": _slot,
@@ -272,7 +272,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
         "minecraft:attribute_modifiers": [
             {
                 "type": "minecraft:armor",
-                "id": f"bswt:{_base_tier}_{_armor_type}",
+                "id": f"hbrs:{_base_tier}_{_armor_type}",
                 "amount": _armor_points,
                 "operation": "add_value",
                 "slot": _slot,
@@ -289,14 +289,14 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
 
     # custom model and worn texture for rose gold
     if _base_tier == "rose_gold":
-        _components["minecraft:item_model"] = f"bswt_texture:rose_gold_{_armor_type}"
+        _components["minecraft:item_model"] = f"hbrs:rose_gold_{_armor_type}"
         _components["minecraft:equippable"] = {
             "slot": _slot,
             "equip_sound": f"minecraft:item.armor.equip_{_config['sound']}",
             "asset_id": "minecraft:rose_gold"
         }
         _components["minecraft:custom_data"] = {
-            "bswt.rose_gold": true
+            "hbrs.rose_gold": true
         }
         _components["minecraft:lore"].extend([
             {
@@ -324,7 +324,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     if _base_tier == "golden":
         _components["minecraft:attribute_modifiers"].append({
             "type": "minecraft:burning_time",
-            "id": f"bswt:golden_{_armor_type}_burn_time",
+            "id": f"hbrs:golden_{_armor_type}_burn_time",
             "amount": -0.125,
             "operation": "add_multiplied_base",
             "slot": _slot,
@@ -339,7 +339,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     if _base_tier == "diamond":
         _components["minecraft:attribute_modifiers"].append({
             "type": "minecraft:movement_speed",
-            "id": f"bswt:diamond_{_armor_type}",
+            "id": f"hbrs:diamond_{_armor_type}",
             "amount": 0.003,
             "operation": "add_value",
             "slot": _slot,
@@ -354,7 +354,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     if _base_tier == "netherite":
         _components["minecraft:attribute_modifiers"].append({
             "type": "minecraft:movement_speed",
-            "id": f"bswt:netherite_{_armor_type}_slow",
+            "id": f"hbrs:netherite_{_armor_type}_slow",
             "amount": -0.005,
             "operation": "add_value",
             "slot": _slot,
@@ -383,7 +383,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
 
 
 def add_crafted_armor(_base_tier, _config, _armor_type, _slot):
-    ctx.data.recipes[f"bswt:equipment/crafted/{_base_tier}/{_armor_type}"] = Recipe({
+    ctx.data.recipes[f"hbrs:equipment/crafted/{_base_tier}/{_armor_type}"] = Recipe({
         "type": "minecraft:crafting_shaped",
         "category": "equipment",
         "pattern": EQUIPMENT_PATTERNS_LOOKUP[_armor_type]["pattern"],
@@ -399,7 +399,7 @@ def add_crafted_armor(_base_tier, _config, _armor_type, _slot):
 
 def add_smithed_armor(_base_tier, _config, _armor_type, _slot):
     _base_material = _config.get("base", "golden")
-    ctx.data.recipes[f"bswt:equipment/smithed/{_base_tier}/{_armor_type}"] = Recipe({
+    ctx.data.recipes[f"hbrs:equipment/smithed/{_base_tier}/{_armor_type}"] = Recipe({
         "type": "minecraft:smithing_transform",
         "addition": f"minecraft:{_config['item']}",
         "base": f"minecraft:{_base_material}_{_armor_type}",

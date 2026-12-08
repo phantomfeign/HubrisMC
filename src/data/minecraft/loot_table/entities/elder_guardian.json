@@ -71,7 +71,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/shard",
+					"value": "hbrs:generic/shard",
 					"functions": [
 						{
 							"function": "minecraft:set_count",

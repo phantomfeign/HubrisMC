@@ -20,7 +20,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/beetroot"
+					"value": "hbrs:food/beetroot"
 				}
 			],
 			

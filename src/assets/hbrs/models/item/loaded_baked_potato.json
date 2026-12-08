@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hbrs:item/loaded_baked_potato"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "bswt_texture:item/bronze_nugget"
+    "model": "hbrs:item/bronze_nugget"
   }
 }

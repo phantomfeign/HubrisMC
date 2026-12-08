@@ -1,6 +1,6 @@
 function main:weapon/scythe/harvest/call:
-    unless score @s bswt.cd.Harvest matches 0 run return fail
-    scoreboard players set @s bswt.cd.Harvest 1
+    unless score @s hbrs.cd.Harvest matches 0 run return fail
+    scoreboard players set @s hbrs.cd.Harvest 1
     at @s rotated ~ 0 anchored feet run particle minecraft:sweep_attack ^ ^0.2 ^1.5
     for i in [1.5,0.8,0.5]:
         playsound minecraft:item.spear.lunge_1 player @a ~ ~ ~ 3 (i)

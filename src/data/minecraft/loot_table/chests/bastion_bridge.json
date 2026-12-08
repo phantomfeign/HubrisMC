@@ -196,7 +196,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/adamantine_upgrade"
+					"value": "hbrs:generic/adamantine_upgrade"
 				}
 			],
 			"rolls": 1

@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/ranged/iron_crossbow",
+					"value": "hbrs:equipment/ranged/iron_crossbow",
 					"weight": 5
 				},
 				{
@@ -39,7 +39,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/carrot",
+					"value": "hbrs:food/carrot",
 					"functions": [
 						{
 							"count": {
@@ -54,7 +54,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/potato",
+					"value": "hbrs:food/potato",
 					"functions": [
 						{
 							"count": {

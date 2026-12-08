@@ -7,8 +7,8 @@ trial_spawner trial_chamber/melee/husk/normal {
       "data": {
         "entity": {
           "id": "minecraft:husk",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -77,8 +77,8 @@ trial_spawner trial_chamber/melee/husk/ominous {
       "data": {
         "entity": {
           "id": "minecraft:husk",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -141,8 +141,8 @@ trial_spawner trial_chamber/melee/spider/normal {
       "data": {
         "entity": {
           "id": "minecraft:spider",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -195,8 +195,8 @@ trial_spawner trial_chamber/melee/spider/ominous {
       "data": {
         "entity": {
           "id": "minecraft:spider",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -240,8 +240,8 @@ trial_spawner trial_chamber/melee/zombie/normal{
       "data": {
         "entity": {
           "id": "minecraft:zombie",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -298,8 +298,8 @@ trial_spawner trial_chamber/melee/zombie/ominous {
       "data": {
         "entity": {
           "id": "minecraft:zombie",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -351,8 +351,8 @@ trial_spawner trial_chamber/small_melee/cave_spider/normal {
       "data": {
         "entity": {
           "id": "minecraft:cave_spider",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -409,8 +409,8 @@ trial_spawner trial_chamber/small_melee/cave_spider/ominous {
       "data": {
         "entity": {
           "id": "minecraft:cave_spider",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -458,8 +458,8 @@ trial_spawner trial_chamber/small_melee/baby_zombie/normal{
       "data": {
         "entity": {
           "id": "minecraft:zombie",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -516,8 +516,8 @@ trial_spawner trial_chamber/small_melee/baby_zombie/ominous {
       "data": {
         "entity": {
           "id": "minecraft:zombie",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -569,8 +569,8 @@ trial_spawner trial_chamber/ranged/poison_skeleton/normal{
       "data": {
         "entity": {
           "id": "minecraft:bogged",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -611,8 +611,8 @@ trial_spawner trial_chamber/ranged/poison_skeleton/ominous {
       "data": {
         "entity": {
           "id": "minecraft:bogged",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -647,8 +647,8 @@ trial_spawner trial_chamber/ranged/stray/normal{
       "data": {
         "entity": {
           "id": "minecraft:stray",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -689,8 +689,8 @@ trial_spawner trial_chamber/ranged/stray/ominous {
       "data": {
         "entity": {
           "id": "minecraft:stray",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -725,8 +725,8 @@ trial_spawner trial_chamber/ranged/skeleton/normal{
       "data": {
         "entity": {
           "id": "minecraft:skeleton",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -767,8 +767,8 @@ trial_spawner trial_chamber/ranged/skeleton/ominous {
       "data": {
         "entity": {
           "id": "minecraft:skeleton",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -804,8 +804,8 @@ trial_spawner trial_chamber/slow_ranged/poison_skeleton/normal{
       "data": {
         "entity": {
           "id": "minecraft:bogged",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -846,8 +846,8 @@ trial_spawner trial_chamber/slow_ranged/poison_skeleton/ominous {
       "data": {
         "entity": {
           "id": "minecraft:bogged",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -882,8 +882,8 @@ trial_spawner trial_chamber/slow_ranged/skeleton/normal{
       "data": {
         "entity": {
           "id": "minecraft:skeleton",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -924,8 +924,8 @@ trial_spawner trial_chamber/slow_ranged/skeleton/ominous {
       "data": {
         "entity": {
           "id": "minecraft:skeleton",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -960,8 +960,8 @@ trial_spawner trial_chamber/slow_ranged/stray/normal{
       "data": {
         "entity": {
           "id": "minecraft:stray",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1002,8 +1002,8 @@ trial_spawner trial_chamber/slow_ranged/stray/ominous {
       "data": {
         "entity": {
           "id": "minecraft:stray",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1039,8 +1039,8 @@ trial_spawner trial_chamber/small_melee/silverfish/normal {
       "data": {
         "entity": {
           "id": "minecraft:silverfish",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1074,8 +1074,8 @@ trial_spawner trial_chamber/small_melee/silverfish/ominous {
       "data": {
         "entity": {
           "id": "minecraft:silverfish",
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1100,8 +1100,8 @@ trial_spawner trial_chamber/small_melee/slime/normal {
         "entity": {
           "id": "minecraft:slime",
           "Size": 2,
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1136,8 +1136,8 @@ trial_spawner trial_chamber/small_melee/slime/ominous {
         "entity": {
           "id": "minecraft:slime",
           "Size": 2,
-          "DeathLootTable": "bswt:empty",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "DeathLootTable": "hbrs:empty",
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1162,7 +1162,7 @@ trial_spawner trial_chamber/breeze/breeze/normal {
       "data": {
         "entity": {
           "id": "minecraft:breeze",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",
@@ -1198,7 +1198,7 @@ trial_spawner trial_chamber/breeze/breeze/ominous {
       "data": {
         "entity": {
           "id": "minecraft:breeze",
-          "Tags": ["bswt.trialChamberSpawn"],
+          "Tags": ["hbrs.trialChamberSpawn"],
           "active_effects": [
             {
               "id": "minecraft:glowing",

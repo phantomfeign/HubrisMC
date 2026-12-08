@@ -9,7 +9,7 @@ for crop_name, crop in CROPS.items():
     crop_block, seed_item = crop.values()
 
     ADVANCEMENT_PATH = "temp:crop_3x3/" + crop_name + "_place"
-    FUNCTION_PATH = "bswt:main/crop_3x3/" + crop_name + "_place"
+    FUNCTION_PATH = "hbrs:main/crop_3x3/" + crop_name + "_place"
     advancement ADVANCEMENT_PATH {
         "parent": "temp:root",
         "criteria": {
@@ -48,5 +48,5 @@ for crop_name, crop in CROPS.items():
         execute if block ~ ~ ~ farmland if block ~ ~1 ~ air run function (FUNCTION_PATH + "/plant")
 
     function (FUNCTION_PATH + "/plant"):
-        execute store success score #planted bswt.Math run clear @s seed_item 1
-        execute if score #planted bswt.Math matches 1 run setblock ~ ~1 ~ crop_block
+        execute store success score #planted hbrs.Math run clear @s seed_item 1
+        execute if score #planted hbrs.Math matches 1 run setblock ~ ~1 ~ crop_block

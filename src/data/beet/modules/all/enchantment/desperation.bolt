@@ -7,7 +7,7 @@ enchantment bane_of_arthropods {
 			{
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/desperation/tick"
+					"function": "hbrs:enchantment/desperation/tick"
 				}
 			}
 		],
@@ -19,13 +19,13 @@ enchantment bane_of_arthropods {
 						"condition": "minecraft:entity_properties",
 						"entity": "this",
 						"predicate": {
-							"minecraft:entity_type": "#bswt:nonliving_entity"
+							"minecraft:entity_type": "#hbrs:nonliving_entity"
 						}
 					}
 				},
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/desperation/heal"
+					"function": "hbrs:enchantment/desperation/heal"
 				},
 				"enchanted": "attacker",
 				"affected": "attacker"
@@ -49,17 +49,17 @@ enchantment bane_of_arthropods {
 	"exclusive_set": "#minecraft:exclusive_set/damage",
 	"weight": 10
 }
-function bswt:enchantment/desperation/tick:
-    attribute @s minecraft:attack_speed modifier remove bswt:desperation
-    execute as @s[scores={bswt.playerHealth=11..}] run return fail 
+function hbrs:enchantment/desperation/tick:
+    attribute @s minecraft:attack_speed modifier remove hbrs:desperation
+    execute as @s[scores={hbrs.playerHealth=11..}] run return fail 
     for i in range(5):
         max_hp = 10 - (i * 2)
         min_hp = max_hp - 1
         modifier_value = round(0.2 + (i * 0.2), 1)
         
-        if score @s bswt.playerHealth matches f"{min_hp}..{max_hp}" run return run attribute @s minecraft:attack_speed modifier add bswt:desperation f"{modifier_value}" add_value
+        if score @s hbrs.playerHealth matches f"{min_hp}..{max_hp}" run return run attribute @s minecraft:attack_speed modifier add hbrs:desperation f"{modifier_value}" add_value
 
-function bswt:enchantment/desperation/heal:
-    execute as @s[scores={bswt.playerHealth=11..}] if predicate bswt:chance/25 run return run effect give @s minecraft:regeneration 2 1 true
-    execute as @s[scores={bswt.playerHealth=5..10}] if predicate bswt:chance/50 run return run effect give @s minecraft:regeneration 2 1 true
-    execute as @s[scores={bswt.playerHealth=..5}] run return run effect give @s minecraft:regeneration 2 1 true
+function hbrs:enchantment/desperation/heal:
+    execute as @s[scores={hbrs.playerHealth=11..}] if predicate hbrs:chance/25 run return run effect give @s minecraft:regeneration 2 1 true
+    execute as @s[scores={hbrs.playerHealth=5..10}] if predicate hbrs:chance/50 run return run effect give @s minecraft:regeneration 2 1 true
+    execute as @s[scores={hbrs.playerHealth=..5}] run return run effect give @s minecraft:regeneration 2 1 true

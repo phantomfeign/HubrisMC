@@ -31,7 +31,7 @@ ctx.data.item_tags["main:modify_items/replace_list"] = ItemTag({
 function main:modify_items/process/replace:
     for entry in ["fire_charge", "breeze_rod", "blaze_rod", "tropical_fish"]:
         item = f"{entry}[!custom_data={{adjusted_item:1b}}]"
-        replacement = f"bswt:misc/{entry}"
+        replacement = f"hbrs:misc/{entry}"
         for slot in SLOTS:
             if items entity @s (slot) (item):
                 loot give @s loot (replacement)
@@ -39,7 +39,7 @@ function main:modify_items/process/replace:
 
     for entry in ["brown_mushroom", "red_mushroom", "honey_bottle"]:
         item = f"{entry}[!custom_data={{adjusted_item:1b}}]"
-        replacement = f"bswt:food/{entry}"
+        replacement = f"hbrs:food/{entry}"
         for slot in SLOTS:
             if items entity @s (slot) (item):
                 loot give @s loot (replacement)
@@ -77,8 +77,8 @@ advancement main:modify_items/check {
 
 function main:modify_items/check:
     advancement revoke @s only main:modify_items/check
-    if entity @s[tag=bswt.modifyingItems] run return fail
-    tag @s add bswt.modifyingItems
+    if entity @s[tag=hbrs.modifyingItems] run return fail
+    tag @s add hbrs.modifyingItems
 
     for slot in SLOTS:
         if items entity @s (slot) #main:modify_items/replace_list[!custom_data={adjusted_item:1b}] run function main:modify_items/process/replace
@@ -86,7 +86,7 @@ function main:modify_items/check:
         if items entity @s (slot) minecraft:potion[potion_contents={potion:"minecraft:water"},!max_stack_size=64] run function main:modify_items/process/water
         if items entity @s (slot) minecraft:arrow[minecraft:equippable={slot:"saddle"}] run function main:modify_items/process/arrow
 
-    tag @s remove bswt.modifyingItems
+    tag @s remove hbrs.modifyingItems
 
 function main:modify_items/process/water:
     #water

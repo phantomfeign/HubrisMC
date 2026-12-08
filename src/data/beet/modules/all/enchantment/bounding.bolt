@@ -1,10 +1,10 @@
-enchantment bswt:bounding {
+enchantment hbrs:bounding {
 	"description": {
-		"translate": "enchantment.bswt.bounding",
+		"translate": "enchantment.hbrs.bounding",
 		"fallback": "Bounding"
 	},
 	"supported_items": "#minecraft:enchantable/foot_armor",
-	"exclusive_set": "#bswt:exclusive_set/bounding",
+	"exclusive_set": "#hbrs:exclusive_set/bounding",
 	"weight": 2,
 	"max_level": 1,
 	"max_cost": {
@@ -47,7 +47,7 @@ enchantment bswt:bounding {
 			{
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/bounding/check"
+					"function": "hbrs:enchantment/bounding/check"
 				}
 			},
 			{
@@ -94,7 +94,7 @@ enchantment bswt:bounding {
 						},
 						{
 							"type": "minecraft:run_function",
-							"function": "bswt:enchantment/bounding/double_jump"
+							"function": "hbrs:enchantment/bounding/double_jump"
 						}
 					]
 				}
@@ -102,31 +102,31 @@ enchantment bswt:bounding {
 		]
 	}
 }
-function bswt:enchantment/bounding/check:
-    if predicate bswt:flag/on_ground:
+function hbrs:enchantment/bounding/check:
+    if predicate hbrs:flag/on_ground:
         tag @s add boundingJumpEligible
         tag @s remove jumped
         tag @s remove releasedJump
         tag @s remove canBoundingJump
-        scoreboard players set @s bswt.playerJumps 0
-    execute as @a[predicate=!bswt:flag/on_ground] if score @s bswt.playerJumps matches 0 run scoreboard players add @s bswt.playerJumps 1
+        scoreboard players set @s hbrs.playerJumps 0
+    execute as @a[predicate=!hbrs:flag/on_ground] if score @s hbrs.playerJumps matches 0 run scoreboard players add @s hbrs.playerJumps 1
 
     execute as @s[tag=boundingJumpEligible]:
-        if score @s bswt.playerJumps matches 1.. run tag @s add jumped
-        scoreboard players set @s bswt.boundingJumps 0
-        scoreboard players set @s bswt.playerJumps 0
+        if score @s hbrs.playerJumps matches 1.. run tag @s add jumped
+        scoreboard players set @s hbrs.boundingJumps 0
+        scoreboard players set @s hbrs.playerJumps 0
 
-    execute as @s[tag=jumped] unless predicate bswt:player/input/jump:
+    execute as @s[tag=jumped] unless predicate hbrs:player/input/jump:
         tag @s add releasedJump
         tag @s remove jumped
     execute as @s[tag=releasedJump]:
-        if score @s bswt.boundingJumps matches 0 if predicate bswt:player/input/jump run tag @s add canBoundingJump
-        if predicate bswt:player/input/jump run tag @s remove releasedJump
+        if score @s hbrs.boundingJumps matches 0 if predicate hbrs:player/input/jump run tag @s add canBoundingJump
+        if predicate hbrs:player/input/jump run tag @s remove releasedJump
 
-function bswt:enchantment/bounding/double_jump:
+function hbrs:enchantment/bounding/double_jump:
     tag @s remove canBoundingJump
     tag @s remove boundingJumpEligible
-    scoreboard players add @s bswt.boundingJumps 1
+    scoreboard players add @s hbrs.boundingJumps 1
     particle minecraft:cloud ~ ~ ~ 0 0 0 0.05 3 force @a
     playsound minecraft:entity.phantom.flap player @s ~ ~ ~ 4 1.5
     playsound minecraft:entity.player.attack.nodamage player @s ~ ~ ~ 4 0.5

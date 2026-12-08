@@ -1,0 +1,14 @@
+function hbrs:mob/wandering_trader/spawn:
+    tellraw @a "The wandering trader has arrived."
+    effect clear @s
+    effect give @s glowing infinite 0 true
+    effect give @s water_breathing infinite 0 true
+    effect give @s resistance infinite 255 true
+    effect give @s fire_resistance infinite 255 true
+    attribute @s minecraft:knockback_resistance modifier add hbrs:wandering_trader 1.0 add_value
+    data merge entity @s {Silent:true}
+    
+function hbrs:mob/wandering_trader/depart:
+    tellraw @a "The wandering trader has departed."
+    particle gust_emitter_large ~ ~ ~ 0 0 0 0 10 force
+    function utility:delete_self

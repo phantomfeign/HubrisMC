@@ -1,4 +1,4 @@
-recipe bswt:horse_armor/copper {
+recipe hbrs:horse_armor/copper {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"X": "minecraft:copper_ingot"
@@ -37,7 +37,7 @@ recipe bswt:horse_armor/copper {
 		}
 	}
 }
-recipe bswt:horse_armor/iron {
+recipe hbrs:horse_armor/iron {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"X": "minecraft:iron_ingot"

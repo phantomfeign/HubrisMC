@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "bswt_texture:item/blank_eulogy"
+    "model": "hbrs:item/blank_eulogy"
   }
 }

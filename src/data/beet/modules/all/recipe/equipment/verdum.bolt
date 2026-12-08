@@ -1,4 +1,4 @@
-recipe bswt:equipment/crafted/verdum/mattock {
+recipe hbrs:equipment/crafted/verdum/mattock {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"pattern": [
@@ -19,7 +19,7 @@ recipe bswt:equipment/crafted/verdum/mattock {
 				"color": "green",
                 "italic": false
 			},
-			"minecraft:item_model": "bswt_texture:verdum_mattock",
+			"minecraft:item_model": "hbrs:verdum_mattock",
 			"minecraft:max_damage": 320,
             "minecraft:repairable": {
 				"items": [
@@ -28,7 +28,7 @@ recipe bswt:equipment/crafted/verdum/mattock {
 			},
 			"minecraft:enchantment_glint_override":false,
 			"minecraft:enchantments": {
-				"bswt:verdure": 1
+				"hbrs:verdure": 1
 			},
 			"minecraft:custom_data": {
 				"multitool": "mattock"
@@ -64,7 +64,7 @@ recipe bswt:equipment/crafted/verdum/mattock {
 		}
 	}
 }
-recipe bswt:equipment/crafted/verdum/pulaski {
+recipe hbrs:equipment/crafted/verdum/pulaski {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"pattern": [
@@ -85,7 +85,7 @@ recipe bswt:equipment/crafted/verdum/pulaski {
 				"color": "green",
                 "italic": false
 			},
-			"minecraft:item_model": "bswt_texture:verdum_pulaski",
+			"minecraft:item_model": "hbrs:verdum_pulaski",
 			"minecraft:max_damage": 320,
 			"minecraft:damage":0,
             "minecraft:repairable": {
@@ -95,7 +95,7 @@ recipe bswt:equipment/crafted/verdum/pulaski {
 			},
 			"minecraft:enchantment_glint_override":false,
 			"minecraft:enchantments": {
-				"bswt:verdure": 1
+				"hbrs:verdure": 1
 			},
 			"minecraft:custom_data": {
 				"multitool": "pulaski"
@@ -131,7 +131,7 @@ recipe bswt:equipment/crafted/verdum/pulaski {
 		}
 	}
 }
-recipe bswt:equipment/crafted/verdum/piercer {
+recipe hbrs:equipment/crafted/verdum/piercer {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -147,7 +147,7 @@ recipe bswt:equipment/crafted/verdum/piercer {
 	"result": {
 		"id": "minecraft:trident",
 		"components": {
-			"minecraft:item_model": "bswt_texture:verdum_piercer",
+			"minecraft:item_model": "hbrs:verdum_piercer",
 			"minecraft:item_name": {
 				"text": "Verdum Piercer",
 				"color": "green"
@@ -164,14 +164,14 @@ recipe bswt:equipment/crafted/verdum/piercer {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:verdum_piercer",
+					"id": "hbrs:verdum_piercer",
 					"amount": -2.4,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:verdum_piercer",
+					"id": "hbrs:verdum_piercer",
 					"amount": 6,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -217,14 +217,14 @@ recipe bswt:equipment/crafted/verdum/piercer {
 			},
 			"minecraft:minimum_attack_charge": 1,
 			"minecraft:enchantments": {
-				"bswt:verdure": 1,
-				"bswt:viper": 1,
-				"bswt:hooking": 1
+				"hbrs:verdure": 1,
+				"hbrs:viper": 1,
+				"hbrs:hooking": 1
 			}
 		}
 	}
 }
-recipe bswt:equipment/crafted/verdum/quarterstaff {
+recipe hbrs:equipment/crafted/verdum/quarterstaff {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -244,7 +244,7 @@ recipe bswt:equipment/crafted/verdum/quarterstaff {
 				"text": "Verdum Quarterstaff",
 				"color": "green"
 			},
-			"minecraft:item_model": "bswt_texture:verdum_quarterstaff",
+			"minecraft:item_model": "hbrs:verdum_quarterstaff",
             "minecraft:max_stack_size":1,
             "minecraft:max_damage":600,
 			"minecraft:damage":0,
@@ -257,8 +257,8 @@ recipe bswt:equipment/crafted/verdum/quarterstaff {
 			"!minecraft:consumable": {},
 			"minecraft:enchantment_glint_override":false,
 			"minecraft:enchantments": {
-				"bswt:vinery": 1,
-				"bswt:verdure": 1
+				"hbrs:vinery": 1,
+				"hbrs:verdure": 1
 			},
 			"minecraft:blocks_attacks": {
 				"damage_reductions": [
@@ -274,21 +274,21 @@ recipe bswt:equipment/crafted/verdum/quarterstaff {
 						"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:block_interaction_range",
-					"id": "bswt:verdum_quarterstaff",
+					"id": "hbrs:verdum_quarterstaff",
 					"amount": 0.5,
 					"operation": "add_value",
 					"slot": "hand"
 				},
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:verdum_quarterstaff",
+					"id": "hbrs:verdum_quarterstaff",
 					"amount": -2.4,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:verdum_quarterstaff",
+					"id": "hbrs:verdum_quarterstaff",
 					"amount": 4,
 					"operation": "add_value",
 					"slot": "mainhand"

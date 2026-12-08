@@ -1,7 +1,7 @@
 function main:spawner/command:
     $summon minecraft:marker ~ ~ ~ {Tags:["$(spawner_type)","spawner_marker","smithed.strict","smithed.entity"]}
-    $scoreboard players set @e[type=minecraft:marker,tag=spawner_marker,sort=nearest,distance=..1,limit=1] bswt.spawnerMobs $(mob_count)
-    $scoreboard players set @e[type=minecraft:marker,tag=spawner_marker,sort=nearest,distance=..1,limit=1] bswt.spawnerTimer $(spawn_timer)
+    $scoreboard players set @e[type=minecraft:marker,tag=spawner_marker,sort=nearest,distance=..1,limit=1] hbrs.spawnerMobs $(mob_count)
+    $scoreboard players set @e[type=minecraft:marker,tag=spawner_marker,sort=nearest,distance=..1,limit=1] hbrs.spawnerTimer $(spawn_timer)
     playsound minecraft:block.vault.open_shutter master @a ~ ~ ~ 8 1
     setblock ~ ~ ~ minecraft:spawner{}
 
@@ -37,20 +37,20 @@ function main:spawner/replace_spawners:
     #blaze
     fill ~16 ~16 ~16 ~-16 ~-16 ~-16 \
     minecraft:trial_spawner[ominous=false]{\
-    normal_config:"bswt:blaze_trial_spawner",\
-    ominous_config:"bswt:blaze_trial_spawner"} \
+    normal_config:"hbrs:blaze_trial_spawner",\
+    ominous_config:"hbrs:blaze_trial_spawner"} \
     replace minecraft:spawner{SpawnData:{entity:{id:"minecraft:blaze"}}}
 
 function main:spawner/marker/tick:
     unless block ~ ~ ~ minecraft:spawner run return run function main:spawner/marker/kill
     
-    if entity @a[distance=..20] run scoreboard players remove @s[type=minecraft:marker,tag=spawner_marker] bswt.spawnerTimer 1
+    if entity @a[distance=..20] run scoreboard players remove @s[type=minecraft:marker,tag=spawner_marker] hbrs.spawnerTimer 1
 
     particle minecraft:trial_spawner_detection ~ ~ ~ 0 0 0 0 3
     playsound minecraft:block.copper_bulb.turn_off hostile @s ~ ~ ~ 16 1
-    if predicate bswt:chance/30 run playsound minecraft:block.trial_spawner.ambient ambient @a ~ ~ ~ 15 2
+    if predicate hbrs:chance/30 run playsound minecraft:block.trial_spawner.ambient ambient @a ~ ~ ~ 15 2
     
-    as @s[type=minecraft:marker,tag=spawner_marker] positioned ~ ~ ~ if entity @a[distance=..8] if score @s bswt.spawnerTimer matches ..0:
+    as @s[type=minecraft:marker,tag=spawner_marker] positioned ~ ~ ~ if entity @a[distance=..8] if score @s hbrs.spawnerTimer matches ..0:
         function main:spawner/marker/sort
 
 function main:spawner/marker/sort:
@@ -63,8 +63,8 @@ function main:spawner/marker/sort:
     playsound minecraft:block.spawner.place master @a ~ ~ ~ 8 0.8
     playsound minecraft:block.trial_spawner.detect_player master @a ~ ~ ~ 8 1
 
-    scoreboard players remove @s bswt.spawnerMobs 1
-    if score @s bswt.spawnerMobs matches ..0 run function main:spawner/marker/kill
+    scoreboard players remove @s hbrs.spawnerMobs 1
+    if score @s hbrs.spawnerMobs matches ..0 run function main:spawner/marker/kill
 
 function main:spawner/marker/kill:
     kill @s
@@ -73,32 +73,32 @@ function main:spawner/marker/kill:
 function main:spawner/marker/rolls/dungeon/call:
     for i in range(3):
         function main:spawner/marker/rolls/dungeon/single
-    as @e[type=#bswt:spawn_check,tag=!bswt.spawnChecked,tag=!bswt.filterBypass] run function bswt:mob/universal/route
-    scoreboard players set @s bswt.spawnerTimer 8
+    as @e[type=#hbrs:spawn_check,tag=!hbrs.spawnChecked,tag=!hbrs.filterBypass] run function hbrs:mob/all/route
+    scoreboard players set @s hbrs.spawnerTimer 8
 
 function main:spawner/marker/rolls/dungeon/single:
-    if predicate bswt:chance/25 run summon splash_potion ~ ~1 ~ {Item:{id:"minecraft:splash_potion",components:{"minecraft:potion_contents":{potion:"minecraft:infested"}}}}
-    if predicate bswt:chance/50 run return run summon minecraft:zombie ~ ~1 ~ {Tags:[bswt.filterBypass],Motion:[-0.1,0.0,-0.1]}
-    if predicate bswt:chance/25 run return run summon minecraft:skeleton ~ ~1 ~ {Tags:[bswt.filterBypass],Motion:[-0.2,0.0,0.2]}
-    summon minecraft:spider ~ ~1 ~ {Tags:[bswt.filterBypass],Motion:[0.2,0.0,-0.2]}
+    if predicate hbrs:chance/25 run summon splash_potion ~ ~1 ~ {Item:{id:"minecraft:splash_potion",components:{"minecraft:potion_contents":{potion:"minecraft:infested"}}}}
+    if predicate hbrs:chance/50 run return run summon minecraft:zombie ~ ~1 ~ {Tags:[hbrs.filterBypass],Motion:[-0.1,0.0,-0.1]}
+    if predicate hbrs:chance/25 run return run summon minecraft:skeleton ~ ~1 ~ {Tags:[hbrs.filterBypass],Motion:[-0.2,0.0,0.2]}
+    summon minecraft:spider ~ ~1 ~ {Tags:[hbrs.filterBypass],Motion:[0.2,0.0,-0.2]}
     
 function main:spawner/marker/rolls/medium_dungeon/call:
     for i in range(3):
         function main:spawner/marker/rolls/medium_dungeon/single
-    as @e[type=#bswt:spawn_check,tag=!bswt.spawnChecked,tag=!bswt.filterBypass] run function bswt:mob/universal/route
-    scoreboard players set @s bswt.spawnerTimer 8
+    as @e[type=#hbrs:spawn_check,tag=!hbrs.spawnChecked,tag=!hbrs.filterBypass] run function hbrs:mob/all/route
+    scoreboard players set @s hbrs.spawnerTimer 8
 
 function main:spawner/marker/rolls/medium_dungeon/single:
-    if predicate bswt:chance/25 run return run summon minecraft:witch ~ ~1 ~ {Tags:[bswt.filterBypass],Motion:[0.2,0.0,-0.2]}
-    summon minecraft:husk ~ ~1 ~ {Tags:[bswt.filterBypass],Motion:[-0.2,0.0,0.2]}
+    if predicate hbrs:chance/25 run return run summon minecraft:witch ~ ~1 ~ {Tags:[hbrs.filterBypass],Motion:[0.2,0.0,-0.2]}
+    summon minecraft:husk ~ ~1 ~ {Tags:[hbrs.filterBypass],Motion:[-0.2,0.0,0.2]}
 
 function main:spawner/marker/rolls/mineshaft/call:
     for i in range(3):
         function main:spawner/marker/rolls/mineshaft/single
-    as @e[type=#bswt:spawn_check,tag=!bswt.spawnChecked,tag=!bswt.filterBypass] run function bswt:mob/universal/route
-    scoreboard players set @s bswt.spawnerTimer 15
+    as @e[type=#hbrs:spawn_check,tag=!hbrs.spawnChecked,tag=!hbrs.filterBypass] run function hbrs:mob/all/route
+    scoreboard players set @s hbrs.spawnerTimer 15
 
 function main:spawner/marker/rolls/mineshaft/single:
-    if predicate bswt:chance/30 run return run summon minecraft:cave_spider ~ ~0.5 ~ {Tags:[bswt.filterBypass],Motion:[-0.1,0.0,-0.1]}
-    if predicate bswt:chance/50 run return run summon minecraft:cave_spider ~ ~0.5 ~ {Tags:[bswt.filterBypass],Motion:[0.1,0.0,0.1]}
-    summon minecraft:spider ~ ~0.5 ~ {Tags:[bswt.filterBypass],Motion:[0.1,0.0,-0.1]}
+    if predicate hbrs:chance/30 run return run summon minecraft:cave_spider ~ ~0.5 ~ {Tags:[hbrs.filterBypass],Motion:[-0.1,0.0,-0.1]}
+    if predicate hbrs:chance/50 run return run summon minecraft:cave_spider ~ ~0.5 ~ {Tags:[hbrs.filterBypass],Motion:[0.1,0.0,0.1]}
+    summon minecraft:spider ~ ~0.5 ~ {Tags:[hbrs.filterBypass],Motion:[0.1,0.0,-0.1]}

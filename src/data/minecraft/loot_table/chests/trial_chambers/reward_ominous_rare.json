@@ -15,12 +15,12 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/enchanted_golden_apple",
+					"value": "hbrs:food/enchanted_golden_apple",
 					"weight": 4
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/golden_apple",
+					"value": "hbrs:food/golden_apple",
 					"weight": 3,
 					"functions": [
 						{

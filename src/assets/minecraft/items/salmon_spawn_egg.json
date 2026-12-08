@@ -6,7 +6,7 @@
 			{
         "model": {
 				"type": "minecraft:model",
-				"model": "bswt_texture:item/prismarine_laurel_worn"
+				"model": "hbrs:item/prismarine_laurel_worn"
 				},
 				"when": [
 				"head"
@@ -15,7 +15,7 @@
 		],
 		"fallback": {
 			"type": "minecraft:model",
-			"model": "bswt_texture:item/prismarine_laurel"
+			"model": "hbrs:item/prismarine_laurel"
 		}
 	}
 }

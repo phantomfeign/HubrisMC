@@ -1,7 +1,7 @@
 function utility:anvil/tick:
-    execute unless stopwatch bswt_anvil_timer ..20 run tag @a[tag=bswt.usingAnvil] remove bswt.usingAnvil
-    execute as @s[tag=bswt.usingAnvil] run experience set @s 100 levels
-    execute as @s[tag=!bswt.usingAnvil]:
+    execute unless stopwatch hbrs_anvil_timer ..20 run tag @a[tag=hbrs.usingAnvil] remove hbrs.usingAnvil
+    execute as @s[tag=hbrs.usingAnvil] run experience set @s 100 levels
+    execute as @s[tag=!hbrs.usingAnvil]:
         experience set @s 0 levels
         experience set @s 0 points
 
@@ -55,20 +55,20 @@ advancement temp:anvil/use {
 }
 
 function utility:anvil/interact:
-    tag @s add bswt.resettingAnvil
+    tag @s add hbrs.resettingAnvil
     advancement revoke @s only temp:anvil/interact
-    stopwatch restart bswt_anvil_timer
+    stopwatch restart hbrs_anvil_timer
     experience set @s 100 levels
-    tag @s add bswt.usingAnvil
-    scoreboard players set @s bswt.anvilUse 0
+    tag @s add hbrs.usingAnvil
+    scoreboard players set @s hbrs.anvilUse 0
     function utility:anvil/prior_work
     fill ~-2 ~-1 ~-2 ~2 ~2 ~2 minecraft:anvil replace minecraft:chipped_anvil
     fill ~-2 ~-1 ~-2 ~2 ~2 ~2 minecraft:anvil replace minecraft:damaged_anvil
-    tag @s remove bswt.resettingAnvil
+    tag @s remove hbrs.resettingAnvil
 
 function utility:anvil/use:
     advancement revoke @s only temp:anvil/use
-    execute if entity @s[tag=bswt.usingAnvil, tag=!bswt.resettingAnvil] at @s as @s run function utility:anvil/interact
+    execute if entity @s[tag=hbrs.usingAnvil, tag=!hbrs.resettingAnvil] at @s as @s run function utility:anvil/interact
 
 function utility:anvil/prior_work:
     for i in range(27):

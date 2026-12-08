@@ -1,6 +1,6 @@
-enchantment bswt:beheading {
+enchantment hbrs:beheading {
   "description": {
-    "translate": "enchantment.bswt.beheading"
+    "translate": "enchantment.hbrs.beheading"
   },
   "effects": {
   },

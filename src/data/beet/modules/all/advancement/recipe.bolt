@@ -15,14 +15,16 @@ TIERS=[
             "percussive_firestarter"
         ],
         [
-            "bswt:block/gravel"
+            "hbrs:block/gravel"
         ]
     ),
     (
         "primative","stick",
         ["sword","spear","axe","pickaxe","shovel","hoe"],
         [],
-        ["bswt:block/campfire"]
+        [
+            "hbrs:block/campfire"
+        ]
     ),
     (
         "copper","copper_ingot",
@@ -32,9 +34,9 @@ TIERS=[
             "copper_wire"
         ],
         [
-        "bswt:misc_equipment/bucket",
-        "bswt:equipment/crafted/ranged/chambered_crossbow",
-        "bswt:equipment/crafted/ranged/arrow_cartridge"
+        "hbrs:misc_equipment/bucket",
+        "hbrs:equipment/crafted/ranged/chambered_crossbow",
+        "hbrs:equipment/crafted/ranged/arrow_cartridge"
         ]
     ),
     (
@@ -45,12 +47,13 @@ TIERS=[
             "magnet",
             "calibrated_compass",
             "iron_shield",
+            "heavy_shield",
             "iron_shears",
         ],
         [
-            "bswt:block/blast_furnace",
-            "bswt:block/safe",
-            "bswt:equipment/crafted/ranged/iron_crossbow"
+            "hbrs:block/blast_furnace",
+            "hbrs:block/safe",
+            "hbrs:equipment/crafted/ranged/iron_crossbow"
         ]
     ),
     (
@@ -70,9 +73,9 @@ TIERS=[
         ["sword","spear","axe","pickaxe","shovel","hoe","helmet","chestplate","leggings","boots","mattock","pulaski","rapier"],
         [],
         [
-            "bswt:requiem/empty",
-            "bswt:material/rose_gold_ingot",
-            "bswt:equipment/crafted/ranged/gilded_crossbow"
+            "hbrs:requiem/empty",
+            "hbrs:material/rose_gold_ingot",
+            "hbrs:equipment/crafted/ranged/gilded_crossbow"
         ]
     ),
     (
@@ -86,7 +89,7 @@ TIERS=[
         ["gauntlet"],
         [],
         [
-            "bswt:material/bronze_upgrade"
+            "hbrs:material/bronze_upgrade"
         ]
     ),
     (
@@ -95,7 +98,7 @@ TIERS=[
         [],
         [
 
-            "bswt:uniques/hellish_trident"
+            "hbrs:uniques/hellish_trident"
         ]
     )
 ]
@@ -103,13 +106,13 @@ TIERS=[
 for name,get,items,misc,extras in TIERS:
     recipe_list = []
     for item in (items):
-        recipe_list.append(f"bswt:equipment/crafted/{name}/{item}")
+        recipe_list.append(f"hbrs:equipment/crafted/{name}/{item}")
     for misc in (misc):
-        recipe_list.append(f"bswt:misc_equipment/{misc}")
+        recipe_list.append(f"hbrs:misc_equipment/{misc}")
     for extra in (extras):
         recipe_list.append(extra)
 
-    ctx.data.advancements[f"bswt:main/recipe/{name}"] = Advancement ({
+    ctx.data.advancements[f"hbrs:main/recipe/{name}"] = Advancement ({
     "parent": "temp:root",
     "criteria": {
         "get": {
@@ -145,9 +148,9 @@ REQUIEMS=[
 recipe_list = []
 
 for requiem in REQUIEMS:
-    recipe_list.append(f"bswt:requiem/{requiem}")
+    recipe_list.append(f"hbrs:requiem/{requiem}")
 
-ctx.data.advancements[f"bswt:main/recipe/requiem"] = Advancement ({
+ctx.data.advancements[f"hbrs:main/recipe/requiem"] = Advancement ({
 "parent": "temp:root",
 "criteria": {
     "get": {
@@ -164,15 +167,16 @@ ctx.data.advancements[f"bswt:main/recipe/requiem"] = Advancement ({
 
 #———————————————————————————RECIPES
 BASIC = [
-    {"item": "snow_block", "recipe": "bswt:block/ice"},
-    {"item": "bamboo", "recipe": "bswt:block/bamboo_planks"},
-    {"item": "amethyst_shard", "recipe": "bswt:uniques/amethyst_scythe"},
-    {"item": "netherite_scrap", "recipe": "bswt:material/netherite_ingot"},
-    {"item": "lapis_lazuli", "recipe": "bswt:material/upgrade_smithing_template"},
-    {"item": "arrow", "recipe": ["bswt:equipment/crafted/ranged/arrow", "bswt:equipment/crafted/ranged/bundle_arrows"]},
-    {"item": "string", "recipe": ["bswt:equipment/crafted/ranged/bow", "bswt:equipment/crafted/ranged/shortbow", "bswt:equipment/crafted/ranged/wood_crossbow"]},
-    {"item": "phantom_membrane" ,"recipe": "bswt:misc_equipment/elytra"},
-    {"item": "heart_of_the_sea", "recipe": "bswt:uniques/hadal_trident"}
+    {"item": "snow_block", "recipe": "hbrs:block/ice"},
+    {"item": "bricks", "recipe": "hbrs:block/furnace"},
+    {"item": "bamboo", "recipe": "hbrs:block/bamboo_planks"},
+    {"item": "amethyst_shard", "recipe": "hbrs:uniques/amethyst_scythe"},
+    {"item": "netherite_scrap", "recipe": "hbrs:material/netherite_ingot"},
+    {"item": "lapis_lazuli", "recipe": "hbrs:material/upgrade_smithing_template"},
+    {"item": "arrow", "recipe": ["hbrs:equipment/crafted/ranged/arrow", "hbrs:equipment/crafted/ranged/bundle_arrows"]},
+    {"item": "string", "recipe": ["hbrs:equipment/crafted/ranged/bow", "hbrs:equipment/crafted/ranged/shortbow", "hbrs:equipment/crafted/ranged/wood_crossbow"]},
+    {"item": "phantom_membrane" ,"recipe": "hbrs:misc_equipment/elytra"},
+    {"item": "heart_of_the_sea", "recipe": "hbrs:uniques/hadal_trident"}
 ]
 recipe_list = []
 
@@ -193,7 +197,7 @@ for entry in BASIC:
     else:
         items_condition = [{"items": [item]}]
 
-    ctx.data.advancements[f"bswt:main/recipe/{name}"] = Advancement({
+    ctx.data.advancements[f"hbrs:main/recipe/{name}"] = Advancement({
         "parent": "temp:root",
         "criteria": {
             "get": {

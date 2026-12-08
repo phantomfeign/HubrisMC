@@ -19,7 +19,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/sweet_berries"
+					"value": "hbrs:food/sweet_berries"
 				}
 			],
 			"functions": [
@@ -47,7 +47,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/sweet_berries"
+					"value": "hbrs:food/sweet_berries"
 				}
 			],
 			"functions": [

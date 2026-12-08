@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/rough_diamond",
+					"value": "hbrs:generic/rough_diamond",
                     "functions": [
 						{
 							"count": {

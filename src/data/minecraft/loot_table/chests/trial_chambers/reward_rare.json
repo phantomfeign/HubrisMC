@@ -5,11 +5,11 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/diamond_upgrade"
+					"value": "hbrs:generic/diamond_upgrade"
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/rough_diamond",
+					"value": "hbrs:generic/rough_diamond",
 					"conditions": [],
 					"functions": [
 						{
@@ -38,7 +38,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/golden_carrot",
+					"value": "hbrs:food/golden_carrot",
 					"functions": [
 						{
 							"count": {

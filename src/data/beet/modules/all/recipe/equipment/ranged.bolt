@@ -1,4 +1,4 @@
-recipe bswt:equipment/crafted/ranged/arrow {
+recipe hbrs:equipment/crafted/ranged/arrow {
 	"type": "minecraft:crafting_shaped",
 	"category":"equipment",
 	"group": "arrow",
@@ -17,7 +17,7 @@ recipe bswt:equipment/crafted/ranged/arrow {
 		"count": 4
 	}
 }
-recipe bswt:equipment/crafted/ranged/bundle_arrows {
+recipe hbrs:equipment/crafted/ranged/bundle_arrows {
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
 	"key": {
@@ -35,7 +35,7 @@ recipe bswt:equipment/crafted/ranged/bundle_arrows {
 		}
 	}
 }
-recipe bswt:equipment/crafted/ranged/bow {
+recipe hbrs:equipment/crafted/ranged/bow {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -65,13 +65,13 @@ recipe bswt:equipment/crafted/ranged/bow {
         ]
       },
 			"enchantments":{
-				"bswt:bow_mechanics": 1
+				"hbrs:bow_mechanics": 1
 			},
 			"enchantment_glint_override": false
         }
     }
 }
-recipe bswt:equipment/crafted/ranged/shortbow {
+recipe hbrs:equipment/crafted/ranged/shortbow {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -94,21 +94,21 @@ recipe bswt:equipment/crafted/ranged/shortbow {
 				"color": "white",
 				"italic": false          
 				},
-	  "minecraft:item_model":"bswt_texture:shortbow",
+	  "minecraft:item_model":"hbrs:shortbow",
       "minecraft:repairable":{
         "items": [
           "stick"
         ]
       },
 			"enchantments":{
-				"bswt:bow_mechanics": 1,
-				"bswt:short_draw": 1
+				"hbrs:bow_mechanics": 1,
+				"hbrs:short_draw": 1
 			},
 			"enchantment_glint_override": false
         }
     }
 }
-recipe bswt:equipment/crafted/ranged/wood_crossbow {
+recipe hbrs:equipment/crafted/ranged/wood_crossbow {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -138,13 +138,13 @@ recipe bswt:equipment/crafted/ranged/wood_crossbow {
         ]
       },
 			"enchantments":{
-				"bswt:bow_mechanics": 1
+				"hbrs:bow_mechanics": 1
 			},
 			"enchantment_glint_override": false
         }
     }
 }
-recipe bswt:equipment/crafted/ranged/iron_crossbow {
+recipe hbrs:equipment/crafted/ranged/iron_crossbow {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -169,7 +169,7 @@ recipe bswt:equipment/crafted/ranged/iron_crossbow {
 				"color": "white",
 				"italic": false          
 				},
-	  "minecraft:item_model":"bswt_texture:iron_crossbow",
+	  "minecraft:item_model":"hbrs:iron_crossbow",
       "minecraft:repairable":{
         "items": [
           "iron_ingot"
@@ -177,13 +177,13 @@ recipe bswt:equipment/crafted/ranged/iron_crossbow {
       },
 			"enchantments":{
         "minecraft:power":1,
-				"bswt:bow_mechanics": 1
+				"hbrs:bow_mechanics": 1
 			},
 			"enchantment_glint_override": false
         }
     }
 }
-recipe bswt:equipment/crafted/ranged/gilded_crossbow {
+recipe hbrs:equipment/crafted/ranged/gilded_crossbow {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -208,7 +208,7 @@ recipe bswt:equipment/crafted/ranged/gilded_crossbow {
 				"color": "white",
 				"italic": false          
 				},
-	  "minecraft:item_model":"bswt_texture:gilded_crossbow",
+	  "minecraft:item_model":"hbrs:gilded_crossbow",
       "minecraft:repairable":{
         "items": [
           "gold_ingot"
@@ -216,13 +216,13 @@ recipe bswt:equipment/crafted/ranged/gilded_crossbow {
       },
 			"enchantments":{
         "minecraft:quick_charge":1,
-				"bswt:bow_mechanics": 1
+				"hbrs:bow_mechanics": 1
 			},
 			"enchantment_glint_override": false
         }
     }
 }
-recipe bswt:equipment/crafted/ranged/chambered_crossbow {
+recipe hbrs:equipment/crafted/ranged/chambered_crossbow {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -248,7 +248,7 @@ recipe bswt:equipment/crafted/ranged/chambered_crossbow {
 				"color": "white",
 				"italic": false
 			},
-			"minecraft:item_model": "bswt_texture:chambered_crossbow",
+			"minecraft:item_model": "hbrs:chambered_crossbow",
 			"minecraft:repairable":{
 				"items": [
 				"copper_ingot",
@@ -256,18 +256,18 @@ recipe bswt:equipment/crafted/ranged/chambered_crossbow {
 				]
 			},
 			"enchantments": {
-				"bswt:overload":1,
-                "bswt:hefty":1,
-				"bswt:bow_mechanics": 1
+				"hbrs:overload":1,
+                "hbrs:hefty":1,
+				"hbrs:bow_mechanics": 1
 			},
 			"enchantment_glint_override": false
 		}
 	}
 }
-recipe bswt:equipment/crafted/ranged/arrow_cartridge {
+recipe hbrs:equipment/crafted/ranged/arrow_cartridge {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
-    "group": "bswt.arrow_cartridge",
+    "group": "hbrs.arrow_cartridge",
 	"key": {
 		"X": "minecraft:copper_ingot",
 		"B": "minecraft:skeleton_spawn_egg",

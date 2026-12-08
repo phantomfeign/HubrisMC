@@ -1,8 +1,8 @@
-enchantment bswt:decay {
+enchantment hbrs:decay {
   "description": { 
-    "translate": "enchantment.bswt.decay"
+    "translate": "enchantment.hbrs.decay"
   },
-"supported_items": "#bswt:no_sweeping",
+"supported_items": "#hbrs:no_sweeping",
   "weight": 2,
   "max_level": 1,
   "min_cost": {

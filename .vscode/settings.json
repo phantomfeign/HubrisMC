@@ -3,6 +3,6 @@
         "*.bolt": "mcfunction"
     },
     "python-envs.defaultEnvManager": "ms-python.python:system",
-    "beet.selectedConfigFile": "/Users/levlko/Documents/Minecraft Beet/Bittersweet Supplement/beet.json",
+    "beet.selectedConfigFile": "/Users/levlko/Documents/Minecraft Beet/Hubris/beet.json",
     "aegis.client.hide_env_warnings": true
 }

@@ -1,0 +1,11 @@
+{
+	"type": "hbrs:asphodel",
+	"generator": {
+		"type": "minecraft:noise",
+		"biome_source": {
+			"type": "minecraft:fixed",
+			"biome": "hbrs:asphodel_pale_garden"
+		},
+		"settings": "minecraft:floating_islands"
+	}
+}

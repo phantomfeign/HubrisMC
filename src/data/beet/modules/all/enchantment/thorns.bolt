@@ -1,0 +1,161 @@
+enchantment thorns {
+	"anvil_cost": 0,
+	"description": {
+		"translate": "enchantment.minecraft.thorns"
+	},
+	"effects": {
+		"minecraft:post_attack": [
+			{
+				"effect": {
+					"type": "minecraft:damage_entity",
+					"damage_type": "minecraft:thorns",
+					"max_damage": 2,
+					"min_damage": 2
+				},
+				"requirements": {
+					"chance": 0.5,
+					"condition": "minecraft:random_chance"
+				},
+				"enchanted": "victim",
+				"affected": "attacker"
+			},
+			{
+				"effect": {
+					"type": "minecraft:all_of",
+					"effects": [
+						{
+							"type": "minecraft:damage_entity",
+							"damage_type": "minecraft:thorns",
+							"min_damage": 1,
+							"max_damage": 1
+						}
+					]
+				},
+				"requirements": {
+					"condition": "minecraft:any_of",
+					"terms": [
+						{
+							"condition": "minecraft:all_of",
+							"terms": [
+								{
+									"condition": "minecraft:random_chance",
+									"chance": 0.1
+								},
+								{
+									"condition": "minecraft:inverted",
+									"term": {
+										"condition": "minecraft:entity_properties",
+										"entity": "this",
+										"predicate": {
+											"slots": {
+												"armor.*": {
+													"predicates": {
+														"minecraft:enchantments": [
+															{
+																"enchantments": "hbrs:bracing"
+															}
+														]
+													}
+												}
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"condition": "minecraft:all_of",
+							"terms": [
+								{
+									"condition": "minecraft:random_chance",
+									"chance": 0.05
+								},
+								{
+									"condition": "minecraft:entity_properties",
+									"entity": "this",
+									"predicate": {
+										"slots": {
+											"armor.*": {
+												"predicates": {
+													"minecraft:enchantments": [
+														{
+															"enchantments": "hbrs:bracing"
+														}
+													]
+												}
+											}
+										}
+									}
+								},
+								{
+									"condition": "minecraft:inverted",
+									"term": {
+										"condition": "minecraft:entity_properties",
+										"entity": "this",
+										"predicate": {
+											"equipment": {
+												"head": {
+													"predicates": {
+														"minecraft:enchantments": [
+															{
+																"enchantments": "hbrs:bracing"
+															}
+														]
+													}
+												},
+												"chest": {
+													"predicates": {
+														"minecraft:enchantments": [
+															{
+																"enchantments": "hbrs:bracing"
+															}
+														]
+													}
+												},
+												"legs": {
+													"predicates": {
+														"minecraft:enchantments": [
+															{
+																"enchantments": "hbrs:bracing"
+															}
+														]
+													}
+												},
+												"feet": {
+													"predicates": {
+														"minecraft:enchantments": [
+															{
+																"enchantments": "hbrs:bracing"
+															}
+														]
+													}
+												}
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				},
+				"enchanted": "victim",
+				"affected": "victim"
+			}
+		]
+	},
+	"max_cost": {
+		"base": 0,
+		"per_level_above_first": 0
+	},
+	"max_level": 1,
+	"min_cost": {
+		"base": 0,
+		"per_level_above_first": 0
+	},
+	"primary_items": "#minecraft:enchantable/chest_armor",
+	"slots": [
+		"any"
+	],
+	"supported_items": "#minecraft:enchantable/armor",
+	"weight": 1
+}

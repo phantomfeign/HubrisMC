@@ -1,6 +1,6 @@
-loot_table bswt:generic/snowball {
+loot_table hbrs:generic/snowball {
 	"type": "minecraft:block",
-	"random_sequence": "bswt:generic/snowball",
+	"random_sequence": "hbrs:generic/snowball",
 	"pools": [
 		{
 			"rolls": 1,
@@ -42,7 +42,7 @@ loot_table blocks/snow {
               "children": [
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -61,7 +61,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -80,7 +80,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -99,7 +99,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -118,7 +118,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -137,7 +137,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -156,7 +156,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",
@@ -175,7 +175,7 @@ loot_table blocks/snow {
                 },
                 {
                   "type": "minecraft:loot_table",
-                  "value": "bswt:generic/snowball",
+                  "value": "hbrs:generic/snowball",
                   "conditions": [
                     {
                       "block": "minecraft:snow",

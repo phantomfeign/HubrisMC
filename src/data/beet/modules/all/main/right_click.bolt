@@ -7,7 +7,7 @@ advancement main:right_click/use {
 				"item": {
 					"predicates": {
 						"minecraft:custom_data": {
-							"bswt.right_click": true
+							"hbrs.right_click": true
 						}
 					}
 				}
@@ -26,12 +26,12 @@ function main:right_click/sort:
         unless predicate main:right_click/mainhand if predicate main:right_click/offhand run function main:right_click/call {hand_slot:equipment.offhand,damaged_slot:weapon.offhand}
 
 function main:right_click/call:
-    $execute if items entity @s $(damaged_slot) mace unless predicate bswt:player/input/sneak run function main:weapon/mace/wind_charge/summon
-    $execute if items entity @s $(damaged_slot) mace if predicate bswt:player/input/sneak run function main:weapon/mace/mine/start {hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
-    $execute if items entity @s $(damaged_slot) *[minecraft:enchantments~[{enchantments:"bswt:frostbite",levels:1}]] run function bswt:enchantment/frostbite/stomp/start
-    $execute if items entity @s $(damaged_slot) *[custom_data~{bswt.crystalline_candle:true}] run function main:weapon/crystalline_candle/use {hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
-    $execute if items entity @s $(damaged_slot) *[custom_data~{bswt.harvester:true}] run function main:weapon/scythe/harvest/call {hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
-    $execute if items entity @s $(damaged_slot) *[custom_data~{bswt.crucifix:true}] run advancement grant @s only main:spirit/crucifix/use
+    $execute if items entity @s $(damaged_slot) mace unless predicate hbrs:player/input/sneak run function main:weapon/mace/wind_charge/summon
+    $execute if items entity @s $(damaged_slot) mace if predicate hbrs:player/input/sneak run function main:weapon/mace/mine/start {hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
+    $execute if items entity @s $(damaged_slot) *[minecraft:enchantments~[{enchantments:"hbrs:frostbite",levels:1}]] run function hbrs:enchantment/frostbite/stomp/start
+    $execute if items entity @s $(damaged_slot) *[custom_data~{hbrs.crystalline_candle:true}] run function main:weapon/crystalline_candle/use {hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
+    $execute if items entity @s $(damaged_slot) *[custom_data~{hbrs.harvester:true}] run function main:weapon/scythe/harvest/call {hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
+    $execute if items entity @s $(damaged_slot) *[custom_data~{hbrs.crucifix:true}] run advancement grant @s only main:spirit/crucifix/use
     function main:actionbar/build/call
 
 predicate main:right_click/mainhand {
@@ -42,7 +42,7 @@ predicate main:right_click/mainhand {
             "weapon.mainhand": {
                 "predicates": {
                     "minecraft:custom_data": {
-                        "bswt.right_click": true
+                        "hbrs.right_click": true
                     }}}}}} 
 predicate main:right_click/offhand {
     "condition": "minecraft:entity_properties",
@@ -52,5 +52,5 @@ predicate main:right_click/offhand {
             "weapon.offhand": {
                 "predicates": {
                     "minecraft:custom_data": {
-                        "bswt.right_click": true
+                        "hbrs.right_click": true
                     }}}}}} 

@@ -21,24 +21,24 @@ advancement main:used_totem {
 }
 
 def write_messages(_messages, _selector_color="#bdffae"):
-    execute store result score #totem_message bswt.Math run random value f"1..{len(_messages)}"
+    execute store result score #totem_message hbrs.Math run random value f"1..{len(_messages)}"
     for _i, _msg in enumerate(_messages, start=1):
         _before, _after = _msg.split("PLAYER", 1)
         if _before:
-            execute if score #totem_message bswt.Math matches _i run tellraw @a [
+            execute if score #totem_message hbrs.Math matches _i run tellraw @a [
                 {"text": _before, "color": "#c6b3c8"},
                 {"selector": "@s", "color": _selector_color},
                 {"text": _after, "color": "#c6b3c8"}
             ]
         else:
-            execute if score #totem_message bswt.Math matches _i run tellraw @a [
+            execute if score #totem_message hbrs.Math matches _i run tellraw @a [
                 {"selector": "@s", "color": _selector_color},
                 {"text": _after, "color": "#c6b3c8"}
             ]
 
 function main:used_totem/message:
     advancement revoke @s only main:used_totem
-    execute if predicate bswt:chance/5 run return run function main:used_totem/easter_eggs
+    execute if predicate hbrs:chance/5 run return run function main:used_totem/easter_eggs
     write_messages([
         "PLAYER has cheated death for now",
         "PLAYER is only delaying the inevitable",

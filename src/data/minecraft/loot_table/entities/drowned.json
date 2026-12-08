@@ -22,11 +22,11 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/carrot"
+					"value": "hbrs:food/carrot"
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/potato"
+					"value": "hbrs:food/potato"
 				}
 			],
 			"conditions": [
@@ -97,7 +97,7 @@
 									"condition": "minecraft:random_chance_with_enchanted_bonus",
 									"unenchanted_chance": 0.02,
 									"enchanted_chance": 0.1,
-									"enchantment": "bswt:beheading"
+									"enchantment": "hbrs:beheading"
 								}
 							]
 						}

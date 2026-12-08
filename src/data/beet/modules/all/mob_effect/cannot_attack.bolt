@@ -1,16 +1,16 @@
-function bswt:mob_effect/cant_attack/apply:
-    #function bswt:mob_effect/cant_attack/apply {duration:20}
-    $scoreboard players set @s bswt.cantAttackTimer $(duration)
-    attribute @s minecraft:attack_damage modifier add bswt.cant_attack -100 add_value
-    tag @s add bswt.cantAttackTimer
+function hbrs:mob_effect/cant_attack/apply:
+    #function hbrs:mob_effect/cant_attack/apply {duration:20}
+    $scoreboard players set @s hbrs.cantAttackTimer $(duration)
+    attribute @s minecraft:attack_damage modifier add hbrs.cant_attack -100 add_value
+    tag @s add hbrs.cantAttackTimer
 
-function bswt:mob_effect/cant_attack/tick:
-    scoreboard players remove @s bswt.cantAttackTimer 1
-    if score @s bswt.cantAttackTimer matches ..0:
-        function bswt:mob_effect/cant_attack/clear
+function hbrs:mob_effect/cant_attack/tick:
+    scoreboard players remove @s hbrs.cantAttackTimer 1
+    if score @s hbrs.cantAttackTimer matches ..0:
+        function hbrs:mob_effect/cant_attack/clear
 
-function bswt:mob_effect/cant_attack/clear:
-    scoreboard players set @s bswt.cantAttackTimer 0
-    attribute @s minecraft:attack_damage modifier remove bswt.cant_attack
-    tag @s remove bswt.cantAttackTimer
+function hbrs:mob_effect/cant_attack/clear:
+    scoreboard players set @s hbrs.cantAttackTimer 0
+    attribute @s minecraft:attack_damage modifier remove hbrs.cant_attack
+    tag @s remove hbrs.cantAttackTimer
 

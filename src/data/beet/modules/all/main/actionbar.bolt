@@ -1,22 +1,23 @@
 from beet import Predicate
+from nbtlib import Byte
 
 function main:actionbar/build/call:
-    data remove storage bswt:actionbar now
-    data modify storage bswt:actionbar now append value ""
+    data remove storage hbrs:actionbar now
+    data modify storage hbrs:actionbar now append value ""
     #offhand
     if predicate main:actionbar/offhand: 
         function main:actionbar/build/macro {slot:"weapon.offhand"}
-        if predicate main:actionbar/mainhand run data modify storage bswt:actionbar now append value {"text":" | ","color":"gray"}
+        if predicate main:actionbar/mainhand run data modify storage hbrs:actionbar now append value {"text":" | ","color":"gray"}
     #mainhand
     if predicate main:actionbar/mainhand run function main:actionbar/build/macro {slot:"weapon.mainhand"}
 
-    with storage bswt:actionbar:
+    with storage hbrs:actionbar:
         $title @s actionbar $(now)
 
 ENCHANTMENTS = [
-    "bswt:verdure",
-    "bswt:vinery",
-    "bswt:overload",
+    "hbrs:verdure",
+    "hbrs:vinery",
+    "hbrs:overload",
     "minecraft:lunge"
 ]
 
@@ -30,7 +31,7 @@ for hand_name, slot_id in {"mainhand": "weapon.mainhand", "offhand": "weapon.off
                 slot_id: {
                     "predicates": {
                         "minecraft:custom_data": {
-                            "bswt.right_click": true
+                            "hbrs.right_click": true
                         }}}}}})]
 
     for enchantment in ENCHANTMENTS:
@@ -53,57 +54,62 @@ for hand_name, slot_id in {"mainhand": "weapon.mainhand", "offhand": "weapon.off
     })
 
 function main:actionbar/build/macro:
-    $execute if items entity @s $(slot) *[custom_data~{bswt.wind_mace:true}] run function main:actionbar/item/mace
-    $execute if items entity @s $(slot) *[custom_data~{bswt.abyss_ray:true}] run function main:actionbar/item/abyss_ray
-    $execute if items entity @s $(slot) *[custom_data~{bswt.sonic_boom:true}] run function main:actionbar/item/sonic_boom
+    $execute if items entity @s $(slot) *[custom_data~{hbrs.wind_mace:true}] run function main:actionbar/item/mace
+    $execute if items entity @s $(slot) *[custom_data~{hbrs.abyss_ray:true}] run function main:actionbar/item/abyss_ray
+    $execute if items entity @s $(slot) *[custom_data~{hbrs.sonic_boom:true}] run function main:actionbar/item/sonic_boom
 
     $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"minecraft:lunge",levels:1}]] \
     run function main:actionbar/item/lunge
 
-    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"bswt:frostbite",levels:1}]] \
+    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"hbrs:frostbite",levels:1}]] \
     run function main:actionbar/item/frostbite
 
-    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"bswt:overload",levels:1}]] \
+    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"hbrs:overload",levels:1}]] \
     run function main:actionbar/item/overload
 
-    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"bswt:verdure",levels:1}]] \
+    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"hbrs:verdure",levels:1}]] \
     run function main:actionbar/item/verdure
 
-    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"bswt:vinery",levels:1}]] \
+    $execute if items entity @s $(slot) *[minecraft:enchantments~[{enchantments:"hbrs:vinery",levels:1}]] \
     run function main:actionbar/item/vinery
 
 #————————————————————————————————
 function main:actionbar/item/verdure:
-    if predicate bswt:enchantment/verdure/light run return run data modify storage bswt:actionbar now append value {"text":"☀","color":"green"}
-    data modify storage bswt:actionbar now append value {"text":"☀","color":"gray"}
+    if predicate hbrs:enchantment/verdure/light run return run data modify storage hbrs:actionbar now append value {"text":"☀","color":"green"}
+    data modify storage hbrs:actionbar now append value {"text":"☀","color":"gray"}
 
 function main:actionbar/item/vinery:
-    if score @s bswt.vineryStacks matches 1.. run return run data modify storage bswt:actionbar now append value \
-    [{"text":"Spores:","color":"gray"},{"score":{"name":"*","objective":"bswt.vineryStacks"},"color":"gray"}]
-    data modify storage bswt:actionbar now append value \
+    if score @s hbrs.vineryStacks matches 1.. run return run data modify storage hbrs:actionbar now append value \
+    [{"text":"Spores:","color":"gray"},{"score":{"name":"*","objective":"hbrs.vineryStacks"},"color":"gray"}]
+    data modify storage hbrs:actionbar now append value \
     [{"text":"Spores:","color":"white"},{"text":" 4","color":"white"}]
 
 function main:actionbar/item/mace:
-    unless score @s bswt.cd.Gust matches 1.. run data modify storage bswt:actionbar now append value \
+    unless score @s hbrs.cd.Gust matches 1.. run data modify storage hbrs:actionbar now append value \
     {"text":"Gust","color":"white"}
-    if score @s bswt.cd.Gust matches 1.. run data modify storage bswt:actionbar now append value \
-    [{"text":"Gust ","color":"gray"},{"score":{"name":"*","objective":"bswt.cd.Gust"},"color":"gray"}]
+    if score @s hbrs.cd.Gust matches 1.. run data modify storage hbrs:actionbar now append value \
+    [{"text":"Gust ","color":"gray"},{"score":{"name":"*","objective":"hbrs.cd.Gust"},"color":"gray"}]
 
-    data modify storage bswt:actionbar now append value {"text":" & ","color":"gray"}
+    data modify storage hbrs:actionbar now append value {"text":" & ","color":"gray"}
 
-    unless score @s bswt.cd.Mine matches 1.. run data modify storage bswt:actionbar now append value \
+    unless score @s hbrs.cd.Mine matches 1.. run data modify storage hbrs:actionbar now append value \
     {"text":"Mine","color":"white"}
-    if score @s bswt.cd.Mine matches 1.. run data modify storage bswt:actionbar now append value \
-    [{"text":"Mine ","color":"gray"},{"score":{"name":"*","objective":"bswt.cd.Mine"},"color":"gray"}]
+    if score @s hbrs.cd.Mine matches 1.. run data modify storage hbrs:actionbar now append value \
+    [{"text":"Mine ","color":"gray"},{"score":{"name":"*","objective":"hbrs.cd.Mine"},"color":"gray"}]
 
 function main:actionbar/item/lunge:
-    if score @s bswt.cd.Lunge matches 1.. run return run data modify storage bswt:actionbar now append value \
-    [{"text":"Lunge ","color":"gray"},{"score":{"name":"*","objective":"bswt.cd.Lunge"},"color":"gray"}]
-    data modify storage bswt:actionbar now append value \
+    if score @s hbrs.cd.Lunge matches 1.. run return run data modify storage hbrs:actionbar now append value \
+    [{"text":"Lunge ","color":"gray"},{"score":{"name":"*","objective":"hbrs.cd.Lunge"},"color":"gray"}]
+    data modify storage hbrs:actionbar now append value \
     {"text":"Lunge","color":"white"}
 
 function main:actionbar/item/frostbite:
-    if score @s bswt.cd.FrostbiteStomp matches 1.. run return run data modify storage bswt:actionbar now append value \
-    [{"text":"Shatter ","color":"gray"},{"score":{"name":"*","objective":"bswt.cd.FrostbiteStomp"},"color":"gray"}]
-    data modify storage bswt:actionbar now append value \
+    if score @s hbrs.cd.FrostbiteStomp matches 1.. run return run data modify storage hbrs:actionbar now append value \
+    [{"text":"Shatter ","color":"gray"},{"score":{"name":"*","objective":"hbrs.cd.FrostbiteStomp"},"color":"gray"}]
+    data modify storage hbrs:actionbar now append value \
     {"text":"Shatter","color":"white"}
+
+function main:actionbar/item/overload:
+    for i in range(6):
+        if items entity @s weapon.mainhand crossbow[custom_data~{"hbrs.overloadAmmo": Byte(i)}] \
+        data modify storage hbrs:actionbar now append value [{"text":f"Chamber: {i}/5","color":"white"}]

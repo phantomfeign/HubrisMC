@@ -3,7 +3,7 @@
     "replace": true,
     "sounds": [
       {
-        "name": "bswt_texture:entity/player/attack/critical",
+        "name": "hbrs:entity/player/attack/critical",
         "volume": 1.0,
         "pitch": 1.0
       }

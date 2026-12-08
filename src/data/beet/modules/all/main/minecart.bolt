@@ -1,3 +1,5 @@
+from beet import Predicate
+
 entity_type_tag main:minecart/boost_eligible {
     "values": [
         "minecraft:minecart",
@@ -9,9 +11,30 @@ entity_type_tag main:minecart/boost_eligible {
         "minecraft:spawner_minecart"
     ]
 }
-function main:minecart/boost:
-    store result score #minecartX bswt.Math run data get entity @s Motion[0] 10000
-    store result score #minecartZ bswt.Math run data get entity @s Motion[2] 10000
 
-    store result entity @s Motion[0] double 0.0002 run scoreboard players get #minecartX bswt.Math
-    store result entity @s Motion[2] double 0.0002 run scoreboard players get #minecartZ bswt.Math
+for dir in ["forward", "backward"]:
+    ctx.data.predicates[f"main:minecart/holding_{dir}"] = Predicate({
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+            "minecraft:type_specific/player": {
+                "input": {
+                    dir: true
+                }
+            }
+        }
+    })
+
+function main:minecart/tick:
+    if predicate main:minecart/holding_forward on vehicle as @s[type=#main:minecart/boost_eligible] at @s:
+        function main:minecart/boost {str: 0.00105}
+    if predicate main:minecart/holding_backward on vehicle as @s[type=#main:minecart/boost_eligible] at @s:
+        function main:minecart/boost {str: 0.0005}
+
+function main:minecart/boost:
+    if block ~ ~ ~ minecraft:powered_rail[powered=false] run return fail
+    $say $(str)
+    store result score #minecartX hbrs.Math run data get entity @s Motion[0] 1000
+    store result score #minecartZ hbrs.Math run data get entity @s Motion[2] 1000
+    $execute store result entity @s Motion[0] double $(str) run scoreboard players get #minecartX hbrs.Math
+    $execute store result entity @s Motion[2] double $(str) run scoreboard players get #minecartZ hbrs.Math

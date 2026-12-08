@@ -52,7 +52,7 @@ for suffix in ["block", "bricks", "pillar"]:
 for suffix in ["block", "pillar"]:
     SUPPORTS_CRUCIFIX.append(f"minecraft:purpur_{suffix}")
 
-ctx.data.block_tags["bswt:supports_crucifix"] = BlockTag({"values": SUPPORTS_CRUCIFIX})
+ctx.data.block_tags["hbrs:supports_crucifix"] = BlockTag({"values": SUPPORTS_CRUCIFIX})
 
 entity_type_tag main:spirit/kakodaimon {
   "values": [
@@ -104,8 +104,8 @@ loot_table main:spirit/crucifix {
                   "text": "Crucifix",
                   "italic": false
                 },
-                "minecraft:item_model": "bswt_texture:crucifix",
-                "minecraft:custom_data": {"bswt.crucifix": true,"bswt.right_click":true},
+                "minecraft:item_model": "hbrs:crucifix",
+                "minecraft:custom_data": {"hbrs.crucifix": true,"hbrs.right_click":true},
                 "minecraft:consumable": {
                   "animation": "block",
                   "consume_seconds": 9999999,
@@ -134,19 +134,19 @@ function main:spirit/crucifix/tick:
 
         # Marker spawns at the center of the adjacent air block (0.5 away from the wall face),
         # so check 0.6 blocks out to reach inside the neighboring wall blocks:
-        rotated as @s unless block ^ ^0.5 ^-0.6 #bswt:supports_crucifix:
-            if block ~ ~0.5 ~-0.6 #bswt:supports_crucifix run rotate @s 0 0
-            if block ~ ~0.5 ~0.6 #bswt:supports_crucifix run rotate @s 180 0
-            if block ~0.6 ~0.5 ~ #bswt:supports_crucifix run rotate @s 90 0
-            if block ~-0.6 ~0.5 ~ #bswt:supports_crucifix run rotate @s -90 0
+        rotated as @s unless block ^ ^0.5 ^-0.6 #hbrs:supports_crucifix:
+            if block ~ ~0.5 ~-0.6 #hbrs:supports_crucifix run rotate @s 0 0
+            if block ~ ~0.5 ~0.6 #hbrs:supports_crucifix run rotate @s 180 0
+            if block ~0.6 ~0.5 ~ #hbrs:supports_crucifix run rotate @s 90 0
+            if block ~-0.6 ~0.5 ~ #hbrs:supports_crucifix run rotate @s -90 0
         
         rotated as @s:
-            if block ^ ^0.5 ^-0.6 #bswt:supports_crucifix:
+            if block ^ ^0.5 ^-0.6 #hbrs:supports_crucifix:
                 # Shift ^-0.45 from block center (0.5) to sit at 0.05 on the wall surface
                 summon item_display ^ ^0.5 ^-0.45 {
                     item: {
                         id: "minecraft:stick",
-                        components: {"minecraft:item_model": "bswt_texture:crucifix"}
+                        components: {"minecraft:item_model": "hbrs:crucifix"}
                     },
                     Tags: ["crucifixDisplay"]
                 }
@@ -158,7 +158,7 @@ function main:spirit/crucifix/tick:
                     Tags: ["crucifixHitbox"]
                 }
 
-            unless block ^ ^0.5 ^-0.6 #bswt:supports_crucifix run loot spawn ~ ~ ~ loot main:spirit/crucifix
+            unless block ^ ^0.5 ^-0.6 #hbrs:supports_crucifix run loot spawn ~ ~ ~ loot main:spirit/crucifix
         kill @s
 
     # punch interaction
@@ -171,7 +171,7 @@ function main:spirit/crucifix/tick:
     # no walls (crucifixDisplay is at 0.05 off the wall, so ^-0.2 reaches 0.15 into the wall)
     as @s[type=item_display,tag=crucifixDisplay] at @s:
         function main:spirit/crucifix/rotate
-        unless block ^ ^ ^-0.2 #bswt:supports_crucifix:
+        unless block ^ ^ ^-0.2 #hbrs:supports_crucifix:
           playsound minecraft:entity.armor_stand.break block @a ~ ~ ~ 1 1
           loot spawn ~ ~ ~ loot main:spirit/crucifix
           kill @e[limit=1,sort=nearest,type=interaction,tag=crucifixHitbox]
@@ -180,7 +180,7 @@ function main:spirit/crucifix/tick:
 function main:spirit/crucifix/rotate:
     if dimension minecraft:the_nether run return:
         data modify entity @s transformation.left_rotation set value [0f,0f,1f,0f]
-        if predicate bswt:chance/50 run particle minecraft:flame ~ ~ ~ 0.2 0.3 0.2 0.01 1
+        if predicate hbrs:chance/50 run particle minecraft:flame ~ ~ ~ 0.2 0.3 0.2 0.01 1
 
     unless entity @e[type=#main:spirit/kakodaimon,distance=..64] run data modify entity @s transformation.left_rotation set value [0f, 0f, 0f, 1f]
 
@@ -207,26 +207,26 @@ advancement main:spirit/crucifix/use {
 }
 
 function main:spirit/crucifix/holding/clear:
-    tag @s remove bswt.holdingCrucifix
-    function bswt:mob_effect/petrified/clear
-    scoreboard players set @s bswt.usingCrucifix 0
-    scoreboard players set @s bswt.crucifixPower 0
+    tag @s remove hbrs.holdingCrucifix
+    function hbrs:mob_effect/petrified/clear
+    scoreboard players set @s hbrs.usingCrucifix 0
+    scoreboard players set @s hbrs.crucifixPower 0
 
 function main:spirit/crucifix/holding/use:
-    as @s[tag=!bswt.holdingCrucifix]:
-        tag @s add bswt.holdingCrucifix
+    as @s[tag=!hbrs.holdingCrucifix]:
+        tag @s add hbrs.holdingCrucifix
         for sound in ["activate","ambient","power_select"]:
             playsound f"minecraft:block.beacon.{sound}" player @a ~ ~ ~ 0.1 2
-    scoreboard players set @s bswt.usingCrucifix 2
-    scoreboard players add @s bswt.crucifixPower 1
-    function bswt:mob_effect/petrified/apply {duration:1} 
+    scoreboard players set @s hbrs.usingCrucifix 2
+    scoreboard players add @s hbrs.crucifixPower 1
+    function hbrs:mob_effect/petrified/apply {duration:1} 
     
     for particle in ["end_rod", "enchant"]:
-        if predicate bswt:chance/40 particle f"minecraft:{particle}" ~ ~1 ~ 0.5 0.5 0.5 0.02 1
+        if predicate hbrs:chance/40 particle f"minecraft:{particle}" ~ ~1 ~ 0.5 0.5 0.5 0.02 1
 
     advancement revoke @s only main:spirit/crucifix/use
-    if score @s bswt.crucifixPower matches 20..99 as @e[type=#main:spirit/kakodaimon,distance=..6] at @s run function main:spirit/crucifix/holding/victim/normal
-    if score @s bswt.crucifixPower matches 100.. as @e[type=#main:spirit/kakodaimon,distance=..6] at @s run function main:spirit/crucifix/holding/victim/empowered
+    if score @s hbrs.crucifixPower matches 20..99 as @e[type=#main:spirit/kakodaimon,distance=..6] at @s run function main:spirit/crucifix/holding/victim/normal
+    if score @s hbrs.crucifixPower matches 100.. as @e[type=#main:spirit/kakodaimon,distance=..6] at @s run function main:spirit/crucifix/holding/victim/empowered
 
 function main:spirit/crucifix/holding/victim/normal:
     particle minecraft:flame ~ ~1 ~ 0.3 1 0.3 0.02 1
@@ -234,7 +234,7 @@ function main:spirit/crucifix/holding/victim/normal:
     #melee
     for mob in [ "#minecraft:zombies","minecraft:hoglin","minecraft:piglin"]:
         as @s[type=mob]:
-            function bswt:mob_effect/fire/apply_flat
+            function hbrs:mob_effect/fire/apply_flat
             effect give @s minecraft:weakness 1 0 true
 
     #special
@@ -253,8 +253,8 @@ function main:spirit/crucifix/holding/victim/empowered:
 
     for mob in [ "#minecraft:zombies","minecraft:hoglin","minecraft:piglin"]:
         as @s[type=mob]:
-            if predicate bswt:chance/10 damage @s 1 minecraft:magic
-            function bswt:mob_effect/fire/apply_flat
+            if predicate hbrs:chance/10 damage @s 1 minecraft:magic
+            function hbrs:mob_effect/fire/apply_flat
             effect give @s minecraft:weakness 1 0 true
 
     #special
@@ -267,4 +267,4 @@ function main:spirit/crucifix/holding/victim/empowered:
     for mob in ["#minecraft:skeletons","minecraft:witch","minecraft:evoker"]:
         as @s[type=mob]:
             effect give @s minecraft:slowness 1 1 true
-            if predicate bswt:chance/10 damage @s 1 minecraft:magic
+            if predicate hbrs:chance/10 damage @s 1 minecraft:magic

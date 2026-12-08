@@ -11,7 +11,7 @@
 							"function": "minecraft:set_count"
 						}
 					],
-					"value": "bswt:generic/rough_diamond"
+					"value": "hbrs:generic/rough_diamond"
 				},
 				{
 					"type": "minecraft:item",
@@ -86,7 +86,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/iron/iron_sword",
+					"value": "hbrs:equipment/iron/iron_sword",
 					"weight": 5,
 					"functions": [
 						{
@@ -100,7 +100,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/iron/iron_spear",
+					"value": "hbrs:equipment/iron/iron_spear",
 					"weight": 5,
 					"functions": [
 						{

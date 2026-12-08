@@ -1,6 +1,6 @@
-enchantment bswt:dueling {
+enchantment hbrs:dueling {
   "description": {
-    "translate": "enchantment.bswt.dueling",
+    "translate": "enchantment.hbrs.dueling",
     "fallback": "Dueling"
   },
   "effects": {
@@ -8,7 +8,7 @@ enchantment bswt:dueling {
       {
         "effect": {
           "type": "minecraft:run_function",
-          "function": "bswt:enchantment/dueling/tick"
+          "function": "hbrs:enchantment/dueling/tick"
         }
       }
     ]
@@ -30,7 +30,7 @@ enchantment bswt:dueling {
   "exclusive_set": "#minecraft:exclusive_set/damage",
   "weight": 10
 }
-predicate bswt:enchantment/dueling {
+predicate hbrs:enchantment/dueling {
   "condition": "minecraft:all_of",
   "terms": [
     {
@@ -45,6 +45,6 @@ predicate bswt:enchantment/dueling {
     }
   ]
 }
-function bswt:enchantment/dueling/tick:
-    attribute @s minecraft:attack_damage modifier remove bswt.dueling
-    if predicate bswt:enchantment/dueling run attribute @s minecraft:attack_damage modifier add bswt.dueling 3 add_value
+function hbrs:enchantment/dueling/tick:
+    attribute @s minecraft:attack_damage modifier remove hbrs.dueling
+    if predicate hbrs:enchantment/dueling run attribute @s minecraft:attack_damage modifier add hbrs.dueling 3 add_value

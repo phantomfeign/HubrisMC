@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/sweet_berries",
+					"value": "hbrs:food/sweet_berries",
 					"conditions": [
 						{
 							"block": "minecraft:sweet_berry_bush",
@@ -29,7 +29,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/sweet_berries",
+					"value": "hbrs:food/sweet_berries",
 					"functions": [
 						{
 							"count": {

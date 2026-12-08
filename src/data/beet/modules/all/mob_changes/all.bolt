@@ -1,0 +1,168 @@
+entity_type_tag hbrs:spawn/block/surface {
+    "values": [
+        "minecraft:cave_spider",
+        "minecraft:spider",
+        "minecraft:slime",
+        "minecraft:silverfish"
+    ]
+}
+entity_type_tag hbrs:spawn/block/see_sky {
+    "values": [
+        "minecraft:creeper",
+        "minecraft:enderman",
+        "minecraft:witch",
+
+        "minecraft:cave_spider",
+        "minecraft:spider",
+        "minecraft:slime",
+        "minecraft:silverfish"
+    ]
+}
+predicate hbrs:see_sky {
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "minecraft:location": {
+      "can_see_sky": true
+    }
+  }
+}
+predicate hbrs:on_surface {
+	"condition": "minecraft:any_of",
+	"terms": [
+		{
+			"condition": "minecraft:entity_properties",
+			"entity": "this",
+			"predicate": {
+				"minecraft:location": {
+					"position": {
+						"y": {
+							"min": 30,
+							"max": 350
+						}
+					}
+				}
+			}
+		}
+	]
+}
+
+entity_type_tag hbrs:spawn_check {
+    "values": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:drowned",
+        "minecraft:skeleton",
+        "minecraft:parched",
+        "minecraft:stray",
+        "minecraft:bogged",
+        "minecraft:creeper",
+        "minecraft:phantom",
+        "minecraft:spider",
+        "minecraft:cave_spider",
+        "minecraft:silverfish",
+        "minecraft:enderman",
+        "minecraft:snow_golem",
+        "minecraft:iron_golem",
+        "minecraft:elder_guardian",
+        "minecraft:guardian",
+        "minecraft:warden",
+        "minecraft:wither",
+        "minecraft:villager",
+        "minecraft:wandering_trader",
+        "minecraft:area_effect_cloud"
+    ]
+}
+
+function hbrs:mob/all/filter:
+    data modify entity @s drop_chances set value {head:0.0f,chest:0.0f,legs:0.0f,feet:0.0f,mainhand:0.0f,offhand:0.0f} 
+    as @s[tag=hbrs.adjustmentBypass] run return run tag @s add hbrs.spawnChecked
+    as @s[tag=hbrs.filterBypass] run return run function hbrs:mob/all/route
+
+    #behavior of copies
+    if entity @s[tag=hbrs.extraSpawn] at @s return:
+        function hbrs:mob/all/route
+        spreadplayers ~ ~ 2 4 false @s
+
+    #ban
+    at @s if dimension minecraft:overworld if entity @s[type=#hbrs:spawn/block/surface] if predicate hbrs:on_surface run tag @s add hbrs.spawnForbidden
+    at @s if dimension minecraft:overworld if entity @s[type=#hbrs:spawn/block/see_sky] if predicate hbrs:see_sky run tag @s add hbrs.spawnForbidden
+
+    #death to the babies
+    as @s[type=#minecraft:zombies,nbt={IsBaby:1b}] run data merge entity @s {IsBaby:0b}
+
+    #less creepers on surface
+    if entity @s[type=minecraft:creeper] if predicate hbrs:on_surface unless predicate hbrs:chance/10 run tag @s add hbrs.spawnForbidden
+
+    #bye villagers FOR NOW. maybe.
+    as @s[type=minecraft:villager] run tag @s add hbrs.spawnForbidden
+
+    #deletion
+    as @s[tag=hbrs.spawnForbidden] run return run function utility:delete_self
+
+    function hbrs:mob/all/route
+
+    #make a copy
+    for i in range(1,4):
+        chance = (2**(i-1)) * 10
+        if entity @s[tag=!hbrs.extraSpawn] if score #sleep SleepStreak matches (i) if predicate f"hbrs:chance/{chance}" run function hbrs:mob/all/copy_self
+    if entity @s[tag=!hbrs.extraSpawn] if score #sleep SleepStreak matches 4.. run function hbrs:mob/all/copy_self
+    
+
+
+function hbrs:mob/all/copy_self:
+    unless entity @s[type=#hbrs:hostiles] run return fail
+    for mob in [
+        "zombie",
+        "husk",
+        "drowned",
+        "skeleton",
+        "parched",
+        "stray",
+        "bogged",
+        "spider"
+    ]:
+        as @s[type=f"minecraft:{mob}"] run return run summon f"minecraft:{mob}" ~ ~ ~ {Tags:["hbrs.extraSpawn"]}
+
+function hbrs:mob/all/route:
+    data modify entity @s drop_chances set value {head:0.0f,chest:0.0f,legs:0.0f,feet:0.0f,mainhand:0.0f,offhand:0.0f} 
+    tag @s add hbrs.spawnChecked
+    #prevent trial goons from being modified
+    as @s[tag=hbrs.trialChamberSpawn] run return run effect give @s minecraft:glowing 2 0 true
+    MOBS = [
+        "horse",
+        "zombie",
+        "husk",
+        "drowned",
+        "skeleton",
+        "parched",
+        "stray",
+        "bogged",
+        "creeper",
+        "phantom",
+        "spider",
+        "cave_spider",
+        "silverfish",
+        "enderman",
+        "creaking",
+        "snow_golem",
+        "iron_golem",
+        "elder_guardian",
+        "guardian",
+        "warden","wither",
+        "wandering_trader",
+        "area_effect_cloud"
+    ]
+    for i in MOBS:
+        if entity @s[type=f"minecraft:{i}"] run function f"hbrs:mob/{i}/spawn"
+
+function utility:delete_self:
+    #kill with no loot
+    effect give @s invisibility infinite
+    data merge entity @s {NoAI:1b,Silent:1b,DeathLootTable:"hbrs:empty"}
+    tp @s ~ -100 ~
+    as @s[type=!minecraft:slime] run kill @s
+    as @s[type=minecraft:slime]: 
+        tp @s ~ -1000 ~
+        kill @s
+

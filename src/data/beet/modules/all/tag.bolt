@@ -1,23 +1,23 @@
-timeline_tag bswt:asphodel {
+timeline_tag hbrs:asphodel {
     "values": [
         "#minecraft:universal",
-        "bswt:asphodel",
-        "bswt:asphodel_moon"
+        "hbrs:asphodel",
+        "hbrs:asphodel_moon"
     ]
 }
-item_tag bswt:no_sweeping {
+item_tag hbrs:no_sweeping {
     "values": [
         "#minecraft:spears",
         "#minecraft:axes",
         "minecraft:trident"
     ]
 }
-damage_type bswt:rose_gold {
+damage_type hbrs:rose_gold {
   "message_id": "rose_gold",
   "scaling": "when_caused_by_living_non_player",
   "exhaustion": 0
 }
-damage_type bswt:shadowbolt {
+damage_type hbrs:shadowbolt {
   "message_id": "shadowbolt",
   "scaling": "when_caused_by_living_non_player",
   "exhaustion": 0
@@ -25,11 +25,11 @@ damage_type bswt:shadowbolt {
 damage_type_tag bypasses_cooldown {
     "values": [
         "minecraft:arrow",
-        "bswt:rose_gold",
-        "bswt:shadowbolt"
+        "hbrs:rose_gold",
+        "hbrs:shadowbolt"
     ]
 }
-damage_type_tag bswt:is_melee {
+damage_type_tag hbrs:is_melee {
     "values": [
         "minecraft:player_attack",
         "minecraft:mob_attack_no_aggro",
@@ -37,7 +37,7 @@ damage_type_tag bswt:is_melee {
         "minecraft:mace_smash"
     ]
 }
-entity_type_tag bswt:hostiles {
+entity_type_tag hbrs:hostiles {
     "values": [
         "minecraft:husk",
         "minecraft:zombie",
@@ -57,7 +57,7 @@ entity_type_tag bswt:hostiles {
         "minecraft:phantom"
     ]
 }
-entity_type_tag bswt:passive_mobs {
+entity_type_tag hbrs:passive_mobs {
     "values": [
         "minecraft:allay",
         "minecraft:armadillo",
@@ -95,67 +95,72 @@ entity_type_tag bswt:passive_mobs {
         "minecraft:zombie_horse"
     ]
 }
-entity_type_tag bswt:is_passive {
+entity_type_tag hbrs:is_passive {
     "values": [
-        "#bswt:nonliving_entity",
-        "#bswt:passive_mobs"
+        "#hbrs:nonliving_entity",
+        "#hbrs:passive_mobs"
     ]
 }
-entity_type_tag bswt:living_creature {
+entity_type_tag hbrs:living_entity {
     "values": [
-        "#bswt:hostiles",
-        "#bswt:passive_mobs"
+        "#hbrs:hostiles",
+        "#hbrs:passive_mobs"
     ]
 }
-entity_type_tag bswt:nonliving_entity {
+entity_type_tag hbrs:nonliving_entity {
     "values": [
         "minecraft:item",
+        "minecraft:item_display",
         "minecraft:item_frame",
-        "minecraft:area_effect_cloud",
+        "minecraft:text_display",
+        "minecraft:block_display",
+        "minecraft:marker",
         "minecraft:armor_stand",
+        "minecraft:glow_item_frame",
+        "minecraft:spawner_minecart",
+        "minecraft:ominous_item_spawner",
+        "minecraft:leash_knot",
+        "minecraft:painting",
+        "minecraft:tnt_minecart",
+        "minecraft:minecart",
+        "minecraft:chest_minecart",
+        "minecraft:hopper_minecart",
+        "minecraft:furnace_minecart",
+        "minecraft:command_block_minecart",
+        "minecraft:shulker_bullet",
         "minecraft:arrow",
-        "minecraft:dragon_fireball",
-        "minecraft:fireball",
+        "minecraft:wind_charge",
         "minecraft:ender_pearl",
-        "minecraft:small_fireball",
+        "minecraft:egg",
+        "minecraft:experience_bottle",
+        "minecraft:experience_orb",
         "minecraft:eye_of_ender",
+        "minecraft:area_effect_cloud",
+        "minecraft:breeze_wind_charge",
+        "minecraft:fireball",
+        "minecraft:firework_rocket",
+        "minecraft:small_fireball",
+        "minecraft:dragon_fireball",
+        "minecraft:falling_block",
+        "minecraft:trident",
+        "minecraft:spectral_arrow",
+        "minecraft:tnt",
+        "minecraft:lightning_bolt",
+        "minecraft:llama_spit",
+        "minecraft:snowball",
+        "minecraft:wither_skull",
+        "minecraft:evoker_fangs",
         "minecraft:splash_potion",
         "minecraft:lingering_potion",
-        "minecraft:firework_rocket",
-        "minecraft:leash_knot",
-        "minecraft:llama_spit",
-        "minecraft:painting",
-        "minecraft:shulker_bullet",
-        "minecraft:snowball",
-        "minecraft:spectral_arrow",
-        "minecraft:trident",
-        "minecraft:tnt",
-        "minecraft:falling_block",
-        "minecraft:minecart",
-        "minecraft:command_block_minecart",
-        "minecraft:furnace_minecart",
-        "minecraft:spawner_minecart",
-        "minecraft:hopper_minecart",
-        "minecraft:chest_minecart",
-        "minecraft:tnt_minecart",
-        "minecraft:wither_skull",
-        "minecraft:experience_orb",
-        "minecraft:experience_bottle",
         "#minecraft:boat",
         "#minecraft:impact_projectiles",
         "minecraft:end_crystal",
-        "minecraft:evoker_fangs",
         "minecraft:fishing_bobber",
         "minecraft:interaction",
-        "minecraft:item_display",
-        "minecraft:block_display",
-        "minecraft:lightning_bolt",
-        "minecraft:marker",
-        "minecraft:sulfur_cube",
-        "minecraft:text_display"
+        "minecraft:sulfur_cube"
     ]
 }
-entity_type_tag bswt:cant_ice_statue {
+entity_type_tag hbrs:cant_ice_statue {
     "values": [
         "minecraft:player",
         "minecraft:creeper",
@@ -163,7 +168,7 @@ entity_type_tag bswt:cant_ice_statue {
         "minecraft:slime"
     ]
 }
-entity_type_tag bswt:cant_transfer_fire {
+entity_type_tag hbrs:cant_transfer_fire {
     "values": [
         "minecraft:player",
         "#minecraft:arrows",
@@ -171,7 +176,7 @@ entity_type_tag bswt:cant_transfer_fire {
         "minecraft:fireball"
     ]
 }
-block_tag bswt:tall_flowers {
+block_tag hbrs:tall_flowers {
   "values": [
     "minecraft:sunflower",
     "minecraft:lilac",
@@ -181,7 +186,7 @@ block_tag bswt:tall_flowers {
   ]
 }
 
-block_tag bswt:nonsolid {
+block_tag hbrs:nonsolid {
   "values": [
     "#minecraft:air",
     "minecraft:water",
@@ -190,7 +195,7 @@ block_tag bswt:nonsolid {
     "minecraft:fire",
     "minecraft:soul_fire",
     "#minecraft:small_flowers",
-    "#bswt:tall_flowers",
+    "#hbrs:tall_flowers",
     "#minecraft:saplings",
     "#minecraft:crops",
     "#minecraft:cave_vines",

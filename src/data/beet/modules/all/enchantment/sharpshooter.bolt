@@ -8,7 +8,7 @@ enchantment power {
       {
         "effect": {
           "type": "run_function",
-          "function": "bswt:enchantment/sharpshooter/call"
+          "function": "hbrs:enchantment/sharpshooter/call"
         }
       }
     ]
@@ -26,82 +26,82 @@ enchantment power {
     "mainhand"
   ],
   "supported_items": "#minecraft:enchantable/crossbow",
-  "exclusive_set": "#bswt:exclusive_set/crossbow_type",
+  "exclusive_set": "#hbrs:exclusive_set/crossbow_type",
   "weight": 10
 }
-function bswt:enchantment/sharpshooter/call:
+function hbrs:enchantment/sharpshooter/call:
     data merge entity @s {NoGravity:1b}
-    tag @s add bswt.FastArrow
-    tag @s add bswt.timed_projectile
+    tag @s add hbrs.FastArrow
+    tag @s add hbrs.timed_projectile
     on origin:
         scoreboard players set $strength player_motion.api.launch -2000
         at @s run function player_motion:api/launch_looking
 
-    scoreboard players add @s bswt.projectileLifeSpan 15
+    scoreboard players add @s hbrs.projectileLifeSpan 15
     # get initial velocity
-    execute store result score #projectileX bswt.Math run data get entity @s Motion[0] 1000
-    execute store result score #projectileY bswt.Math run data get entity @s Motion[1] 1000
-    execute store result score #projectileZ bswt.Math run data get entity @s Motion[2] 1000
+    execute store result score #projectileX hbrs.Math run data get entity @s Motion[0] 1000
+    execute store result score #projectileY hbrs.Math run data get entity @s Motion[1] 1000
+    execute store result score #projectileZ hbrs.Math run data get entity @s Motion[2] 1000
 
-    scoreboard players operation #projectileX bswt.Math *= #150 bswt.Math
-    scoreboard players operation #projectileX bswt.Math /= #100 bswt.Math
+    scoreboard players operation #projectileX hbrs.Math *= #150 hbrs.Math
+    scoreboard players operation #projectileX hbrs.Math /= #100 hbrs.Math
 
-    scoreboard players operation #projectileY bswt.Math *= #150 bswt.Math
-    scoreboard players operation #projectileY bswt.Math /= #100 bswt.Math
+    scoreboard players operation #projectileY hbrs.Math *= #150 hbrs.Math
+    scoreboard players operation #projectileY hbrs.Math /= #100 hbrs.Math
 
-    scoreboard players operation #projectileZ bswt.Math *= #150 bswt.Math
-    scoreboard players operation #projectileZ bswt.Math /= #100 bswt.Math
+    scoreboard players operation #projectileZ hbrs.Math *= #150 hbrs.Math
+    scoreboard players operation #projectileZ hbrs.Math /= #100 hbrs.Math
 
     # write velocity back
-    execute store result entity @s Motion[0] double 0.001 run scoreboard players get #projectileX bswt.Math
-    execute store result entity @s Motion[1] double 0.001 run scoreboard players get #projectileY bswt.Math
-    execute store result entity @s Motion[2] double 0.001 run scoreboard players get #projectileZ bswt.Math
+    execute store result entity @s Motion[0] double 0.001 run scoreboard players get #projectileX hbrs.Math
+    execute store result entity @s Motion[1] double 0.001 run scoreboard players get #projectileY hbrs.Math
+    execute store result entity @s Motion[2] double 0.001 run scoreboard players get #projectileZ hbrs.Math
 
-function bswt:enchantment/sharpshooter/arrow_tick:
-    scoreboard players add @s bswt.arrowAge 1
+function hbrs:enchantment/sharpshooter/arrow_tick:
+    scoreboard players add @s hbrs.arrowAge 1
 
-    execute store result score #projectileX bswt.Math run data get entity @s Motion[0] 8192
-    execute store result score #projectileY bswt.Math run data get entity @s Motion[1] 8192
-    execute store result score #projectileZ bswt.Math run data get entity @s Motion[2] 8192
+    execute store result score #projectileX hbrs.Math run data get entity @s Motion[0] 8192
+    execute store result score #projectileY hbrs.Math run data get entity @s Motion[1] 8192
+    execute store result score #projectileZ hbrs.Math run data get entity @s Motion[2] 8192
 
     #Get unit vector
-    summon marker 0.0 0.0 0.0 {Tags:["bswt.UnitVector"]}
-    execute as @e[type=marker,tag=bswt.UnitVector] run function bswt:enchantment/sharpshooter/get_unit_vector
+    summon marker 0.0 0.0 0.0 {Tags:["hbrs.UnitVector"]}
+    execute as @e[type=marker,tag=hbrs.UnitVector] run function hbrs:enchantment/sharpshooter/get_unit_vector
 
-    if score @s bswt.arrowAge matches 1 run function bswt:enchantment/sharpshooter/get_speed
+    if score @s hbrs.arrowAge matches 1 run function hbrs:enchantment/sharpshooter/get_speed
 
-    if score @s bswt.arrowAge matches 2 positioned 0.0 0.0 0.0 facing entity \
-    @e[limit=1,type=marker,tag=bswt.UnitVector] feet positioned as @s run function bswt:enchantment/sharpshooter/ring/1
-    if score @s bswt.arrowAge matches 3 positioned 0.0 0.0 0.0 facing entity \
-    @e[limit=1,type=marker,tag=bswt.UnitVector] feet positioned as @s run function bswt:enchantment/sharpshooter/ring/2
-    if score @s bswt.arrowAge matches 3 run tag @s remove bswt.FastArrow
-    kill @e[type=marker,tag=bswt.UnitVector]
+    if score @s hbrs.arrowAge matches 2 positioned 0.0 0.0 0.0 facing entity \
+    @e[limit=1,type=marker,tag=hbrs.UnitVector] feet positioned as @s run function hbrs:enchantment/sharpshooter/ring/1
+    if score @s hbrs.arrowAge matches 3 positioned 0.0 0.0 0.0 facing entity \
+    @e[limit=1,type=marker,tag=hbrs.UnitVector] feet positioned as @s run function hbrs:enchantment/sharpshooter/ring/2
+    if score @s hbrs.arrowAge matches 3 run tag @s remove hbrs.FastArrow
+    kill @e[type=marker,tag=hbrs.UnitVector]
 
-function bswt:enchantment/sharpshooter/get_speed:
-    scoreboard players operation #speed.x bswt.Math = #projectileX bswt.Math
-    scoreboard players operation #speed.x bswt.Math /= #motion.unit.x bswt.Math
-    scoreboard players operation #speed.y bswt.Math = #projectileY bswt.Math
-    scoreboard players operation #speed.y bswt.Math /= #motion.unit.y bswt.Math
-    scoreboard players operation #speed.z bswt.Math = #projectileZ bswt.Math
-    scoreboard players operation #speed.z bswt.Math /= #motion.unit.z bswt.Math
+function hbrs:enchantment/sharpshooter/get_speed:
+    scoreboard players operation #speed.x hbrs.Math = #projectileX hbrs.Math
+    scoreboard players operation #speed.x hbrs.Math /= #motion.unit.x hbrs.Math
+    scoreboard players operation #speed.y hbrs.Math = #projectileY hbrs.Math
+    scoreboard players operation #speed.y hbrs.Math /= #motion.unit.y hbrs.Math
+    scoreboard players operation #speed.z hbrs.Math = #projectileZ hbrs.Math
+    scoreboard players operation #speed.z hbrs.Math /= #motion.unit.z hbrs.Math
 
-    scoreboard players operation #speed bswt.Math = #speed.x bswt.Math
-    scoreboard players operation #speed bswt.Math > #speed.y bswt.Math
-    scoreboard players operation #speed bswt.Math > #speed.z bswt.Math 
+    scoreboard players operation #speed hbrs.Math = #speed.x hbrs.Math
+    scoreboard players operation #speed hbrs.Math > #speed.y hbrs.Math
+    scoreboard players operation #speed hbrs.Math > #speed.z hbrs.Math 
 
-function bswt:enchantment/sharpshooter/get_unit_vector:
-    execute store result entity @s Pos[0] double 0.00012207031 run scoreboard players get #projectileX bswt.Math
-    execute store result entity @s Pos[1] double 0.00012207031 run scoreboard players get #projectileY bswt.Math
-    execute store result entity @s Pos[2] double 0.00012207031 run scoreboard players get #projectileZ bswt.Math
+function hbrs:enchantment/sharpshooter/get_unit_vector:
+    execute store result entity @s Pos[0] double 0.00012207031 run scoreboard players get #projectileX hbrs.Math
+    execute store result entity @s Pos[1] double 0.00012207031 run scoreboard players get #projectileY hbrs.Math
+    execute store result entity @s Pos[2] double 0.00012207031 run scoreboard players get #projectileZ hbrs.Math
 
     execute positioned 0.0 0.0 0.0 facing entity @s feet run tp @s ^ ^ ^0.5
 
-    execute store result score #motion.unit.x bswt.Math run data get entity @s Pos[0] 256
-    execute store result score #motion.unit.y bswt.Math run data get entity @s Pos[1] 256
-    execute store result score #motion.unit.z bswt.Math run data get entity @s Pos[2] 256
+    execute store result score #motion.unit.x hbrs.Math run data get entity @s Pos[0] 256
+    execute store result score #motion.unit.y hbrs.Math run data get entity @s Pos[1] 256
+    execute store result score #motion.unit.z hbrs.Math run data get entity @s Pos[2] 256
 
 
-function bswt:enchantment/sharpshooter/ring/1:
+function hbrs:enchantment/sharpshooter/ring/1:
     particle cloud ^ ^0.0 ^ ^ ^3000000.0 ^ 0.0000001 0
     particle cloud ^0.0 ^0.0 ^ ^1148050.2970952694 ^2771638.5975338602 ^ 0.0000001 0
     particle cloud ^0.0 ^0.0 ^ ^2121320.3435596423 ^2121320.343559643 ^ 0.0000001 0
@@ -119,7 +119,7 @@ function bswt:enchantment/sharpshooter/ring/1:
     particle cloud ^-0.0 ^0.0 ^ ^-2121320.3435596433 ^2121320.3435596423 ^ 0.0000001 0
     particle cloud ^-0.0 ^0.0 ^ ^-1148050.2970952687 ^2771638.5975338607 ^ 0.0000001 0
 
-function bswt:enchantment/sharpshooter/ring/2:
+function hbrs:enchantment/sharpshooter/ring/2:
     particle cloud ^ ^0.0 ^ ^ ^2000000.0 ^ 0.0000001 0
     particle cloud ^0.0 ^0.0 ^ ^999999.9999999999 ^1732050.8075688775 ^ 0.0000001 0
     particle cloud ^0.0 ^0.0 ^ ^1732050.8075688772 ^1000000.0000000002 ^ 0.0000001 0

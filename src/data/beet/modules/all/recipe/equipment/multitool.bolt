@@ -1,6 +1,5 @@
 from beet import Recipe
-from beet:all/utils/tiers import TIERS, TIER_LOOKUP, NUMBER_LOOKUP
-
+from beet:all/utils/tiers import TIERS, TIER_LOOKUP
 MULTITOOL_TIERS = [
     {"tier": "diamond", "addition": "emerald", "material": "diamond"},
     {"tier": "netherite", "addition": "emerald", "material": "netherite_ingot"},
@@ -62,14 +61,14 @@ def make_result(tier, tool_name, cfg):
     else:
         result_id = f"minecraft:{tier}_{cfg['result_base']}"
 
-    custom_data = {"bswt:multitool": tool_name}
+    custom_data = {"hbrs:multitool": tool_name}
     if tier == "rose_gold":
-        custom_data["bswt_rose_gold"] = True
+        custom_data["hbrs_rose_gold"] = True
 
     if tier in CUSTOM_NAMES:
         item_name = {"text": f"{CUSTOM_NAMES[tier]} {tool_name.capitalize()}", "color": "aqua"}
     else:
-        item_name = {"translate": f"item.bswt.{tier}_{tool_name}", "italic": false}
+        item_name = {"translate": f"item.hbrs.{tier}_{tool_name}", "italic": false}
     if tier == "rose_gold":
         dmg_color = "#e69cb8"  
     else:
@@ -82,7 +81,7 @@ def make_result(tier, tool_name, cfg):
 
     components = {
         "minecraft:item_name": item_name,
-        "minecraft:item_model": f"bswt_texture:{tier}_{tool_name}",
+        "minecraft:item_model": f"hbrs:{tier}_{tool_name}",
         "minecraft:custom_data": custom_data,
         "minecraft:tooltip_display": {"hidden_components": ["minecraft:attribute_modifiers"]},
         "minecraft:lore": lore,
@@ -95,14 +94,14 @@ def make_result(tier, tool_name, cfg):
         "minecraft:attribute_modifiers": [
             {
                 "type": "minecraft:attack_damage",
-                "id": f"bswt:{tier}_{tool_name}",
+                "id": f"hbrs:{tier}_{tool_name}",
                 "amount": attack_damage - 1,
                 "operation": "add_value",
                 "slot": "mainhand",
             },
             {
                 "type": "minecraft:attack_speed",
-                "id": f"bswt:{tier}_{tool_name}",
+                "id": f"hbrs:{tier}_{tool_name}",
                 "amount": round(-(4 - attack_speed), 1),
                 "operation": "add_value",
                 "slot": "mainhand",
@@ -113,7 +112,7 @@ def make_result(tier, tool_name, cfg):
         lore.append(
             {"text": "Lifesteals, and regenerates when you do.", "color": "gray", "italic": false}
         )
-        components["minecraft:damage_type"] = "bswt:rose_gold"
+        components["minecraft:damage_type"] = "hbrs:rose_gold"
 
     return {
         "id": result_id,
@@ -129,7 +128,7 @@ for entry in MULTITOOL_TIERS:
 
         # CRAFTING
         if "base_item" in entry:
-            ctx.data.recipes[f"bswt:equipment/crafted/{tier}/{name}"] = Recipe({
+            ctx.data.recipes[f"hbrs:equipment/crafted/{tier}/{name}"] = Recipe({
                 "type": "minecraft:crafting_shaped",
                 "category": "equipment",
                 "pattern": cfg["pattern"],
@@ -145,7 +144,7 @@ for entry in MULTITOOL_TIERS:
                 f"minecraft:golden_{cfg['result_base']}",
                 f"minecraft:golden_{cfg['secondary']}",
             ]
-            ctx.data.recipes[f"bswt:equipment/smithed/{tier}/{name}"] = Recipe({
+            ctx.data.recipes[f"hbrs:equipment/smithed/{tier}/{name}"] = Recipe({
                 "type": "minecraft:smithing_transform",
                 "template": f"minecraft:{entry['addition']}",
                 "base": gold_tools,

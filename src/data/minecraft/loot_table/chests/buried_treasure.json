@@ -78,7 +78,7 @@
 							"function": "minecraft:set_count"
 						}
 					],
-					"value": "bswt:generic/rough_diamond",
+					"value": "hbrs:generic/rough_diamond",
 					"weight": 3
 				}
 			],
@@ -91,7 +91,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/gold/random_gold_equipment",
+					"value": "hbrs:equipment/gold/random_gold_equipment",
 					"functions": [
 						{
 							"function": "minecraft:set_damage",

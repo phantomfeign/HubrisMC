@@ -1,5 +1,5 @@
 from beet import Predicate
-predicate bswt:player/can_crit {
+predicate hbrs:player/can_crit {
     "condition": "minecraft:all_of",
     "terms": [
         {
@@ -79,7 +79,7 @@ predicate bswt:player/can_crit {
         }
     ]
 }
-predicate bswt:player/input/jump {
+predicate hbrs:player/input/jump {
     "condition":"minecraft:entity_properties",
     "entity": "this",
     "predicate": {
@@ -90,7 +90,7 @@ predicate bswt:player/input/jump {
         }
     }
 }
-predicate bswt:player/input/sneak {
+predicate hbrs:player/input/sneak {
     "condition":"minecraft:entity_properties",
     "entity": "this",
     "predicate": {
@@ -101,7 +101,7 @@ predicate bswt:player/input/sneak {
         }
     }
 }
-predicate bswt:flag/on_ground {
+predicate hbrs:flag/on_ground {
 	"condition": "minecraft:entity_properties",
 	"entity": "this",
 	"predicate": {
@@ -110,7 +110,7 @@ predicate bswt:flag/on_ground {
 		}
 	}
 }
-predicate bswt:enchantment/overload {
+predicate hbrs:enchantment/overload {
     "condition": "minecraft:entity_properties",
     "entity": "this",
     "predicate": {
@@ -119,7 +119,7 @@ predicate bswt:enchantment/overload {
                 "predicates": {
                     "minecraft:enchantments": [
                         {
-                            "enchantments": "bswt:overload",
+                            "enchantments": "hbrs:overload",
                             "levels": 1
                         }
                     ]
@@ -128,7 +128,7 @@ predicate bswt:enchantment/overload {
         }
     }
 }
-predicate bswt:enchantment/infinity {
+predicate hbrs:enchantment/infinity {
 	"condition": "minecraft:any_of",
 	"terms": [
 		{
@@ -173,7 +173,7 @@ predicate bswt:enchantment/infinity {
 		}
 	]
 }
-predicate bswt:enchantment/hefty {
+predicate hbrs:enchantment/hefty {
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
@@ -182,7 +182,7 @@ predicate bswt:enchantment/hefty {
         "predicates": {
           "minecraft:enchantments": [
             {
-              "enchantments": "bswt:hefty",
+              "enchantments": "hbrs:hefty",
               "levels": 1
             }
           ]
@@ -196,12 +196,12 @@ CHANCES=[50,40,33,30,25,20,10,5]
 
 for chance in CHANCES:
     value=chance/100
-    ctx.data.predicates[f"bswt:chance/{chance}"] = Predicate ({
+    ctx.data.predicates[f"hbrs:chance/{chance}"] = Predicate ({
     "condition": "minecraft:random_chance",
     "chance": value
     })
 
-predicate bswt:mob/has_target {
+predicate hbrs:mob/has_target {
 	"condition": "minecraft:entity_properties",
 	"entity": "this",
 	"predicate": {
@@ -210,7 +210,7 @@ predicate bswt:mob/has_target {
 		}
 	}
 }
-predicate bswt:flag/arrow_in_ground {
+predicate hbrs:flag/arrow_in_ground {
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {

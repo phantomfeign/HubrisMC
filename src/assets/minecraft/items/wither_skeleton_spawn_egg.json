@@ -6,7 +6,7 @@
 			{
         "model": {
 				"type": "minecraft:model",
-				"model": "bswt_texture:item/overseer_veil_worn"
+				"model": "hbrs:item/overseer_veil_worn"
 
 				},
 				"when": [
@@ -16,7 +16,7 @@
 		],
 		"fallback": {
 			"type": "minecraft:model",
-			"model": "bswt_texture:item/overseer_veil"
+			"model": "hbrs:item/overseer_veil"
 
 		}
 	}

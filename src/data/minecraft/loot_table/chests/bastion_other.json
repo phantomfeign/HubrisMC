@@ -33,7 +33,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/ranged/gilded_crossbow",
+					"value": "hbrs:equipment/ranged/gilded_crossbow",
 					"weight": 5
 				},
 				{
@@ -201,7 +201,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/adamantine_upgrade"
+					"value": "hbrs:generic/adamantine_upgrade"
 				}
 			],
 			"rolls": 1

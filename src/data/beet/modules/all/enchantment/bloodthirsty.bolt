@@ -1,7 +1,7 @@
-enchantment bswt:bloodthirsty {
+enchantment hbrs:bloodthirsty {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.bloodthirsty"
+		"translate": "enchantment.hbrs.bloodthirsty"
 	},
 	"effects": {
 		"minecraft:post_attack": [
@@ -88,7 +88,7 @@ enchantment bswt:bloodthirsty {
 				},
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/blood_soaked/fx"
+					"function": "hbrs:enchantment/blood_soaked/fx"
 				},
 				"enchanted": "attacker",
 				"affected": "victim"
@@ -99,6 +99,26 @@ enchantment bswt:bloodthirsty {
 				"effect": {
 					"type": "minecraft:add",
 					"value": -2
+				},
+				"requirements": {
+					"condition": "minecraft:inverted",
+					"term": {
+						"condition": "minecraft:entity_properties",
+						"entity": "attacker",
+						"predicate": {
+							"minecraft:equipment": {
+								"mainhand": {
+									"predicates": {
+										"minecraft:enchantments": [
+											{
+												"enchantments": "minecraft:sharpness"
+											}
+										]
+									}
+								}
+							}
+						}
+					}
 				}
 			}
 		]
@@ -119,7 +139,7 @@ enchantment bswt:bloodthirsty {
 	"weight": 2
 }
 
-function bswt:enchantment/blood_soaked/fx:
+function hbrs:enchantment/blood_soaked/fx:
     positioned ~ ~2 ~:
         particle minecraft:raid_omen ~ ~ ~ 0 0.5 0 0.1 0
         particle minecraft:soul ~ ~ ~ 0 0 0 0.1 5

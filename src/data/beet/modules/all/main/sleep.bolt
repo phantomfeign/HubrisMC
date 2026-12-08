@@ -8,19 +8,19 @@ function utility:time_monitor:
     schedule function utility:time_monitor 1t replace
 
 function main:sleep/advance_time:
-    unless entity @a[tag=!bswt.sleeping]:
+    unless entity @a[tag=!hbrs.sleeping]:
         function main:sleep/messages
-        as @a[tag=bswt.sleeping] at @s:
+        as @a[tag=hbrs.sleeping] at @s:
             tp @s ~ ~0.1 ~
             spawnpoint @s ~ ~ ~
-        tag @a remove bswt.sleeping
+        tag @a remove hbrs.sleeping
         if score #sleep SleepStreak matches 4.. run return fail
         scoreboard players add #sleep SleepStreak 1
         time set day
     scoreboard players set #sleep SleepAttempt 0
 
 function main:sleep/night_start:
-    as @e[type=minecraft:wandering_trader] run function bswt:mob/wandering_trader/depart
+    as @e[type=minecraft:wandering_trader] run function hbrs:mob/wandering_trader/depart
     if score #sleep SleepStreak matches 5 run function main:sleep/blood_moon/start
 
 function main:sleep/day_start:
@@ -30,9 +30,9 @@ function main:sleep/day_start:
     if score #sleep BloodMoonActive matches 1: 
         scoreboard players set #sleep SleepStreak 0
         scoreboard players set #sleep BloodMoonActive 0
-        unless score @s bswt.maxHealth matches 20.. run scoreboard players set @s bswt.maxHealth 18
+        unless score @s hbrs.maxHealth matches 20.. run scoreboard players set @s hbrs.maxHealth 18
     if score #sleep SleepStreak matches ..-1 run scoreboard players set #sleep SleepStreak 0
-    as @a unless score @s MaxHealth matches 20.. run function bswt:main/health/change/increase
+    as @a unless score @s MaxHealth matches 20.. run function hbrs:main/health/change/increase
 
 function main:sleep/messages:
     if score #sleep SleepStreak matches 0 run tellraw @a {"text":"You feel well rested.","color":"#f6f6ff"}
@@ -62,8 +62,8 @@ function main:sleep/blood_moon/start:
         playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 1 0.1
         
         positioned ~ ~200 ~ positioned over motion_blocking: 
-            summon minecraft:phantom ~ ~ ~ {Tags:[bswt.filterBypass],Motion:[1,1,0]}
-            summon minecraft:phantom ~ ~ ~ {Tags:[bswt.filterBypass],Motion:[1,1,1]}
-            summon minecraft:phantom ~ ~ ~ {Tags:[bswt.filterBypass],Motion:[0,2,1]}
-            summon minecraft:phantom ~ ~ ~ {Tags:[bswt.filterBypass],Motion:[1,1,1]}
+            summon minecraft:phantom ~ ~ ~ {Tags:[hbrs.filterBypass],Motion:[1,1,0]}
+            summon minecraft:phantom ~ ~ ~ {Tags:[hbrs.filterBypass],Motion:[1,1,1]}
+            summon minecraft:phantom ~ ~ ~ {Tags:[hbrs.filterBypass],Motion:[0,2,1]}
+            summon minecraft:phantom ~ ~ ~ {Tags:[hbrs.filterBypass],Motion:[1,1,1]}
 

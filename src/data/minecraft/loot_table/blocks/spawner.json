@@ -5,7 +5,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "bswt:generic/shard"
+          "value": "hbrs:generic/shard"
         }
       ]
     }

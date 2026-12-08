@@ -1,7 +1,7 @@
-enchantment bswt:bracing {
+enchantment hbrs:bracing {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.bracing",
+		"translate": "enchantment.hbrs.bracing",
 		"fallback": "Bracing"
 	},
 	"effects": {

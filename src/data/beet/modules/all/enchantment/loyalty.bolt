@@ -1,17 +1,17 @@
-function bswt:enchantment/loyalty/spawn:
-    store result score #projectileX bswt.Math run data get entity @s Motion[0] 1000
-    store result score #projectileY bswt.Math run data get entity @s Motion[1] 1000
-    store result score #projectileZ bswt.Math run data get entity @s Motion[2] 1000
+function hbrs:enchantment/loyalty/spawn:
+    store result score #projectileX hbrs.Math run data get entity @s Motion[0] 1000
+    store result score #projectileY hbrs.Math run data get entity @s Motion[1] 1000
+    store result score #projectileZ hbrs.Math run data get entity @s Motion[2] 1000
 
-    scoreboard players operation #projectileX bswt.Math *= #150 bswt.Math
-    scoreboard players operation #projectileX bswt.Math /= #100 bswt.Math
+    scoreboard players operation #projectileX hbrs.Math *= #150 hbrs.Math
+    scoreboard players operation #projectileX hbrs.Math /= #100 hbrs.Math
 
-    scoreboard players operation #projectileY bswt.Math *= #150 bswt.Math
-    scoreboard players operation #projectileY bswt.Math /= #100 bswt.Math
+    scoreboard players operation #projectileY hbrs.Math *= #150 hbrs.Math
+    scoreboard players operation #projectileY hbrs.Math /= #100 hbrs.Math
 
-    scoreboard players operation #projectileZ bswt.Math *= #150 bswt.Math
-    scoreboard players operation #projectileZ bswt.Math /= #100 bswt.Math
+    scoreboard players operation #projectileZ hbrs.Math *= #150 hbrs.Math
+    scoreboard players operation #projectileZ hbrs.Math /= #100 hbrs.Math
 
-    store result entity @s Motion[0] double 0.001 run scoreboard players get #projectileX bswt.Math
-    store result entity @s Motion[1] double 0.001 run scoreboard players get #projectileY bswt.Math
-    store result entity @s Motion[2] double 0.001 run scoreboard players get #projectileZ bswt.Math
+    store result entity @s Motion[0] double 0.001 run scoreboard players get #projectileX hbrs.Math
+    store result entity @s Motion[1] double 0.001 run scoreboard players get #projectileY hbrs.Math
+    store result entity @s Motion[2] double 0.001 run scoreboard players get #projectileZ hbrs.Math

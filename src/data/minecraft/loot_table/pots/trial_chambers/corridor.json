@@ -58,7 +58,7 @@
 							"function": "minecraft:set_count"
 						}
 					],
-					"value": "bswt:generic/rough_diamond",
+					"value": "hbrs:generic/rough_diamond",
 					"weight": 10
 				},
 				{

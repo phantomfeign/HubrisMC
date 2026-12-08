@@ -1,7 +1,7 @@
-enchantment bswt:hooking {
+enchantment hbrs:hooking {
   "anvil_cost": 0,
   "description": {
-    "translate": "enchantment.bswt.hooking"
+    "translate": "enchantment.hbrs.hooking"
   },
   "effects": {
     "minecraft:knockback": [
@@ -16,7 +16,7 @@ enchantment bswt:hooking {
       {
         "effect": {
           "type": "minecraft:run_function",
-          "function": "bswt:enchantment/hooking/pull"
+          "function": "hbrs:enchantment/hooking/pull"
         },
         "enchanted": "attacker",
         "affected": "victim"
@@ -39,47 +39,47 @@ enchantment bswt:hooking {
   "weight": 1
 }
 
-function bswt:enchantment/hooking/pull:
+function hbrs:enchantment/hooking/pull:
     #sound
     playsound minecraft:item.spear.lunge_1 player @a ~ ~ ~ 1 2
 
     ride @s dismount
-    function bswt:mob_effect/cant_attack/apply {duration:7}
+    function hbrs:mob_effect/cant_attack/apply {duration:7}
 
-    as @s[type=player] run return run function bswt:enchantment/hooking/pull/player
+    as @s[type=player] run return run function hbrs:enchantment/hooking/pull/player
 
     #get attacker pos
     for plane, pos in [("x", 0), ("y", 1), ("z", 2)]:
-        on attacker store result score f"#attacker_{plane}" bswt.Math run data get entity @s f"Pos[{pos}]" 1000
+        on attacker store result score f"#attacker_{plane}" hbrs.Math run data get entity @s f"Pos[{pos}]" 1000
 
     #get victim pos
     for plane, pos in [("x", 0), ("y", 1), ("z", 2)]:
-        store result score f"#victim_{plane}" bswt.Math run data get entity @s f"Pos[{pos}]" 1000
+        store result score f"#victim_{plane}" hbrs.Math run data get entity @s f"Pos[{pos}]" 1000
     
     #distance set
     for plane in ["x","y","z"]:
-        scoreboard players operation f"#attacker_{plane}" bswt.Math -= f"#victim_{plane}" bswt.Math
+        scoreboard players operation f"#attacker_{plane}" hbrs.Math -= f"#victim_{plane}" hbrs.Math
 
     #normalize
-    store result storage bswt:hook.pull MotionX double 0.0004 run scoreboard players get #attacker_x bswt.Math
-    store result storage bswt:hook.pull MotionY double 0.0003 run scoreboard players get #attacker_y bswt.Math
-    store result storage bswt:hook.pull MotionZ double 0.0004 run scoreboard players get #attacker_z bswt.Math
+    store result storage hbrs:hook.pull MotionX double 0.0004 run scoreboard players get #attacker_x hbrs.Math
+    store result storage hbrs:hook.pull MotionY double 0.0003 run scoreboard players get #attacker_y hbrs.Math
+    store result storage hbrs:hook.pull MotionZ double 0.0004 run scoreboard players get #attacker_z hbrs.Math
 
     #set vel
-    with storage bswt:hook.pull:
+    with storage hbrs:hook.pull:
         $data modify entity @s Motion set value [$(MotionX),$(MotionY),$(MotionZ)]
 
-function bswt:enchantment/hooking/pull/player:
+function hbrs:enchantment/hooking/pull/player:
     #get attacker pos
     for plane, pos in [("x", 0), ("y", 1), ("z", 2)]:
         on attacker store result score f"${plane}" player_motion.api.launch run data get entity @s f"Pos[{pos}]" 15000
 
     #get victim pos
     for plane, pos in [("x", 0), ("y", 1), ("z", 2)]:
-        store result score f"#victim_{plane}" bswt.Math run data get entity @s f"Pos[{pos}]" 15000
+        store result score f"#victim_{plane}" hbrs.Math run data get entity @s f"Pos[{pos}]" 15000
 
     #distance set
     for plane in ["x","y","z"]:
-        scoreboard players operation f"${plane}" player_motion.api.launch -= f"#victim_{plane}" bswt.Math
+        scoreboard players operation f"${plane}" player_motion.api.launch -= f"#victim_{plane}" hbrs.Math
   
     function player_motion:api/launch_xyz

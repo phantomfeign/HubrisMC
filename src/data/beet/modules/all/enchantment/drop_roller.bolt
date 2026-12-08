@@ -1,7 +1,7 @@
-enchantment bswt:drop_roller {
+enchantment hbrs:drop_roller {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.drop_roller",
+		"translate": "enchantment.hbrs.drop_roller",
 		"fallback": "Drop Roller"
 	},
 	"effects": {

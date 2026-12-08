@@ -1,0 +1,105 @@
+enchantment hbrs:toxic_cloud {
+    "anvil_cost": 0,
+    "description": {
+        "translate": "enchantment.hbrs.toxic_cloud",
+        "fallback": "Toxic Cloud"
+    },
+    "exclusive_set": "#hbrs:exclusive_set/force",
+    "effects": {
+        "minecraft:projectile_spawned": [
+            {
+                "requirements": [
+                    {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "minecraft:entity_type": "#minecraft:arrows",
+                            "minecraft:nbt": "{crit:1b}"
+                        }
+                    }
+                ],
+                "effect": {
+                    "type": "minecraft:run_function",
+                    "function": "hbrs:enchantment/toxic_cloud/tag_arrow"
+                }
+            }
+        ],
+        "minecraft:hit_block": [
+            {
+                "requirements": [
+                    {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "minecraft:entity_type": "#minecraft:arrows",
+                            "minecraft:nbt": "{crit:1b}"
+                        }
+                    }
+                ],
+                "effect": {
+                    "type": "minecraft:run_function",
+                    "function": "hbrs:enchantment/toxic_cloud/create_cloud"
+                }
+            }
+        ],
+        "minecraft:post_attack": [
+            {
+                "enchanted": "attacker",
+                "affected": "damaging_entity",
+                "requirements": [
+                    {
+                        "condition": "minecraft:damage_source_properties",
+                        "predicate": {
+                            "direct_entity": {
+                                "minecraft:entity_type": "#minecraft:arrows",
+                                "minecraft:nbt": "{crit:1b}"
+                            }
+                        }
+                    }
+                ],
+                "effect": {
+                    "type": "minecraft:run_function",
+                    "function": "hbrs:enchantment/toxic_cloud/create_cloud"
+                }
+            }
+        ]
+    },
+    "max_cost": {
+        "base": 0,
+        "per_level_above_first": 0
+    },
+    "max_level": 1,
+    "min_cost": {
+        "base": 0,
+        "per_level_above_first": 0
+    },
+    "slots": [
+        "hand"
+    ],
+    "supported_items": "#minecraft:enchantable/bow",
+    "weight": 1
+}
+
+function hbrs:enchantment/toxic_cloud/tag_arrow:
+    tag @s add hbrs.new_toxic_arrow
+    tag @s add hbrs.toxic_arrow
+    on origin if items entity @s weapon.* *[minecraft:enchantments~[{enchantments:"minecraft:fire_aspect"}]] run tag @n[type=#minecraft:arrows,tag=hbrs.new_toxic_arrow] add hbrs.explosive_toxic_arrow
+    tag @s remove hbrs.new_toxic_arrow
+    if entity @s[tag=hbrs.explosive_toxic_arrow] at @s run return run particle minecraft:flame
+    particle minecraft:noxious_gas
+
+function hbrs:enchantment/toxic_cloud/create_cloud:
+    if entity @s[tag=hbrs.explosive_toxic_arrow] run function hbrs:enchantment/toxic_cloud/explode
+    unless entity @s[tag=hbrs.explosive_toxic_arrow] run function hbrs:enchantment/toxic_cloud/poison_cloud
+    kill @s
+
+function hbrs:enchantment/toxic_cloud/poison_cloud:
+    summon minecraft:area_effect_cloud ~ ~ ~ {Duration:200,Radius:3.0f,RadiusOnUse:-0.5f,RadiusPerTick:-0.025f,WaitTime:10,ReapplicationDelay:20,custom_particle:{type:"minecraft:noxious_gas"},potion_contents:{custom_color:5149489,custom_effects:[{id:"minecraft:poison",amplifier:0b,duration:200}]}}
+    playsound minecraft:entity.lingering_potion.throw player @a ~ ~ ~ 0.8 0.9
+
+function hbrs:enchantment/toxic_cloud/explode:
+    summon tnt ~ ~ ~ {fuse:0,explosion_power:0.6}
+
+function hbrs:enchantment/toxic_cloud/tick:
+    as @e[type=#minecraft:arrows,tag=hbrs.toxic_arrow,tag=!hbrs.explosive_toxic_arrow] at @s run particle minecraft:noxious_gas
+    as @e[type=#minecraft:arrows,tag=hbrs.explosive_toxic_arrow] at @s run particle minecraft:flame ~ ~ ~ 0 0 0 0.01 3

@@ -21,14 +21,14 @@ block_tag main:mace_mineable {
   ]
 }
 function main:weapon/mace/wind_charge/summon:
-  unless score @s bswt.cd.Gust matches 0 run return fail
-  scoreboard players set @s bswt.cd.Gust 10
+  unless score @s hbrs.cd.Gust matches 0 run return fail
+  scoreboard players set @s hbrs.cd.Gust 10
   playsound minecraft:item.mace.smash_air player @a ~ ~ ~ 4 2
   summon minecraft:wind_charge ~ ~ ~ {Motion:[0.0,-5,0.0]}
 
 function main:weapon/mace/mine/start:
-  unless score @s bswt.cd.Mine matches 0 run return fail
-  scoreboard players set @s bswt.cd.Mine 2
+  unless score @s hbrs.cd.Mine matches 0 run return fail
+  scoreboard players set @s hbrs.cd.Mine 2
   $function utility:damage_item/call {heal:0,dmg:1,hand_slot:$(hand_slot),damaged_slot:$(damaged_slot)}
   playsound minecraft:item.mace.smash_air player @a ~ ~ ~ 4 1
   playsound minecraft:entity.breeze.charge player @a ~ ~ ~ 4 1

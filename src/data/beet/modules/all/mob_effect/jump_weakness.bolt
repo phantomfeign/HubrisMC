@@ -1,25 +1,25 @@
-function bswt:mob_effect/jump_weakness/apply:
-    #function bswt:mob_effect/jump_weakness/apply {duration:1,severity:-0.2}
-    attribute @s minecraft:jump_strength modifier remove bswt.jump_weakness
-    $attribute @s minecraft:jump_strength modifier add bswt.jump_weakness $(severity) add_value
-    $scoreboard players set @s bswt.jumpWeaknessTimer $(duration)
-    tag @s add bswt.jumpWeakness
+function hbrs:mob_effect/jump_weakness/apply:
+    #function hbrs:mob_effect/jump_weakness/apply {duration:1,severity:-0.2}
+    attribute @s minecraft:jump_strength modifier remove hbrs.jump_weakness
+    $attribute @s minecraft:jump_strength modifier add hbrs.jump_weakness $(severity) add_value
+    $scoreboard players set @s hbrs.jumpWeaknessTimer $(duration)
+    tag @s add hbrs.jumpWeakness
 
-function bswt:mob_effect/jump_weakness/apply_seconds:
-    attribute @s minecraft:jump_strength modifier remove bswt.jump_weakness
-    $attribute @s minecraft:jump_strength modifier add bswt.jump_weakness $(severity) add_value
-    tag @s add bswt.jumpWeakness
+function hbrs:mob_effect/jump_weakness/apply_seconds:
+    attribute @s minecraft:jump_strength modifier remove hbrs.jump_weakness
+    $attribute @s minecraft:jump_strength modifier add hbrs.jump_weakness $(severity) add_value
+    tag @s add hbrs.jumpWeakness
     for i in range(20):
-        $scoreboard players set @s bswt.jumpWeaknessTimer $(duration)
+        $scoreboard players set @s hbrs.jumpWeaknessTimer $(duration)
 
-function bswt:mob_effect/jump_weakness/tick:
-    scoreboard players remove @s bswt.jumpWeaknessTimer 1
-    if score @s bswt.jumpWeaknessTimer matches ..0:
-        attribute @s minecraft:jump_strength modifier remove bswt.jump_weakness
-        scoreboard players set @s bswt.jumpWeaknessTimer 0
-        tag @s remove bswt.jumpWeakness
+function hbrs:mob_effect/jump_weakness/tick:
+    scoreboard players remove @s hbrs.jumpWeaknessTimer 1
+    if score @s hbrs.jumpWeaknessTimer matches ..0:
+        attribute @s minecraft:jump_strength modifier remove hbrs.jump_weakness
+        scoreboard players set @s hbrs.jumpWeaknessTimer 0
+        tag @s remove hbrs.jumpWeakness
 
-function bswt:mob_effect/jump_weakness/clear:
-    attribute @s minecraft:jump_strength modifier remove bswt.jump_weakness
-    scoreboard players set @s bswt.jumpWeaknessTimer 0
-    tag @s remove bswt.jumpWeakness
+function hbrs:mob_effect/jump_weakness/clear:
+    attribute @s minecraft:jump_strength modifier remove hbrs.jump_weakness
+    scoreboard players set @s hbrs.jumpWeaknessTimer 0
+    tag @s remove hbrs.jumpWeakness

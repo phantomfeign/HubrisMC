@@ -1,0 +1,288 @@
+loot_table hbrs:entity/boss/gorgon {
+
+}
+
+function hbrs:mob/boss/gorgon/title/tick:
+
+  scoreboard players remove #title hbrs.bossAbilityTimer 1
+  if score #title hbrs.bossAbilityTimer matches 0 run function hbrs:mob/boss/gorgon/title/finish
+  if score #title hbrs.bossAbilityTimer matches 78 run title @a[distance=..128] title {"color":"green","text":" "}
+  for i in range(78, 24, -3):
+      display = "HARBINGER OF STONE"[:(78 - i) // 3 + 1]
+      if score #title hbrs.bossAbilityTimer matches i:
+        function hbrs:mob/boss/gorgon/title/macro {display: (display)}
+
+function hbrs:mob/boss/gorgon/title/macro:
+        $title @a[distance=..128] subtitle {color: "dark_green", "text": "$(display)"}
+        as @a[limit=1,sort=nearest] at @s run playsound minecraft:block.deepslate.place hostile @a ~ ~ ~ 1 1
+
+function hbrs:mob/boss/gorgon/title/finish:
+  playsound minecraft:entity.blaze.death hostile @s ~ ~ ~ 1 0.2
+  for i in range(4):
+    pitch = 1.25 - i * 0.25
+    playsound entity.warden.roar hostile @a ~ ~ ~ 16 (pitch) 0.0
+  for i in [0.1,0.2,0.3]:
+    playsound minecraft:entity.fox.screech hostile @a ~ ~ ~ 16 (i)
+
+  title @a[distance=..128] title {"bold":true,"color":"green","text":"EXILED GORGON"}
+  title @a[distance=..128] subtitle {"color":"dark_green","text":"HARBINGER OF STONE"}
+  function hbrs:mob/boss/gorgon/bossbar/create
+
+#————————————————— BOSSBAR
+function hbrs:mob/boss/gorgon/bossbar/clear:
+    bossbar remove gorgon
+    kill @s
+
+function hbrs:mob/boss/gorgon/bossbar/create:
+    bossbar add gorgon [{"text":"EXILED GORGON","color":"dark_green"}]
+    bossbar set gorgon players @a
+    bossbar set gorgon max 600
+    bossbar set gorgon color green
+    bossbar set gorgon style notched_6
+    function hbrs:mob/boss/gorgon/bossbar/tick
+
+function hbrs:mob/boss/gorgon/bossbar/tick:
+    unless entity @e[type=skeleton,tag=hbrs.Gorgon] run return run bossbar remove gorgon
+    if entity @e[type=skeleton,tag=hbrs.Gorgon]:
+        as @e[limit=1,sort=nearest,type=skeleton,tag=hbrs.Gorgon]:
+          store result bossbar gorgon value run data get entity @s Health
+
+function hbrs:mob/boss/gorgon/spawn/start:
+    summon armor_stand ~ ~-3.5 ~ {NoGravity:1b,Invulnerable:1b,Invisible:1b,Tags:["spawning"]}
+    scoreboard players set @e[type=armor_stand,distance=..4,tag=spawning,limit=1] spawning 100
+    playsound minecraft:block.grass.break player @a ~ ~ ~ 1 1
+    particle block{block_state:"minecraft:hay_block"} ~ ~ ~ 0 0 0 0 20 normal
+    kill @s
+
+function hbrs:mob/boss/gorgon/spawn/fx:
+    if score @s spawning matches 80 run particle block{block_state:"minecraft:hay_block"} ~ ~1 ~ 0 0 0 0 20 normal
+    if score @s spawning matches 80 run playsound minecraft:block.grass.break player @a ~ ~ ~ 1 1
+    if score @s spawning matches 60 run particle block{block_state:"minecraft:hay_block"} ~0.5 ~2 ~ 0 0 0 0 30 normal
+    if score @s spawning matches 60 run playsound minecraft:block.grass.break player @a ~ ~ ~ 1 1
+    if score @s spawning matches 40 run particle block{block_state:"minecraft:hay_block"} ~ ~1 ~0.5 0 0 0 0 30 normal
+    if score @s spawning matches 40 run playsound minecraft:block.grass.break player @a ~ ~ ~ 1 1
+    if score @s spawning matches 20 run particle block{block_state:"minecraft:hay_block"} ~0.1 ~2 ~0.2 0 0 0 0 30 normal
+    if score @s spawning matches 20 run playsound minecraft:block.grass.break player @a ~ ~ ~ 1 1
+    if score @s spawning matches 1 run function hbrs:mob/boss/gorgon/spawn/summon
+
+function hbrs:mob/boss/gorgon/kill_gorgon:
+    kill @e[type=skeleton,tag=hbrs.Gorgon]
+
+function hbrs:mob/boss/gorgon/spawn/summon:
+    if entity @e[type=skeleton,tag=hbrs.Gorgon] run return run \
+    tellraw @a {"text":"It's already here.","color":"dark_green"}
+
+    summon minecraft:marker ~ ~1 ~ {Tags:hbrs.GorgonWatcher}
+    summon minecraft:skeleton ~ ~1 ~ {\
+        drop_chances:{mainhand:0,offhand:0,head:0,chest:0,legs:0,feet:0},
+        Tags:["hbrs.Gorgon","hbrs.adjustmentBypass","hbrs.filterBypass"],\
+        CustomName:{"color": "green","italic":false,"text":"EXILED GORGON"},\
+        DeathLootTable:"hbrs:entity/boss/gorgon",\
+        PersistenceRequired:1b,\
+        CanPickUpLoot:0b,\
+        Silent:1b,\
+        Health:600f,\
+        attributes:[\
+            {id:"minecraft:max_health",base:600},\
+            {id:"minecraft:follow_range",base:50},\
+            {id:"minecraft:scale",base:1.1},\
+            {id:"minecraft:knockback_resistance",base:1},\
+            {id:"minecraft:step_height",base:1,},\
+            {id:"minecraft:movement_efficiency",base:1},\
+            {id:"minecraft:oxygen_bonus",base:1023},\
+            {id:"minecraft:water_movement_efficiency",base:1}],\
+        equipment:{\
+            head:{id:"minecraft:carved_pumpkin"},\
+            chest:{id:"minecraft:leather_chestplate",components:{"minecraft:dyed_color":2975253}},\
+            legs:{id:"minecraft:leather_leggings",components:{"minecraft:dyed_color":2975253}},\
+            feet:{id:"minecraft:leather_boots",components:{"minecraft:dyed_color":4599559}}}}\
+
+    as @e[limit=1,type=skeleton,tag=hbrs.Gorgon]:
+        scoreboard players set @s hbrs.bossAbilityTimer 0
+        scoreboard players set #title hbrs.bossAbilityTimer 80
+        function hbrs:mob_effect/noai/apply {duration:80}
+        function hbrs:mob/boss/gorgon/attack/equip_sword
+
+function hbrs:mob/boss/gorgon/tick:
+    function hbrs:mob/boss/gorgon/bossbar/tick
+    if block ~ ~ ~ lava run effect give @s fire_resistance 1
+    scoreboard players add @s hbrs.bossAbilityTimer 1
+    if score @s hbrs.bossAbilityTimer matches 10.. positioned ~ ~ ~ run function hbrs:mob/boss/gorgon/attack/call
+
+function hbrs:mob/boss/gorgon/attack/equip_sword:
+    playsound minecraft:item.armor.equip_gold hostile @a ~ ~ ~ 1 1
+    item replace entity @s weapon.mainhand with minecraft:iron_sword[\
+      item_name=[{"text":"Shatter","italic":true,"color":"dark_green"}],\
+      item_model="hbrs:shatter",\
+      piercing_weapon={dismounts:true},\
+      weapon={disable_blocking_for_seconds:2f}]
+  
+function hbrs:mob/boss/gorgon/attack/call:
+    store result score @s hbrs.bossAbilityTimer run random value 1..3
+    if score @s hbrs.bossAbilityTimer matches 1 run function hbrs:mob/boss/gorgon/attack/screech
+    if score @s hbrs.bossAbilityTimer matches 2 run function hbrs:mob/boss/gorgon/attack/lunge/windup
+    if score @s hbrs.bossAbilityTimer matches 3 run function hbrs:mob/boss/gorgon/attack/throw_rock/windup
+    store result score @s hbrs.healthDummy run data get entity @s Health
+    scoreboard players set @s hbrs.bossAbilityTimer 600
+    scoreboard players operation @s hbrs.bossAbilityTimer -= @s hbrs.healthDummy
+    scoreboard players operation @s hbrs.bossAbilityTimer *= #3 hbrs.Math
+    scoreboard players operation @s hbrs.bossAbilityTimer /= #200 hbrs.Math
+    scoreboard players operation @s hbrs.bossAbilityTimer -= #1 hbrs.Math
+
+#——————————————— SCREECH
+function hbrs:mob/boss/gorgon/attack/screech:
+    unless entity @a[distance=8..128] run return run scoreboard players add @s hbrs.bossAbilityTimer 10
+    function hbrs:mob_effect/noai/apply {duration:15}
+    rotate @s ~ -60
+
+    particle minecraft:sonic_boom ~ ~2 ~ 0 0 0 0 1 force
+    particle minecraft:gust ~ ~2 ~ 0 0 0 0 1 force
+    as @a[distance=..128] at @s:
+      playsound minecraft:entity.blaze.death hostile @s ~ ~ ~ 1 0.2
+      for i in [0.1,0.2,0.3]:
+        playsound minecraft:entity.fox.screech hostile @s ~ ~ ~ 1 (i)
+
+    for debuff in ["slowness", "weakness", "mining_fatigue"]:
+        as @a[distance=8..128]:
+            for i in range(7):
+                dist = 8 + (i * 16)
+                duration = 5 + ((i)*2)
+                severity = round(-0.2 * (i + 1) / 7, 4)
+                if entity @s[distance=(dist)..128]:
+                    effect give @s (debuff) (duration) (i)
+                    function hbrs:mob_effect/jump_weakness/apply {duration:(duration),severity:(severity)}
+
+#——————————————— LUNGE
+function hbrs:mob/boss/gorgon/attack/lunge/windup:
+    unless entity @a[distance=3..16] run return run scoreboard players add @s hbrs.bossAbilityTimer 10
+    schedule function hbrs:mob/boss/gorgon/attack/lunge/execute 15t
+    data merge entity @s {Motion:[0,0.2,0]}
+    
+    bossbar set gorgon color yellow
+    rotate @s ~45 20
+    
+    item replace entity @s weapon.mainhand with minecraft:iron_spear[\
+      item_name=[{"text":"Sting","italic":true,"color":"dark_green"}],\
+      item_model="hbrs:sting",\
+      enchantments={lunge:1,knockback:1},\
+      piercing_weapon={dismounts:true},\
+      weapon={disable_blocking_for_seconds:5f}]
+    
+    as @a[limit=1,sort=nearest] at @s:
+      playsound minecraft:item.armor.equip_gold hostile @a ~ ~ ~ 10 0.8
+      playsound minecraft:entity.camel.dash_ready hostile @a ~ ~ ~ 10 0.5
+      particle minecraft:vault_connection ~ ~ ~ 0 0 0 0 10
+      particle minecraft:witch ~ ~ ~ 0 0 0 0 1
+
+    function hbrs:mob_effect/noai/apply {duration:14}
+
+function hbrs:mob/boss/gorgon/attack/lunge/execute:
+    schedule function hbrs:mob/boss/gorgon/attack/lunge/cleanup 15t
+    bossbar set gorgon color green
+    as @e[limit=1,type=skeleton,tag=hbrs.Gorgon]:
+      as @a[limit=1,sort=nearest] at @s run playsound minecraft:item.spear.lunge_1 hostile @a ~ ~ ~ 10 0.8
+      at @p rotate @s facing ~ ~0.5 ~
+      function hbrs:mob_effect/spearing/apply {duration:15}
+      function utility:get_motion_towards {x:03,y:0,target:"type=player"}
+          
+function hbrs:mob/boss/gorgon/attack/lunge/cleanup:
+    as @e[limit=1,type=skeleton,tag=hbrs.Gorgon]:
+      effect give @s slowness 2 1
+      function hbrs:mob/boss/gorgon/attack/equip_sword
+
+#——————————————— THROW
+function hbrs:mob/boss/gorgon/attack/throw_rock/windup:
+    unless entity @a[distance=..24,tag=!hbrs.Petrified] run return run scoreboard players add @s hbrs.bossAbilityTimer 10
+    schedule function hbrs:mob/boss/gorgon/attack/throw_rock/execute 20t
+    data merge entity @s {Motion:[0,0.5,0]}
+    bossbar set gorgon color yellow
+    rotate @s ~-45 ~20
+    
+    item replace entity @s weapon.offhand with minecraft:cobblestone
+
+    as @a[limit=1,sort=nearest,tag=!hbrs.Petrified] at @s:
+      playsound minecraft:block.deepslate_bricks.place hostile @a ~ ~ ~ 10 1
+      particle minecraft:vault_connection ~ ~ ~ 0 0 0 0 10
+      particle minecraft:witch ~ ~ ~ 0 0 0 0 1
+
+    function hbrs:mob_effect/noai/apply {duration:14}
+
+function hbrs:mob/boss/gorgon/attack/throw_rock/execute:
+    bossbar set gorgon color green
+    as @e[limit=1,type=skeleton,tag=hbrs.Gorgon]:      
+      item replace entity @s weapon.offhand with minecraft:air
+      as @a[limit=1,sort=nearest] at @s:
+        playsound minecraft:entity.allay.item_thrown hostile @a ~ ~ ~ 1 0.8
+        playsound minecraft:entity.egg.throw hostile @a ~ ~ ~ 1 0.8
+        playsound minecraft:item.trident.throw hostile @a ~ ~ ~ 1 0.8
+
+      at @p rotate @s facing ~ ~0.2 ~
+
+      at @s:
+        summon minecraft:armor_stand ~ ~1 ~ {Tags:["hbrs.GorgonRockMount"],Invisible:1b,Invulnerable:1b,Silent:1b}
+        summon minecraft:block_display ~ ~1 ~ {Tags:["hbrs.GorgonRock","timedProjectile"],block_state:{Name:"minecraft:cobblestone"}}
+
+      as @e[type=armor_stand,tag=hbrs.GorgonRockMount]:
+        function utility:get_motion_towards {x:02,y:01,target:"type=player"}
+        attribute @s minecraft:scale base set 0.1
+
+      as @e[limit=1,sort=nearest,type=block_display,tag=hbrs.GorgonRock]:
+        scoreboard players set @s hbrs.projectileLifeSpan 20
+        data modify entity @s transformation set value \
+          {translation:[-0.5f,-0.5f,0f],\
+          scale:[1f,1f,1f],\
+          left_rotation:[0.0f,0.0f,0.0f,1.0f],\
+          right_rotation:[0.0f,0.0f,0.0f,1.0f]}
+
+        ride @s mount @e[limit=1,sort=nearest,type=armor_stand,tag=hbrs.GorgonRockMount]
+
+function hbrs:mob/boss/gorgon/attack/throw_rock/tick:
+    if entity @a[distance=..0.5] run function hbrs:mob/boss/gorgon/attack/throw_rock/hit
+    unless block ~ ~-0.01 ~ #hbrs:nonsolid run function hbrs:mob/boss/gorgon/attack/throw_rock/hit
+    as @e[limit=1,sort=nearest,type=block_display,tag=hbrs.GorgonRock] run rotate @s ~10 ~20
+
+function hbrs:mob/boss/gorgon/attack/throw_rock/hit:
+    playsound minecraft:block.deepslate.break hostile @a ~ ~ ~ 10 0.5
+    playsound minecraft:block.calcite.break hostile @a ~ ~ ~ 10 0.5
+
+    particle minecraft:dust_pillar{block_state:"minecraft:cobblestone"} ~ ~ ~ 0.5 0.5 0.5 0 15
+    particle minecraft:dust_plume ~ ~ ~ 1 1 1 0 15
+
+    as @a[distance=..2]:
+      damage @s 4 minecraft:mob_projectile by @e[limit=1,sort=nearest,tag=hbrs.Gorgon]
+      function hbrs:mob_effect/petrified/apply {duration:60}
+    
+    kill @e[limit=1,sort=nearest,type=block_display,tag=hbrs.GorgonRock]
+    kill @s
+    
+advancement hbrs:mob/boss/gorgon/kill_player {
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "hbrs.Gorgon",
+              "expected": false
+            }
+          ],
+          "is_direct": true
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "hbrs:mob/boss/gorgon/kill_player"
+  }
+}
+    
+function hbrs:mob/boss/gorgon/hit_player:
+    advancement revoke @s only hbrs:mob/boss/gorgon/hit_player
+    for i in range (4):
+        severity=i
+        duration=5-(i+1)
+        effect give @s poison (duration) (severity)
+
+function hbrs:mob/boss/gorgon/kill_player:
+    advancement revoke @s only hbrs:mob/boss/gorgon/kill_player

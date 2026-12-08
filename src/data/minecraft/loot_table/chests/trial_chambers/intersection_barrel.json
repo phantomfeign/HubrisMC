@@ -81,7 +81,7 @@
 					"functions": [
 						{
 							"function": "minecraft:exploration_map",
-							"destination": "bswt:infested_ruins",
+							"destination": "hbrs:infested_ruins",
 							"decoration": "minecraft:target_x",
 							"zoom": 1,
 							"search_radius": 50,

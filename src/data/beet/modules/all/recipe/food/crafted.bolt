@@ -1,4 +1,4 @@
-recipe bswt:food/gnocchi {
+recipe hbrs:food/gnocchi {
 	"type": "minecraft:crafting_shapeless",
 	"category": "misc",
 	"ingredients": [
@@ -14,7 +14,7 @@ recipe bswt:food/gnocchi {
 				"text": "Gnocchi",
 				"italic": false
 			},
-			"item_model": "bswt_texture:gnocchi",
+			"item_model": "hbrs:gnocchi",
 			"minecraft:lore": [
 				{
 					"text": "❤❤❤❤",

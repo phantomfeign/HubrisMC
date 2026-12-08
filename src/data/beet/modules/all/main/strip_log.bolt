@@ -29,7 +29,7 @@ advancement main:strip_log/check {
 }
 function main:strip_log/check:
     advancement revoke @s only main:strip_log/check
-    if predicate bswt:chance/20:
+    if predicate hbrs:chance/20:
         for i in range (10):
             at @s anchored eyes positioned ^ ^ ^i if block ~ ~ ~ #c:stripped_logs run function main:strip_log/give
 

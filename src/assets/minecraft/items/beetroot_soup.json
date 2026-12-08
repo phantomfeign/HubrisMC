@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "bswt_texture:item/milk_carton"
+    "model": "hbrs:item/milk_carton"
   }
 }

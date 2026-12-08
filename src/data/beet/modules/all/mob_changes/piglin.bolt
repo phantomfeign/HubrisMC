@@ -1,0 +1,15 @@
+function hbrs:mob/piglin/spawn:
+    if items entity @s weapon.mainhand minecraft:crossbow run item modify entity @s weapon.mainhand hbrs:mob/piglin_crossbow
+
+item_modifier hbrs:mob/piglin_crossbow {
+    "function": "minecraft:set_components",
+    "components": {
+      "minecraft:enchantments": {"minecraft:quick_charge": 1},
+      "minecraft:enchantment_glint_override": false,
+      "minecraft:item_model": "hbrs:gilded_crossbow",
+      "minecraft:custom_data": {
+        "hbrs.piglinCrossbow": true
+    }
+  }
+}
+

@@ -5,7 +5,7 @@
       {
         "model": {
           "type": "minecraft:model",
-          "model": "bswt_texture:item/bronze_gauntlet"
+          "model": "hbrs:item/bronze_gauntlet"
         },
         "when": [
           "gui",
@@ -17,7 +17,7 @@
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "bswt_texture:item/bronze_gauntlet_held"
+      "model": "hbrs:item/bronze_gauntlet_held"
     },
     "property": "minecraft:display_context"
   },

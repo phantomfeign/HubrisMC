@@ -1,14 +1,14 @@
-enchantment bswt:extended {
+enchantment hbrs:extended {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.extended",
+		"translate": "enchantment.hbrs.extended",
 		"fallback": "Extended"
 	},
 	"effects": {
 		"minecraft:attributes": [
 			{
 				"attribute": "minecraft:block_interaction_range",
-				"id": "bswt:extended",
+				"id": "hbrs:extended",
 				"amount": 1,
 				"operation": "add_value"
 			}

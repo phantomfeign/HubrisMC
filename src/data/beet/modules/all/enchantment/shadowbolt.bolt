@@ -1,8 +1,8 @@
 import math
-enchantment bswt:shadowbolt {
+enchantment hbrs:shadowbolt {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.shadowbolt",
+		"translate": "enchantment.hbrs.shadowbolt",
 		"fallback": "Shadowbolt"
 	},
 	"effects": {
@@ -27,7 +27,7 @@ enchantment bswt:shadowbolt {
 				],
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/shadowbolt/call"
+					"function": "hbrs:enchantment/shadowbolt/call"
 				}
 			}
 		]
@@ -44,11 +44,11 @@ enchantment bswt:shadowbolt {
 	"slots": [
 		"hand"
 	],
-	"supported_items": "#bswt:enchantable/ranged_weapon",
+	"supported_items": "#hbrs:enchantable/ranged_weapon",
 	"weight": 1
 }
 
-predicate bswt:intangible_arrow {
+predicate hbrs:intangible_arrow {
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
@@ -56,7 +56,7 @@ predicate bswt:intangible_arrow {
     "minecraft:nbt": "{pickup:2b}"
   }
 }
-predicate bswt:multishot_arrow {
+predicate hbrs:multishot_arrow {
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
@@ -67,57 +67,57 @@ predicate bswt:multishot_arrow {
 
 import math
 
-function bswt:enchantment/shadowbolt/call:
-    on origin run tag @s add bswt.shadowbolt_shooter
-    tag @s add bswt.shadowbolt
-    if predicate bswt:multishot_arrow:
-        if predicate bswt:intangible_arrow run return run kill @s
-        return run function bswt:enchantment/shadowbolt/multishot
-    function bswt:enchantment/shadowbolt/normal
+function hbrs:enchantment/shadowbolt/call:
+    on origin run tag @s add hbrs.shadowbolt_shooter
+    tag @s add hbrs.shadowbolt
+    if predicate hbrs:multishot_arrow:
+        if predicate hbrs:intangible_arrow run return run kill @s
+        return run function hbrs:enchantment/shadowbolt/multishot
+    function hbrs:enchantment/shadowbolt/normal
 
-function bswt:enchantment/shadowbolt/sfx:
+function hbrs:enchantment/shadowbolt/sfx:
     for volume in range(1,4):
 		playsound minecraft:block.sculk.charge player @a ~ ~ ~ 10 (volume/2)
 		playsound minecraft:entity.phantom.ambient player @a ~ ~ ~ 10 (volume/2)
 
-function bswt:enchantment/shadowbolt/normal:
-    function bswt:enchantment/shadowbolt/sfx
-    on origin at @s positioned ~ ~1.5 ~ as @e[limit=1,sort=nearest,tag=bswt.shadowbolt]:
-        function bswt:enchantment/shadowbolt/ray_30
+function hbrs:enchantment/shadowbolt/normal:
+    function hbrs:enchantment/shadowbolt/sfx
+    on origin at @s positioned ~ ~1.5 ~ as @e[limit=1,sort=nearest,tag=hbrs.shadowbolt]:
+        function hbrs:enchantment/shadowbolt/ray_30
 
-    on origin run tag @s remove bswt.shadowbolt_shooter
-    tag @s remove bswt.shadowbolt
+    on origin run tag @s remove hbrs.shadowbolt_shooter
+    tag @s remove hbrs.shadowbolt
     kill @s
 
-function bswt:enchantment/shadowbolt/multishot:
-    function bswt:enchantment/shadowbolt/sfx
-    on origin at @s positioned ~ ~1.5 ~ as @e[limit=1,sort=nearest,tag=bswt.shadowbolt]:
-        function bswt:enchantment/shadowbolt/ray_10
+function hbrs:enchantment/shadowbolt/multishot:
+    function hbrs:enchantment/shadowbolt/sfx
+    on origin at @s positioned ~ ~1.5 ~ as @e[limit=1,sort=nearest,tag=hbrs.shadowbolt]:
+        function hbrs:enchantment/shadowbolt/ray_10
         for ray in range(8):
             angle = ray * (2 * math.pi / 8)
             yaw_offset = round(math.cos(angle) * 10, 2)
             pitch_offset = round(math.sin(angle) * 10, 2)
 
-            rotated ~f"{yaw_offset}" ~f"{pitch_offset}" run function bswt:enchantment/shadowbolt/ray_10 
+            rotated ~f"{yaw_offset}" ~f"{pitch_offset}" run function hbrs:enchantment/shadowbolt/ray_10 
 
-    on origin run tag @s remove bswt.shadowbolt_shooter
-    tag @s remove bswt.shadowbolt
+    on origin run tag @s remove hbrs.shadowbolt_shooter
+    tag @s remove hbrs.shadowbolt
     kill @s
 
-function bswt:enchantment/shadowbolt/ray_30:
+function hbrs:enchantment/shadowbolt/ray_30:
     for i in range(30 * 4):
         dist = round(i * 0.25, 2)
-        unless block ^ ^ f"^{dist}" #bswt:nonsolid run return 0
-        positioned ^ ^ f"^{dist}" run function bswt:enchantment/shadowbolt/single {damage: 4, blindness: 5}
+        unless block ^ ^ f"^{dist}" #hbrs:nonsolid run return 0
+        positioned ^ ^ f"^{dist}" run function hbrs:enchantment/shadowbolt/single {damage: 4, blindness: 5}
 
-function bswt:enchantment/shadowbolt/ray_10:
+function hbrs:enchantment/shadowbolt/ray_10:
     for i in range(10 * 4):
         dist = round(i * 0.25, 2)
-        unless block ^ ^ f"^{dist}" #bswt:nonsolid run return 0
-        positioned ^ ^ f"^{dist}" run function bswt:enchantment/shadowbolt/single {damage: 2, blindness: 2}
-        positioned ^ ^ f"^{dist}" positioned ~-0.05 ~-0.05 ~-0.05 if entity @e[type=#bswt:living_creature,tag=!bswt.shadowbolt_shooter,dx=0.1,dy=0.1,dz=0.1] run return 0
+        unless block ^ ^ f"^{dist}" #hbrs:nonsolid run return 0
+        positioned ^ ^ f"^{dist}" run function hbrs:enchantment/shadowbolt/single {damage: 2, blindness: 2}
+        positioned ^ ^ f"^{dist}" positioned ~-0.05 ~-0.05 ~-0.05 if entity @e[type=#hbrs:living_entity,tag=!hbrs.shadowbolt_shooter,dx=0.1,dy=0.1,dz=0.1] run return 0
 
-function bswt:enchantment/shadowbolt/single:
-    $execute positioned ~-0.05 ~-0.05 ~-0.05 as @e[type=#bswt:living_creature,tag=!bswt.shadowbolt_shooter,dx=0.1,dy=0.1,dz=0.1] run damage @s $(damage) bswt:shadowbolt
-    $execute positioned ~-0.05 ~-0.05 ~-0.05 run effect give @e[type=#bswt:living_creature,tag=!bswt.shadowbolt_shooter,dx=0.1,dy=0.1,dz=0.1] minecraft:blindness $(blindness)
+function hbrs:enchantment/shadowbolt/single:
+    $execute positioned ~-0.05 ~-0.05 ~-0.05 as @e[type=#hbrs:living_entity,tag=!hbrs.shadowbolt_shooter,dx=0.1,dy=0.1,dz=0.1] run damage @s $(damage) hbrs:shadowbolt
+    $execute positioned ~-0.05 ~-0.05 ~-0.05 run effect give @e[type=#hbrs:living_entity,tag=!hbrs.shadowbolt_shooter,dx=0.1,dy=0.1,dz=0.1] minecraft:blindness $(blindness)
     particle minecraft:dust{color:[0,0,0],scale:1.0}

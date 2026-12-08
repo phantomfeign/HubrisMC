@@ -6,26 +6,27 @@ append function_tag load {
 } 
 
 function load:load:
-    tellraw @a {"text":"Thank you for taking your Bittersweet Supplement!","color":"#c6b3c8"}
+    tellraw @a {"text":"Have a healthy dose of Hubris.","color":"#c6b3c8"}
     tellraw @a {"text":"Lost? Check the Advancement Menu!","color":"#a990a9"}
-    tellraw @a {"text":"Bittersweet Supplement for Java 26.2 by phantomfeign","color":"#87658a"}
+    tellraw @a {"text":"Hubris for Java 26.2 by phantomfeign","color":"#87658a"}
     forceload add -1 -1 1 1
     advancement revoke @a through temp:root
     function load:scoreboard
     function load:gamerule
 
 function load:scoreboard:
-    function bswt:grappler/load
-    scoreboard objectives add bswt.maxHealth dummy
-    scoreboard players add @a bswt.maxHealth 0
-    execute as @a store result score @s bswt.maxHealth run attribute @s minecraft:max_health get 1.0
-    scoreboard objectives add bswt.playerHealth health
-    scoreboard objectives add bswt.healthDummy dummy
+    function main:weapons/spear/load
+    function hbrs:grappler/load
+    scoreboard objectives add hbrs.maxHealth dummy
+    scoreboard players add @a hbrs.maxHealth 0
+    execute as @a store result score @s hbrs.maxHealth run attribute @s minecraft:max_health get 1.0
+    scoreboard objectives add hbrs.playerHealth health
+    scoreboard objectives add hbrs.healthDummy dummy
     
-    scoreboard objectives add bswt.damageIndicator dummy
-    scoreboard objectives add bswt.totalDamage dummy
-    scoreboard objectives add bswt.combatTicks dummy
-    scoreboard objectives add bswt.idleTicks dummy
+    scoreboard objectives add hbrs.damageIndicator dummy
+    scoreboard objectives add hbrs.totalDamage dummy
+    scoreboard objectives add hbrs.combatTicks dummy
+    scoreboard objectives add hbrs.idleTicks dummy
     
     scoreboard objectives add Day dummy
     scoreboard objectives add Time dummy
@@ -33,37 +34,37 @@ function load:scoreboard:
     scoreboard objectives add SleepStreak dummy
     scoreboard objectives add BloodMoonActive dummy
 
-    scoreboard objectives add bswt.healthRecoveryTime dummy
-    scoreboard objectives add bswt.healthRecoverySeconds dummy
-    scoreboard objectives add bswt.playerDeaths deathCount
+    scoreboard objectives add hbrs.healthRecoveryTime dummy
+    scoreboard objectives add hbrs.healthRecoverySeconds dummy
+    scoreboard objectives add hbrs.playerDeaths deathCount
 
-    scoreboard objectives add bswt.timer dummy
-    scoreboard objectives add bswt.bossAbilityTimer dummy
+    scoreboard objectives add hbrs.timer dummy
+    scoreboard objectives add hbrs.bossAbilityTimer dummy
 
-    scoreboard objectives add bswt.Math dummy
-    for num in [1,3,10,20,70,90,98,100,150,200]:
-        scoreboard players set f"#{num}" bswt.Math (num)
+    scoreboard objectives add hbrs.Math dummy
+    for num in [-90,-1,1,3,4,10,20,70,90,98,100,150,200,1000]:
+        scoreboard players set f"#{num}" hbrs.Math (num)
     
-    scoreboard objectives add bswt.goldRepair dummy
+    scoreboard objectives add hbrs.goldRepair dummy
    
-    scoreboard objectives add bswt.projectileLifeSpan dummy
+    scoreboard objectives add hbrs.projectileLifeSpan dummy
     
-    scoreboard objectives add bswt.Hunger food
-    scoreboard objectives add bswt.Adrenaline dummy
-    stopwatch create bswt_anvil_timer
-    scoreboard objectives add bswt.anvilUse minecraft.custom:minecraft.interact_with_anvil
-    scoreboard players set 0 bswt.anvilUse 0
+    scoreboard objectives add hbrs.Hunger food
+    scoreboard objectives add hbrs.Adrenaline dummy
+    stopwatch create hbrs_anvil_timer
+    scoreboard objectives add hbrs.anvilUse minecraft.custom:minecraft.interact_with_anvil
+    scoreboard players set 0 hbrs.anvilUse 0
 
-    scoreboard objectives add bswt.ZombieChaseTimer dummy
-    scoreboard objectives add bswt.endermanPullTimer dummy
-    scoreboard objectives add bswt.spawnerTimer dummy
+    scoreboard objectives add hbrs.ZombieChaseTimer dummy
+    scoreboard objectives add hbrs.endermanPullTimer dummy
+    scoreboard objectives add hbrs.spawnerTimer dummy
     scoreboard objectives add bludgeonedTimer dummy
 #———————————————————WEAPONS
 #CRYSTALLINE CANDLE
-    scoreboard objectives add bswt.crystallineCandle dummy
+    scoreboard objectives add hbrs.crystallineCandle dummy
 #CRUCIFIX
-    scoreboard objectives add bswt.usingCrucifix dummy
-    scoreboard objectives add bswt.crucifixPower dummy
+    scoreboard objectives add hbrs.usingCrucifix dummy
+    scoreboard objectives add hbrs.crucifixPower dummy
 
 #———————————————————MOB EFFEC
     for timer in [
@@ -74,27 +75,27 @@ function load:scoreboard:
         "spearing",
         "petrified"
     ]:
-        scoreboard objectives add f"bswt.{timer}Timer" dummy
+        scoreboard objectives add f"hbrs.{timer}Timer" dummy
         
 #———————————————————ENCHANTS
 #LACERATION
-    scoreboard objectives add bswt.lacerationStacks dummy
+    scoreboard objectives add hbrs.lacerationStacks dummy
 #BOUNDING
-    scoreboard objectives add bswt.boundingJumps dummy
-    scoreboard objectives add bswt.playerJumps minecraft.custom:minecraft.jump
+    scoreboard objectives add hbrs.boundingJumps dummy
+    scoreboard objectives add hbrs.playerJumps minecraft.custom:minecraft.jump
 #SHARPSHOOTER
-    scoreboard objectives add bswt.arrowAge dummy
+    scoreboard objectives add hbrs.arrowAge dummy
 #OVERLOAD
-    scoreboard objectives add bswt.arrowCount dummy
+    scoreboard objectives add hbrs.arrowCount dummy
 #HOOKING
-    scoreboard objectives add bswt.weaknessTimer dummy
+    scoreboard objectives add hbrs.weaknessTimer dummy
 #FROSTBITE
-    scoreboard objectives add bswt.frostbiteTimer dummy
+    scoreboard objectives add hbrs.frostbiteTimer dummy
 #VIPER
-    scoreboard objectives add bswt.viperTimer dummy
+    scoreboard objectives add hbrs.viperTimer dummy
 #VINERY
-    scoreboard objectives add bswt.vineryStacks dummy
-    scoreboard players add @a bswt.vineryStacks 0
+    scoreboard objectives add hbrs.vineryStacks dummy
+    scoreboard players add @a hbrs.vineryStacks 0
 #COOLDOWNS
     for cooldown in [
     "Lunge",
@@ -103,7 +104,7 @@ function load:scoreboard:
     "FrostbiteStomp",
     "Harvest"
     ]:
-        SCORE=f"bswt.cd.{cooldown}"
+        SCORE=f"hbrs.cd.{cooldown}"
         scoreboard objectives add (SCORE) dummy
         scoreboard players add @s (SCORE) 0
 

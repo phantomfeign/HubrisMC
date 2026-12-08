@@ -1,4 +1,4 @@
-Bittersweet Supplement is a Minecraft datapack project focused on slowing down progression while giving some unknown or obscure mechanics and items more uses and time in the spotlight. It also aims to reward exploration and remove the need for redstone farms and mob grinders.  
+Hubris is a Minecraft datapack project focused on slowing down progression while giving some unknown or obscure mechanics and items more uses and time in the spotlight. It also aims to reward exploration and remove the need for redstone farms and mob grinders.  
 
 _All code and art is by me. I am anti-AI and will NEVER promote its use._
 

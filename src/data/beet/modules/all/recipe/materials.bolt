@@ -1,4 +1,4 @@
-recipe bswt:material/abyssal_star_to_shard {
+recipe hbrs:material/abyssal_star_to_shard {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
@@ -19,7 +19,7 @@ recipe bswt:material/abyssal_star_to_shard {
     "count": 5
   }
 }
-recipe bswt:material/abyssal_shards_to_star {
+recipe hbrs:material/abyssal_shards_to_star {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -34,7 +34,7 @@ recipe bswt:material/abyssal_shards_to_star {
     "id": "minecraft:nether_star"
   }
 }
-recipe bswt:material/amethyst_shard_to_crystal {
+recipe hbrs:material/amethyst_shard_to_crystal {
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
 	"key": {
@@ -50,7 +50,7 @@ recipe bswt:material/amethyst_shard_to_crystal {
 	}
 }
 
-recipe bswt:material/bamboo_from_block {
+recipe hbrs:material/bamboo_from_block {
 	"type": "minecraft:crafting_shapeless",
 	"category":"building",
 	"ingredients": [
@@ -61,7 +61,7 @@ recipe bswt:material/bamboo_from_block {
 		"count": 9
 	}
 }
-recipe bswt:material/clay_from_block {
+recipe hbrs:material/clay_from_block {
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
@@ -72,7 +72,7 @@ recipe bswt:material/clay_from_block {
     "count": 4
   }
 }
-recipe bswt:material/blaze_rod {
+recipe hbrs:material/blaze_rod {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -93,7 +93,7 @@ recipe bswt:material/blaze_rod {
     }
   }
 }
-recipe bswt:material/echo_shard {
+recipe hbrs:material/echo_shard {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
@@ -111,7 +111,7 @@ recipe bswt:material/echo_shard {
     "count": 1
   }
 }
-recipe bswt:material/breeze_rod {
+recipe hbrs:material/breeze_rod {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
@@ -127,7 +127,7 @@ recipe bswt:material/breeze_rod {
   }
 }
 
-recipe bswt:material/bronze_ingot {
+recipe hbrs:material/bronze_ingot {
     "type": "crafting_shaped",
     "category": "misc",
     "key":{
@@ -146,7 +146,7 @@ recipe bswt:material/bronze_ingot {
         }
     }
 }
-recipe bswt:material/upgrade_smithing_template {
+recipe hbrs:material/upgrade_smithing_template {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"X": "minecraft:lapis_lazuli",
@@ -163,7 +163,7 @@ recipe bswt:material/upgrade_smithing_template {
     } 
   }
 
-recipe bswt:material/brown_dye {
+recipe hbrs:material/brown_dye {
 	"type": "minecraft:crafting_shapeless",
 	"group": "brown_dye",
 	"ingredients": [
@@ -178,7 +178,7 @@ recipe bswt:material/brown_dye {
 	}
 }
 
-recipe bswt:material/copper_wiring {
+recipe hbrs:material/copper_wiring {
 	"type": "minecraft:crafting_shaped",
     "group": "building",
 	"key": {
@@ -194,7 +194,7 @@ recipe bswt:material/copper_wiring {
 	}
 }
 
-recipe bswt:material/prismatic_core {
+recipe hbrs:material/prismatic_core {
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
 	"pattern": [
@@ -215,8 +215,9 @@ recipe bswt:material/prismatic_core {
 		}
 	}
 }
-recipe bswt:material/gold_ingot_from_nuggets {
+recipe hbrs:material/gold_ingot_from_nuggets {
 	"type": "minecraft:crafting_shaped",
+	"group": "gold_ingot",
 	"category": "misc",
 	"pattern": [
 		"XX",
@@ -229,7 +230,19 @@ recipe bswt:material/gold_ingot_from_nuggets {
 		"id": "minecraft:gold_ingot"
 	}
 }
-recipe bswt:material/rose_gold_ingot {
+recipe hbrs:material/gold_ingot_from_block {
+	"type": "minecraft:crafting_shapeless",
+	"group": "gold_ingot",
+	"category": "misc",
+	"ingredients": [
+		"minecraft:gold_block"
+	],
+	"result": {
+		"id": "minecraft:gold_ingot",
+		"count": 9
+	}
+}
+recipe hbrs:material/rose_gold_ingot {
 	"type": "minecraft:crafting_shapeless",
 	"group": "netherite_ingot",
 	"ingredients": [
@@ -247,7 +260,7 @@ recipe bswt:material/rose_gold_ingot {
 		"id": "minecraft:axolotl_spawn_egg"
 	}
 }
-recipe bswt:material/netherite_ingot {
+recipe hbrs:material/netherite_ingot {
 	"type": "minecraft:crafting_shapeless",
 	"group": "netherite_ingot",
 	"ingredients": [
@@ -266,7 +279,7 @@ recipe bswt:material/netherite_ingot {
 		"count": 2
 	}
 }
-recipe bswt:misc_crafting/verdum_crystal {
+recipe hbrs:misc_crafting/verdum_crystal {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"L":"minecraft:jungle_leaves",

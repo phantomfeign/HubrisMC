@@ -1,16 +1,16 @@
 {
     "minecraft": "26.2",
-    "name": "Bittersweet Supplement",
-    "description": "Bittersweet Supplement for Java 26.2",
+    "name": "Hubris",
+    "description": "Hubris for Java 26.2",
     "require": [
         "bolt"
     ],
     "data_pack": {
-        "name": "Bittersweet Supplement DP",
+        "name": "Hubris DP",
         "load": ["src"]
     },
     "resource_pack": {
-        "name": "Bittersweet Supplement RP",
+        "name": "Hubris RP",
         "load": ["src"]
     },
     "pipeline": [

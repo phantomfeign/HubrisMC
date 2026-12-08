@@ -1,4 +1,4 @@
-recipe bswt:block/cobweb {
+recipe hbrs:block/cobweb {
     "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
@@ -14,7 +14,7 @@ recipe bswt:block/cobweb {
     }
 }
 
-recipe bswt:block/lodestone {
+recipe hbrs:block/lodestone {
 	"type": "minecraft:crafting_shaped",
     "category": "building",
 	"key": {
@@ -40,7 +40,7 @@ recipe bswt:block/lodestone {
 	}
 }
 
-recipe bswt:block/melon_block {
+recipe hbrs:block/melon_block {
   "type": "minecraft:crafting_shaped",
   "key": {
     "#": "minecraft:melon_slice"
@@ -54,7 +54,7 @@ recipe bswt:block/melon_block {
   }
 }
 
-recipe bswt:block/safe {
+recipe hbrs:block/safe {
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
@@ -73,7 +73,7 @@ recipe bswt:block/safe {
   }
 }
 
-recipe bswt:block/iron_chain {
+recipe hbrs:block/iron_chain {
   "type": "minecraft:crafting_shaped",
   "key": {
     "N": "minecraft:iron_nugget"
@@ -90,7 +90,7 @@ recipe bswt:block/iron_chain {
   }
 }
 
-recipe bswt:block/copper_chain {
+recipe hbrs:block/copper_chain {
   "type": "minecraft:crafting_shaped",
   "key": {
     "N": "minecraft:copper_nugget"
@@ -105,7 +105,7 @@ recipe bswt:block/copper_chain {
     "count": 2
   }
 }
-recipe bswt:block/conduit {
+recipe hbrs:block/conduit {
 	"type": "minecraft:crafting_shaped",
     "group": "building",
 	"key": {
@@ -124,7 +124,7 @@ recipe bswt:block/conduit {
 		"id": "minecraft:conduit"
 	}
 }
-recipe bswt:block/bamboo_planks {
+recipe hbrs:block/bamboo_planks {
 	"type": "minecraft:crafting_shaped",
 	"category":"building",
 	"key": {
@@ -139,7 +139,7 @@ recipe bswt:block/bamboo_planks {
 		"count": 12
 	}
 }
-recipe bswt:block/campfire {
+recipe hbrs:block/campfire {
 	"type": "minecraft:crafting_shaped",
 	"category":"building",
 	"key": {
@@ -159,7 +159,7 @@ recipe bswt:block/campfire {
 		}
 	}
 }
-recipe bswt:block/ice {
+recipe hbrs:block/ice {
 	"type": "minecraft:crafting_shaped",
 	"category":"building",
 	"key": {
@@ -174,7 +174,7 @@ recipe bswt:block/ice {
 		"id": "minecraft:ice"
 	}
 }
-recipe bswt:block/blast_furnace {
+recipe hbrs:block/blast_furnace {
   "type": "minecraft:crafting_shaped",
   "key": {
     "#": "minecraft:deepslate",
@@ -190,7 +190,7 @@ recipe bswt:block/blast_furnace {
     "id": "minecraft:blast_furnace"
   }
 }
-recipe bswt:block/rail {
+recipe hbrs:block/rail {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"#": "minecraft:stick",
@@ -206,7 +206,7 @@ recipe bswt:block/rail {
 		"id": "minecraft:rail"
 	}
 }
-recipe bswt:block/powered_rail {
+recipe hbrs:block/powered_rail {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"#": "minecraft:rail",
@@ -223,7 +223,7 @@ recipe bswt:block/powered_rail {
 		"id": "minecraft:powered_rail"
 	}
 }
-recipe bswt:block/detector_rail {
+recipe hbrs:block/detector_rail {
 	"type": "minecraft:crafting_shapeless",
 	"ingredients": [
 		"minecraft:redstone",
@@ -236,7 +236,7 @@ recipe bswt:block/detector_rail {
 		"id": "minecraft:detector_rail"
 	}
 }
-recipe bswt:block/activator_rail {
+recipe hbrs:block/activator_rail {
 	"type": "minecraft:crafting_shapeless",
 	"ingredients": [
 		"minecraft:redstone",
@@ -249,7 +249,7 @@ recipe bswt:block/activator_rail {
 		"id": "minecraft:activator_rail"
 	}
 }
-recipe bswt:block/gravel {
+recipe hbrs:block/gravel {
 	"type": "minecraft:crafting_shapeless",
 	"category": "equipment",
 	"group": "gravel",

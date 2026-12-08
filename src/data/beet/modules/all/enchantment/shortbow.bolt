@@ -1,14 +1,14 @@
-enchantment bswt:short_draw {
+enchantment hbrs:short_draw {
     "anvil_cost": 0,
     "description": {
-        "translate": "enchantment.bswt.short_draw"
+        "translate": "enchantment.hbrs.short_draw"
     },
     "effects": {
         "minecraft:projectile_spawned": [
             {
                 "effect": {
                     "type": "run_function",
-                    "function": "bswt:enchantment/short_draw/call"
+                    "function": "hbrs:enchantment/short_draw/call"
                 }
             }
         ]
@@ -29,46 +29,45 @@ enchantment bswt:short_draw {
     "weight": 10
 }
 
-function bswt:enchantment/short_draw/call:
-    # get initial velocity
+function hbrs:enchantment/short_draw/call:
+    #get initial velocity
     for i, axis in enumerate(["X", "Y", "Z"]):
-        execute store result score f"#projectile{axis}" bswt.Math run data get entity @s Motion[i] 1000
+        execute store result score f"#projectile{axis}" hbrs.Math run data get entity @s Motion[i] 1000
 
-    # boost by 1.5x (150%)
-    scoreboard players set #150 bswt.Math 150
-    scoreboard players set #100 bswt.Math 100
+    #boost by 1.5x (150%) initially
+    scoreboard players set #150 hbrs.Math 150
+    scoreboard players set #100 hbrs.Math 100
     for axis in ["X", "Y", "Z"]:
-        scoreboard players operation f"#projectile{axis}" bswt.Math *= #150 bswt.Math
-        scoreboard players operation f"#projectile{axis}" bswt.Math /= #100 bswt.Math
+        scoreboard players operation f"#projectile{axis}" hbrs.Math *= #150 hbrs.Math
+        scoreboard players operation f"#projectile{axis}" hbrs.Math /= #100 hbrs.Math
 
-    # calculate squared speed (X^2 + Y^2 + Z^2)
-    scoreboard players set #speedSq bswt.Math 0
+    #calculate squared speed (X^2 + Y^2 + Z^2)
+    scoreboard players set #speedSq hbrs.Math 0
     for axis in ["X", "Y", "Z"]:
-        scoreboard players operation f"#sq{axis}" bswt.Math = f"#projectile{axis}" bswt.Math
-        scoreboard players operation f"#sq{axis}" bswt.Math *= f"#projectile{axis}" bswt.Math
-        scoreboard players operation #speedSq bswt.Math += f"#sq{axis}" bswt.Math
+        scoreboard players operation f"#sq{axis}" hbrs.Math = f"#projectile{axis}" hbrs.Math
+        scoreboard players operation f"#sq{axis}" hbrs.Math *= f"#projectile{axis}" hbrs.Math
+        scoreboard players operation #speedSq hbrs.Math += f"#sq{axis}" hbrs.Math
 
-    # 60% of normal bow max (3.0 * 0.6 = 1.8 -> 1800 scaled -> 1800^2 = 3240000)
-    # If speedSq > 3240000, scale down proportionally
-    execute if score #speedSq bswt.Math matches 3240001.. run function bswt:enchantment/short_draw/cap
+    #clamp to 60% of normal bow max
+    execute if score #speedSq hbrs.Math matches 3240001.. run function hbrs:enchantment/short_draw/cap
 
-    # write velocity back
+    #write velocity back
     for i, axis in enumerate(["X", "Y", "Z"]):
-        execute store result entity @s Motion[i] double 0.001 run scoreboard players get f"#projectile{axis}" bswt.Math
+        execute store result entity @s Motion[i] double 0.001 run scoreboard players get f"#projectile{axis}" hbrs.Math
 
-function bswt:enchantment/short_draw/cap:
-    # Integer square root of #speedSq using Newton's method
-    scoreboard players set #speed bswt.Math 1800
-    scoreboard players set #2 bswt.Math 2
+function hbrs:enchantment/short_draw/cap:
+    #newton-raphson method for integer square root
+    scoreboard players set #speed hbrs.Math 3000
+    scoreboard players set #2 hbrs.Math 2
 
-    for _ in range(5):
-        scoreboard players operation #temp bswt.Math = #speedSq bswt.Math
-        scoreboard players operation #temp bswt.Math /= #speed bswt.Math
-        scoreboard players operation #speed bswt.Math += #temp bswt.Math
-        scoreboard players operation #speed bswt.Math /= #2 bswt.Math
+    for i in range(3):
+        scoreboard players operation #temp hbrs.Math = #speedSq hbrs.Math
+        scoreboard players operation #temp hbrs.Math /= #speed hbrs.Math
+        scoreboard players operation #speed hbrs.Math += #temp hbrs.Math
+        scoreboard players operation #speed hbrs.Math /= #2 hbrs.Math
 
-    # Scale each axis by (1800 / #speed)
-    scoreboard players set #cap bswt.Math 1800
+    #scale each axis by (1800 / #speed)
+    scoreboard players set #cap hbrs.Math 1800
     for axis in ["X", "Y", "Z"]:
-        scoreboard players operation f"#projectile{axis}" bswt.Math *= #cap bswt.Math
-        scoreboard players operation f"#projectile{axis}" bswt.Math /= #speed bswt.Math
+        scoreboard players operation f"#projectile{axis}" hbrs.Math *= #cap hbrs.Math
+        scoreboard players operation f"#projectile{axis}" hbrs.Math /= #speed hbrs.Math

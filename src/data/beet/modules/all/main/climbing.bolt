@@ -48,6 +48,7 @@ predicate main:climbing/input {
     ]
 }
 function main:climb:
+    unless predicate main:climbing/blocks run return run effect clear @s levitation
     unless predicate main:climbing/input if entity @s[x_rotation=80..90]:
         if block ~ ~-0.3 ~ #minecraft:climbable run tp @s ~ ~-0.25 ~
         data modify entity @s fall_distance set value 0.0f

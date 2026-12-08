@@ -1,0 +1,16 @@
+{
+  "name": "hbrs:tower_ruins",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "hbrs:ruins/tower_ruins",
+        "processors":"hbrs:tower_ruins",
+        "override_liquid_settings": "ignore_waterlogging"
+      }
+    }
+  ]
+}

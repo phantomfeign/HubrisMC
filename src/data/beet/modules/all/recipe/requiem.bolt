@@ -1,4 +1,4 @@
-recipe bswt:requiem/empty {
+recipe hbrs:requiem/empty {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
@@ -85,7 +85,7 @@ REQUIEM_LIST = {
             "Damned with insatiable hunger, he consumed his own flesh.",
         ],
         "enchants": {
-            "bswt:bloodthirsty": 1,
+            "hbrs:bloodthirsty": 1,
             "minecraft:thorns": 1,
 			"minecraft:lunge":1,
         },
@@ -129,7 +129,7 @@ REQUIEM_LIST = {
         "enchants": {
             "minecraft:multishot": 1,
             "minecraft:density": 1,
-			"bswt:bracing": 1,
+			"hbrs:bracing": 1,
         },
     },
 
@@ -152,7 +152,7 @@ REQUIEM_LIST = {
         "enchants": {
             "minecraft:feather_falling": 1,
 			"minecraft:wind_burst" :1,
-            "bswt:dashing": 1,
+            "hbrs:dashing": 1,
         },
     },
 
@@ -216,7 +216,7 @@ REQUIEM_LIST = {
         "enchants": {
             "minecraft:projectile_protection": 1,
             "minecraft:silk_touch": 1,
-			"bswt:grappler":1,
+			"hbrs:grappler":1,
         },
     },
 
@@ -273,7 +273,7 @@ REQUIEM_LIST = {
         ],
         "enchants": {
             "minecraft:protection": 1,
-			"bswt:cleaving": 1,
+			"hbrs:cleaving": 1,
         },
     },
 
@@ -311,7 +311,7 @@ REQUIEM_LIST = {
         ],
         "enchants": {
             "minecraft:soul_speed": 1,
-            "bswt:exposure": 1,
+            "hbrs:exposure": 1,
         },
     },
 
@@ -330,7 +330,7 @@ REQUIEM_LIST = {
         ],
         "enchants": {
             "minecraft:breach": 1,
-			"bswt:drop_roller": 1,
+			"hbrs:drop_roller": 1,
         },
     },
 
@@ -350,7 +350,7 @@ REQUIEM_LIST = {
         ],
         "enchants": {
             "minecraft:frost_walker": 1,
-			"bswt:gravitas":1,
+			"hbrs:gravitas":1,
         },
     },
 }
@@ -367,10 +367,10 @@ for name, data in REQUIEM_LIST.items():
             "id": "minecraft:enchanted_book",
             "components": {
                 "minecraft:item_name": {
-                    "translate": f"requiem.bswt.{name}",
+                    "translate": f"requiem.hbrs.{name}",
                     "color": "#87658a",
                 },
-                "minecraft:item_model": f"bswt_texture:requiem_{name}",
+                "minecraft:item_model": f"hbrs:requiem_{name}",
                 "minecraft:lore": lore_lines,
                 "minecraft:stored_enchantments": data["enchants"],
             },
@@ -389,4 +389,4 @@ for name, data in REQUIEM_LIST.items():
         }
         recipe_body["pattern"] = data["pattern"]
 
-    recipe f"bswt:requiem/{name}" recipe_body
+    recipe f"hbrs:requiem/{name}" recipe_body

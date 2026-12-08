@@ -93,7 +93,7 @@ PRESSURE_PLATES += WOOD_VARIANTS
 for b in PRESSURE_PLATES:
     prefix = b["prefix"]
     block = b["block"]
-    ctx.data.recipes[f"bswt:block_variant/pressure_plate/{prefix}"] = Recipe({
+    ctx.data.recipes[f"hbrs:block_variant/pressure_plate/{prefix}"] = Recipe({
 
         "type": "minecraft:crafting_shaped",
         "category": "building",
@@ -112,7 +112,7 @@ for b in PRESSURE_PLATES:
 for b in BLOCK_VARIANTS:
     prefix = b["prefix"]
     block = b["block"]
-    ctx.data.recipes[f"bswt:block_variant/stair/{prefix}"] = Recipe({
+    ctx.data.recipes[f"hbrs:block_variant/stair/{prefix}"] = Recipe({
 
         "type": "minecraft:crafting_shaped",
         "category": "building",
@@ -134,7 +134,7 @@ for b in BLOCK_VARIANTS:
     prefix = b["prefix"]
     block = b["block"]
 
-    ctx.data.recipes[f"bswt:block_variant/stair_to_block/{prefix}"] = Recipe({
+    ctx.data.recipes[f"hbrs:block_variant/stair_to_block/{prefix}"] = Recipe({
 
         "type": "minecraft:crafting_shaped",
         "category": "building",
@@ -156,7 +156,7 @@ for b in BLOCK_VARIANTS:
     prefix = b["prefix"]
     block = b["block"]
 
-    ctx.data.recipes[f"bswt:block_variant/slab/{prefix}"] = Recipe({
+    ctx.data.recipes[f"hbrs:block_variant/slab/{prefix}"] = Recipe({
         "type": "minecraft:crafting_shaped",
         "category": "building",
         "pattern": [
@@ -175,7 +175,7 @@ for b in BLOCK_VARIANTS:
 for b in BLOCK_VARIANTS:
     prefix = b["prefix"]
     block = b["block"]
-    ctx.data.recipes[f"bswt:block_variant/slab_to_block/{prefix}"] = Recipe({
+    ctx.data.recipes[f"hbrs:block_variant/slab_to_block/{prefix}"] = Recipe({
         "type": "minecraft:crafting_shaped",
         "category": "building",
         "pattern": [
@@ -195,7 +195,7 @@ for b in PRESSURE_PLATES:
     prefix = b["prefix"]
     block = b["block"]
     
-    ctx.data.advancements[f"bswt:main/recipe/block_variant/{prefix}"] = Advancement({
+    ctx.data.advancements[f"hbrs:main/recipe/block_variant/{prefix}"] = Advancement({
         "parent": "temp:root",
         "criteria": {
             "has_item": {
@@ -206,7 +206,7 @@ for b in PRESSURE_PLATES:
             }
         },
         "rewards": {
-            "recipes": [f"bswt:block_variant/pressure_plate/{prefix}"]
+            "recipes": [f"hbrs:block_variant/pressure_plate/{prefix}"]
         }
     })
 
@@ -214,7 +214,7 @@ for b in BLOCK_VARIANTS:
     prefix = b["prefix"]
     block = b["block"]
     
-    ctx.data.advancements[f"bswt:main/recipe/block_variant/{prefix}"] = Advancement({
+    ctx.data.advancements[f"hbrs:main/recipe/block_variant/{prefix}"] = Advancement({
         "parent": "temp:root",
         "criteria": {
             "has_any_variant_item": {
@@ -232,10 +232,10 @@ for b in BLOCK_VARIANTS:
         },
         "rewards": {
             "recipes": [
-                f"bswt:block_variant/stair/{prefix}",
-                f"bswt:block_variant/stair_to_block/{prefix}",
-                f"bswt:block_variant/slab/{prefix}",
-                f"bswt:block_variant/slab_to_block/{prefix}"
+                f"hbrs:block_variant/stair/{prefix}",
+                f"hbrs:block_variant/stair_to_block/{prefix}",
+                f"hbrs:block_variant/slab/{prefix}",
+                f"hbrs:block_variant/slab_to_block/{prefix}"
             ]
         }
     })

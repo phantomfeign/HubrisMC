@@ -55,7 +55,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/honey_bottle",
+					"value": "hbrs:food/honey_bottle",
 					"weight": 3
 				},
 				{
@@ -85,7 +85,7 @@
 							"function": "minecraft:set_count"
 						}
 					],
-					"value": "bswt:generic/rough_diamond"
+					"value": "hbrs:generic/rough_diamond"
 				}
 			],
 			"rolls": 1

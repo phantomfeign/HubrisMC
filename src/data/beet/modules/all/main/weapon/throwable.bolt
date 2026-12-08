@@ -23,7 +23,7 @@ advancement main:weapon/throw/breeze_rod/summon {
 function main:weapon/throw/breeze_rod/summon:
     advancement revoke @s only main:weapon/throw/breeze_rod/summon
     function utility:spawn_w_motion {Type:breeze_wind_charge, X:0,Y:0,Z:6,Tags:timedProjectile}
-    as @e[limit=1,sort=nearest,type=minecraft:breeze_wind_charge,tag=timedProjectile] run scoreboard players set @s bswt.projectileLifeSpan 20
+    as @e[limit=1,sort=nearest,type=minecraft:breeze_wind_charge,tag=timedProjectile] run scoreboard players set @s hbrs.projectileLifeSpan 20
 
 advancement main:weapon/throw/fire_charge/summon {
   "parent": "temp:root",
@@ -52,5 +52,5 @@ function main:weapon/throw/fire_charge/summon:
     function utility:spawn_w_motion {Type:fireball, X:0,Y:0,Z:6,Tags:timedProjectile}
     as @e[limit=1,sort=nearest,type=minecraft:fireball,tag=timedProjectile]:
         data merge entity @s {ExplosionPower:1}
-        scoreboard players set @s bswt.projectileLifeSpan 20
+        scoreboard players set @s hbrs.projectileLifeSpan 20
     

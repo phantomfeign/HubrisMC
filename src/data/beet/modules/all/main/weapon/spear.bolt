@@ -1,0 +1,252 @@
+from beet import Predicate, Context, Function, FunctionTag, BlockTag, ItemModifier
+
+advancement main:weapons/spear/on_using {
+    "parent": "temp:root",
+    "criteria": {
+        "requirement": {
+            "trigger": "minecraft:using_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "minecraft:custom_data": {"hbrs.spear": true}
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "main:weapons/spear/on_using"
+    }
+}
+
+advancement main:weapons/spear/use_tick {
+	"parent": "temp:root",
+	"criteria": {
+		"requirement": {
+			"trigger": "minecraft:tick",
+			"conditions": {
+				"player": [
+					{
+						"condition": "minecraft:any_of",
+						"terms": [
+							{
+								"condition": "minecraft:entity_properties",
+								"entity": "this",
+								"predicate": {
+									"nbt": "{Tags:[\"hbrs.using_spear\"]}"
+								}
+							},
+							{
+								"condition": "minecraft:entity_properties",
+								"entity": "this",
+								"predicate": {
+									"nbt": "{Tags:[\"hbrs.using_spear_delay\"]}"
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"rewards": {
+		"function": "main:weapons/spear/use_check"
+	}
+}
+
+for slot in ["mainhand", "offhand"]:
+    ctx.data.predicates[f"main:weapons/spear/hold/{slot}"] = Predicate({
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+            "slots": {
+                f"weapon.{slot}": {
+                    "predicates": {
+                        "minecraft:custom_data": {"hbrs.spear": true}
+                    }
+                }
+            }
+        }
+    })
+
+ctx.data.item_modifiers["main:weapons/spear/set_flight"] = ItemModifier({
+    "function": "minecraft:set_components",
+    "components": {
+        "minecraft:custom_model_data": {
+            "strings": ["flight"]
+        }
+    }
+})
+
+ctx.data.item_modifiers["main:weapons/spear/clear_flight"] = ItemModifier({
+    "function": "minecraft:set_components",
+    "components": {
+        "minecraft:custom_model_data": {
+            "strings": []
+        }
+    }
+})
+
+function main:weapons/spear/load:
+    scoreboard objectives add hbrs.spear_dmg dummy
+    scoreboard objectives add hbrs.projectileLifeSpan dummy
+    scoreboard objectives add hbrs.use_slot dummy
+    scoreboard objectives add hbrs.spear_charge dummy
+    for axis in ["x", "y", "z", "h"]:
+        scoreboard objectives add f"hbrs.v{axis}" dummy
+
+function main:weapons/spear/on_using:
+    advancement revoke @s only main:weapons/spear/on_using
+
+    if predicate main:weapons/spear/hold/mainhand run store result score #cur_slot hbrs.Math run data get entity @s SelectedItemSlot
+    if predicate main:weapons/spear/hold/offhand unless predicate main:weapons/spear/hold/mainhand run scoreboard players set #cur_slot hbrs.Math -106
+
+    #reset charge if this is a fresh use or the player switched slots mid-charge
+    unless entity @s[tag=hbrs.using_spear] run scoreboard players set @s hbrs.spear_charge 0
+    unless score @s hbrs.use_slot = #cur_slot hbrs.Math run scoreboard players set @s hbrs.spear_charge 0
+    scoreboard players operation @s hbrs.use_slot = #cur_slot hbrs.Math
+
+    tag @s add hbrs.using_spear
+    tag @s add hbrs.using_spear_delay
+    scoreboard players add @s hbrs.spear_charge 1
+    advancement revoke @s only main:weapons/spear/use_tick
+
+function main:weapons/spear/use_check:
+    if entity @s[tag=hbrs.using_spear_delay] run return run function main:weapons/spear/use_delay_reset
+    advancement grant @s only main:weapons/spear/use_tick
+    tag @s remove hbrs.using_spear
+    if score @s hbrs.spear_charge matches 16.. run function main:weapons/spear/throw
+    scoreboard players set @s hbrs.spear_charge 0
+
+function main:weapons/spear/use_delay_reset:
+    tag @s remove hbrs.using_spear_delay
+    advancement revoke @s only main:weapons/spear/use_tick
+
+function main:weapons/spear/throw:
+    store result score #cur_slot hbrs.Math run data get entity @s SelectedItemSlot
+    if predicate main:weapons/spear/hold/mainhand if score @s hbrs.use_slot = #cur_slot hbrs.Math run return run function main:weapons/spear/throw/mainhand
+    if predicate main:weapons/spear/hold/offhand if score @s hbrs.use_slot matches -106 run return run function main:weapons/spear/throw/offhand
+
+for slot, item_nbt_path in {"mainhand": "SelectedItem", "offhand": "equipment.offhand"}.items():
+    function f"main:weapons/spear/throw/{slot}":
+        data modify storage hbrs:spear Rotation set from entity @s Rotation
+
+        #spawn two temporary markers at eyes to calc launch velo
+        at @s anchored eyes run summon marker ^ ^ ^ {Tags:["hbrs.origin_marker"]}
+        at @s anchored eyes run summon marker ^ ^ ^2 {Tags:["hbrs.aim_marker"]}
+
+        at @s anchored eyes with storage hbrs:spear:
+            $summon minecraft:armor_stand ^ ^ ^1.5 {Small:1b,Marker:1b,Invisible:1b,NoGravity:1b,Rotation:$(Rotation),Pose:{RightArm:[10f,0f,0f]},Tags:["hbrs.tempSpear","hbrs.persistSpear"]}
+
+        as @e[type=minecraft:armor_stand,tag=hbrs.tempSpear,limit=1,sort=nearest]:
+            scoreboard players set @s hbrs.projectileLifeSpan 0
+            for i, axis in enumerate(["vx", "vy", "vz"]):
+                store result score #origin hbrs.Math run data get entity @e[limit=1,sort=nearest,type=marker,tag=hbrs.origin_marker] f"Pos[{i}]" 1000
+                store result score #aim hbrs.Math run data get entity @e[limit=1,sort=nearest,type=marker,tag=hbrs.aim_marker] f"Pos[{i}]" 1000
+                scoreboard players operation #aim hbrs.Math -= #origin hbrs.Math
+                scoreboard players operation @s f"hbrs.{axis}" = #aim hbrs.Math
+
+            #compute horizontal speed magnitude
+            scoreboard players operation #ax hbrs.Math = @s hbrs.vx
+            if score #ax hbrs.Math matches ..-1 run scoreboard players operation #ax hbrs.Math *= #-1 hbrs.Math
+            scoreboard players operation #az hbrs.Math = @s hbrs.vz
+            if score #az hbrs.Math matches ..-1 run scoreboard players operation #az hbrs.Math *= #-1 hbrs.Math
+
+            scoreboard players operation #max hbrs.Math = #ax hbrs.Math
+            scoreboard players operation #max hbrs.Math > #az hbrs.Math
+            scoreboard players operation #min hbrs.Math = #ax hbrs.Math
+            scoreboard players operation #min hbrs.Math < #az hbrs.Math
+            scoreboard players operation #min hbrs.Math *= #4 hbrs.Math
+            scoreboard players operation #min hbrs.Math /= #10 hbrs.Math
+            scoreboard players operation @s hbrs.vh = #max hbrs.Math
+            scoreboard players operation @s hbrs.vh += #min hbrs.Math
+
+            #sync initial arm pitch with throw pitch
+            store result entity @s Pose.RightArm[0] float 1.0 run data get entity @s Rotation[1] 1.0
+
+            #grab attack damage from the spear and add 2
+            store result score @s hbrs.spear_dmg run data get entity @p f'{item_nbt_path}.components."minecraft:attribute_modifiers"[{{type:"minecraft:attack_damage"}}].amount' 1
+            scoreboard players add @s hbrs.spear_dmg 2
+
+            #put the spear directly into the armor stand hand and apply flight model
+            item replace entity @s weapon.mainhand from entity @p f"weapon.{slot}"
+            item modify entity @s weapon.mainhand main:weapons/spear/set_flight
+
+        item replace entity @s f"weapon.{slot}" with minecraft:air
+        playsound minecraft:item.trident.throw player @a ~ ~ ~ 1 1
+        tag @e[type=minecraft:armor_stand,tag=hbrs.tempSpear,limit=1,sort=nearest] remove hbrs.tempSpear
+        kill @e[type=marker,tag=hbrs.origin_marker]
+        kill @e[type=marker,tag=hbrs.aim_marker]
+
+function main:weapons/spear/tick:
+    as @e[type=minecraft:armor_stand,tag=hbrs.persistSpear] run scoreboard players add @s hbrs.projectileLifeSpan 1
+    as @e[type=minecraft:armor_stand,tag=hbrs.persistSpear,tag=!hbrs.stuck] at @s run function main:weapons/spear/throw_tick
+    #pick up stuck spears when walking near them
+    as @e[type=minecraft:armor_stand,tag=hbrs.stuck] at @s if entity @a[distance=..2] at @s if score @s hbrs.projectileLifeSpan matches 20..run function main:weapons/spear/pickup
+
+function main:weapons/spear/throw_tick:
+    #apply gravity to vertical velocity (-75 = -0.075 blocks/tick^2)
+    scoreboard players remove @s hbrs.vy 75
+
+    #compute smooth arm pitch = (-90 * vy) / (|vy| + vh)
+    scoreboard players operation #abs_vy hbrs.Math = @s hbrs.vy
+    if score #abs_vy hbrs.Math matches ..-1 run scoreboard players operation #abs_vy hbrs.Math *= #-1 hbrs.Math
+    scoreboard players operation #denom hbrs.Math = #abs_vy hbrs.Math
+    scoreboard players operation #denom hbrs.Math += @s hbrs.vh
+    if score #denom hbrs.Math matches 1..:
+        scoreboard players operation #pitch hbrs.Math = @s hbrs.vy
+        scoreboard players operation #pitch hbrs.Math *= #-90 hbrs.Math
+        scoreboard players operation #pitch hbrs.Math /= #denom hbrs.Math
+        store result entity @s Pose.RightArm[0] float 1.0 run scoreboard players get #pitch hbrs.Math
+
+    #step in two half-steps (v / 2) and check collision on each substep so it doesnt phase through lol
+    for _ in range(2):
+        for i, axis in enumerate(["vx", "vy", "vz"]):
+            store result score #pos hbrs.Math run data get entity @s f"Pos[{i}]" 1000
+            scoreboard players operation #step hbrs.Math = @s f"hbrs.{axis}"
+            scoreboard players operation #step hbrs.Math /= #2 hbrs.Math
+            scoreboard players operation #pos hbrs.Math += #step hbrs.Math
+            store result entity @s f"Pos[{i}]" double 0.001 run scoreboard players get #pos hbrs.Math
+
+        at @s unless block ~ ~ ~ #hbrs:nonsolid run return run function main:weapons/spear/stick_in_block
+        at @s if score @s hbrs.projectileLifeSpan matches 2.. if entity @e[sort=nearest,type=#hbrs:living_entity,distance=..1.0] run return run function main:weapons/spear/hit_entity
+
+    #despawn/drop after 15 seconds
+    if score @s hbrs.projectileLifeSpan matches 300.. run function main:weapons/spear/pickup
+
+function main:weapons/spear/stick_in_block:
+    #step back a third-step (-v / 3) so it doesnt go too deep in blocks
+    scoreboard players set #3 hbrs.Math 3
+    for i, axis in enumerate(["vx", "vy", "vz"]):
+        store result score #pos hbrs.Math run data get entity @s f"Pos[{i}]" 1000
+        scoreboard players operation #step hbrs.Math = @s f"hbrs.{axis}"
+        scoreboard players operation #step hbrs.Math /= #3 hbrs.Math
+        scoreboard players operation #pos hbrs.Math -= #step hbrs.Math
+        store result entity @s f"Pos[{i}]" double 0.001 run scoreboard players get #pos hbrs.Math
+
+    tag @s add hbrs.stuck
+    scoreboard players set @s hbrs.projectileLifeSpan 0
+    playsound minecraft:item.trident.hit_ground player @a ~ ~ ~ 1 1
+
+function main:weapons/spear/hit_entity:
+    scoreboard players operation #dmg hbrs.Math = @s hbrs.spear_dmg
+    store result storage hbrs:spear damage int 1 run scoreboard players get #dmg hbrs.Math
+    at @s as @e[sort=nearest,limit=1,type=#hbrs:living_entity,distance=..1.0] with storage hbrs:spear:
+        $damage @s $(damage) minecraft:trident
+    playsound minecraft:item.trident.hit player @a ~ ~ ~ 1 1
+
+function main:weapons/spear/pickup:
+    #clear the flight custom_model_data before returning the item to the world/player
+    item modify entity @s weapon.mainhand main:weapons/spear/clear_flight
+
+    #if nearest player has an empty mainhand, put the spear directly into their hand
+    at @s unless items entity @p weapon.mainhand * run return:
+        at @s run item replace entity @p weapon.mainhand from entity @s weapon.mainhand
+        playsound minecraft:entity.item.pickup player @p ~ ~ ~ 0.5 1.5
+        kill @s
+        
+    #otherwise, summon the dropped item entity with the spear already populated
+    data modify storage hbrs:spear dropped_item set from entity @s equipment.mainhand
+    at @s with storage hbrs:spear:
+        $summon minecraft:item ~ ~0.5 ~ {PickupDelay:0s,Item:$(dropped_item)}
+    kill @s

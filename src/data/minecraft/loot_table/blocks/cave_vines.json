@@ -14,7 +14,7 @@
 "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "bswt:food/glow_berries"
+          "value": "hbrs:food/glow_berries"
         }
       ],
       "rolls": 1

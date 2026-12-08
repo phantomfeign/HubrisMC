@@ -7,7 +7,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/brown_mushroom"
+					"value": "hbrs:food/brown_mushroom"
 				}
 			]
 		}

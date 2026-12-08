@@ -1,6 +1,6 @@
-enchantment bswt:dashing {
+enchantment hbrs:dashing {
 	"description": {
-		"translate": "enchantment.bswt.dashing"
+		"translate": "enchantment.hbrs.dashing"
 	},
 	"supported_items": "#minecraft:enchantable/chest_armor",
 	"primary_items": "#minecraft:enchantable/chest_armor",
@@ -23,7 +23,7 @@ enchantment bswt:dashing {
 			{
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/dashing/check"
+					"function": "hbrs:enchantment/dashing/check"
 				}
 			},
 			{
@@ -67,7 +67,7 @@ enchantment bswt:dashing {
 						},
 						{
 							"type": "minecraft:run_function",
-							"function": "bswt:enchantment/dashing/dash"
+							"function": "hbrs:enchantment/dashing/dash"
 						}
 					]
 				}
@@ -75,18 +75,18 @@ enchantment bswt:dashing {
 		]
 	}
 }
-function bswt:enchantment/dashing/check:
-    if predicate bswt:flag/on_ground:
+function hbrs:enchantment/dashing/check:
+    if predicate hbrs:flag/on_ground:
         tag @s add dashEligible
         tag @s remove sneaked
         tag @s remove releasedSneak
         tag @s remove canDash
-    execute as @s[tag=dashEligible] unless predicate bswt:player/input/sneak run tag @s add releasedSneak
-    execute as @s[tag=releasedSneak] if predicate bswt:player/input/sneak: 
+    execute as @s[tag=dashEligible] unless predicate hbrs:player/input/sneak run tag @s add releasedSneak
+    execute as @s[tag=releasedSneak] if predicate hbrs:player/input/sneak: 
         tag @s add canDash
         tag @s remove releasedSneak
 
-function bswt:enchantment/dashing/dash:
+function hbrs:enchantment/dashing/dash:
     execute unless score @s dashingDashTimer matches 2.. run return fail
     tag @s remove canDash
     tag @s remove dashEligible

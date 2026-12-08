@@ -1,6 +1,6 @@
-enchantment bswt:exposure {
+enchantment hbrs:exposure {
   "description": {
-    "translate": "enchantment.bswt.exposure",
+    "translate": "enchantment.hbrs.exposure",
     "fallback": "Exposure"
   },
   "effects": {
@@ -61,7 +61,7 @@ enchantment bswt:exposure {
     "offhand"
   ],
   "supported_items": "#minecraft:enchantable/weapon",
-  "exclusive_set": "#bswt:exclusive_set/status",
+  "exclusive_set": "#hbrs:exclusive_set/status",
   "anvil_cost": 0,
   "weight": 1
 }

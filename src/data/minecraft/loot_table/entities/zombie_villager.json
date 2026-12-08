@@ -22,11 +22,11 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/carrot"
+					"value": "hbrs:food/carrot"
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/potato"
+					"value": "hbrs:food/potato"
 				}
 			],
 			"conditions": [

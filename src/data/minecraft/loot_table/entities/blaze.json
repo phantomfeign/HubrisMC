@@ -10,7 +10,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-                    "value": "bswt:misc/blaze_rod",
+                    "value": "hbrs:misc/blaze_rod",
 					"functions": [
 						{
 							"count": {

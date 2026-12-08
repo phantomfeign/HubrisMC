@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "bswt_texture:item/eidolic_star"
+    "model": "hbrs:item/eidolic_star"
   }
 }

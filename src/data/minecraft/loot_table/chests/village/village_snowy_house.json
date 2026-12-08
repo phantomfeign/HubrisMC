@@ -14,7 +14,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/carrot",
+					"value": "hbrs:food/carrot",
 					"weight": 10
 				},
 				{

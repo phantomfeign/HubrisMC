@@ -10,7 +10,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/potato"
+					"value": "hbrs:food/potato"
 				}
 			],
 			"rolls": 1
@@ -19,7 +19,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/potato"
+					"value": "hbrs:food/potato"
 				}
 			],
 			"rolls": 1,
@@ -38,7 +38,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/potato"
+					"value": "hbrs:food/potato"
 				}
 			],
 			"conditions": [

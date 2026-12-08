@@ -1,6 +1,6 @@
-enchantment bswt:bludgeoning {
+enchantment hbrs:bludgeoning {
 	"description": {
-		"translate": "enchantment.bswt.bludgeoning",
+		"translate": "enchantment.hbrs.bludgeoning",
         "fallback": "Bludgeoning"
 	},
 	"effects": {
@@ -10,7 +10,7 @@ enchantment bswt:bludgeoning {
 				"affected": "victim",
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:mob_effect/bludgeoned/apply_default"
+					"function": "hbrs:mob_effect/bludgeoned/apply_default"
 				}
 			}
 		]
@@ -28,7 +28,7 @@ enchantment bswt:bludgeoning {
 	"slots": [
 		"mainhand"
 	],
-	"supported_items": "#bswt:enchantable/bludgeoning",
+	"supported_items": "#hbrs:enchantable/bludgeoning",
 	"exclusive_set": "#minecraft:exclusive_set/damage",
 	"weight": 10
 }

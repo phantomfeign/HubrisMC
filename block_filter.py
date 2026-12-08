@@ -11,7 +11,7 @@ OVERWORLD_WOOD_TYPES = [
 ]
 
 WOOD_SHAPES = [
-    "stairs", "slab", "trapdoor", "door", "fence", "fence_gate",
+    "stairs", "slab"
 ]
 
 STONE_TYPES = [
@@ -50,6 +50,7 @@ MISC_RECIPES = [
     "brewing_stand", "mace", "smoker",
 ]
 
+ORES = ["gold_nugget", "gold_ingot_from_nuggets", "gold_ingot_from_gold_block"]
 
 def rx(items: list[str]) -> str:
     return "|".join(items)
@@ -79,6 +80,7 @@ BLOCKED_PATTERNS = [
     "^recipe/mossy_(cobblestone|stone_bricks)_from_moss_block\\.json$",
     "^recipe/(copper|iron)_chain\\.json$",
     f"^recipe/({rx(MISC_RECIPES)})\\.json$",
+    f"^recipe/({rx(ORES)})\\.json$",
 ]
 
 

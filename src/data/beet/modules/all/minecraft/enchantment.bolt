@@ -8,7 +8,7 @@ enchantment smite {
 			{
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantments/smite/tick"
+					"function": "hbrs:enchantments/smite/tick"
 				}
 			}
 		],
@@ -27,7 +27,7 @@ enchantment smite {
 			}
 		]
 	},
-	"exclusive_set": "#bswt:exclusive_set/status",
+	"exclusive_set": "#hbrs:exclusive_set/status",
 	"max_cost": {
 		"base": 0,
 		"per_level_above_first": 0
@@ -71,45 +71,6 @@ enchantment sweeping_edge {
 		"mainhand"
 	],
 	"supported_items": "#minecraft:enchantable/sweeping",
-	"weight": 2
-}
-enchantment fire_aspect {
-	"anvil_cost": 0,
-	"description": {
-		"translate": "enchantment.minecraft.fire_aspect"
-	},
-	"effects": {
-		"minecraft:post_attack": [
-			{
-				"affected": "victim",
-				"effect": {
-					"type": "minecraft:run_function",
-					"function": "bswt:mob_effect/fire/apply"
-				},
-				"enchanted": "attacker",
-				"requirements": {
-					"condition": "minecraft:damage_source_properties",
-					"predicate": {
-						"is_direct": true
-					}
-				}
-			}
-		]
-	},
-	"max_cost": {
-		"base": 0,
-		"per_level_above_first": 0
-	},
-	"max_level": 1,
-	"min_cost": {
-		"base": 0,
-		"per_level_above_first": 0
-	},
-	"slots": [
-		"mainhand"
-	],
-	"supported_items": "#minecraft:enchantable/fire_aspect",
-	"exclusive_set": "#bswt:exclusive_set/status",
 	"weight": 2
 }
 enchantment aqua_affinity {
@@ -303,7 +264,7 @@ enchantment loyalty {
 		{
 			"effect": {
 			"type": "run_function",
-			"function": "bswt:enchantment/loyalty/spawn"
+			"function": "hbrs:enchantment/loyalty/spawn"
 			}
 		}
 		]
@@ -337,7 +298,7 @@ enchantment riptide {
 			"value": 2
 		}
 	},
-	"exclusive_set": "#bswt:exclusive_set/riptide",
+	"exclusive_set": "#hbrs:exclusive_set/riptide",
 	"max_cost": {
 		"base": 0,
 		"per_level_above_first": 0
@@ -529,7 +490,7 @@ enchantment lunge {
 						},
 						{
 							"type": "minecraft:run_function",
-							"function": "bswt:enchantment/lunge/use"
+							"function": "hbrs:enchantment/lunge/use"
 						}
 					]
 				},
@@ -606,7 +567,7 @@ enchantment lunge {
 						},
 						{
 							"type": "minecraft:run_function",
-							"function": "bswt:enchantment/lunge/use"
+							"function": "hbrs:enchantment/lunge/use"
 						}
 					]
 				},
@@ -663,64 +624,6 @@ enchantment lunge {
 	],
 	"supported_items": "#minecraft:enchantable/lunge",
 	"weight": 5
-}
-enchantment thorns {
-	"anvil_cost": 0,
-	"description": {
-		"translate": "enchantment.minecraft.thorns"
-	},
-	"effects": {
-		"minecraft:post_attack": [
-			{
-				"effect": {
-					"type": "minecraft:all_of",
-					"effects": [
-						{
-							"type": "minecraft:damage_entity",
-							"damage_type": "minecraft:thorns",
-							"max_damage": 2,
-							"min_damage": 2
-						}
-					]
-				},
-				"requirements": {
-					"chance": 0.5,
-					"condition": "minecraft:random_chance"
-				},
-        "enchanted": "victim",
-				"affected": "attacker"
-			},
-			{
-				"effect": {
-					"type": "minecraft:damage_entity",
-					"damage_type": "minecraft:thorns",
-					"min_damage": 1,
-					"max_damage": 1
-				},
-        "requirements": {
-					"condition": "minecraft:random_chance",
-					"chance": 0.1
-				},
-				"enchanted": "victim",
-				"affected": "victim"
-			}
-		]
-	},
-	"max_cost": {
-		"base": 0,
-		"per_level_above_first": 0
-	},
-	"max_level": 1,
-	"min_cost": {
-		"base": 0,
-		"per_level_above_first": 0
-	},
-	"primary_items": "#minecraft:enchantable/chest_armor",
-	"slots": [
-		"any"
-	],
-	"supported_items": "#minecraft:enchantable/armor",
-	"weight": 1
 }
 enchantment frost_walker {
 	"anvil_cost": 0,
@@ -974,13 +877,13 @@ enchantment feather_falling {
 		"minecraft:attributes": [
 			{
 				"attribute": "minecraft:safe_fall_distance",
-				"id": "bswt:feather_falling",
+				"id": "hbrs:feather_falling",
 				"amount": 2,
 				"operation": "add_value"
 			},
 			{
 				"attribute": "minecraft:gravity",
-				"id": "bswt:feather_falling",
+				"id": "hbrs:feather_falling",
 				"amount": -0.01,
 				"operation": "add_value"
 			}
@@ -1029,7 +932,7 @@ enchantment protection {
 							"predicate": {
 								"tags": [
 									{
-										"id": "bswt:is_melee",
+										"id": "hbrs:is_melee",
 										"expected": true
 									},
 									{
@@ -1235,7 +1138,7 @@ enchantment fire_protection {
 				"affected": "attacker",
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:mob_effect/fire/apply"
+					"function": "hbrs:mob_effect/fire/apply"
 				},
 				"enchanted": "victim",
 				"requirements": {
@@ -1359,7 +1262,7 @@ enchantment multishot {
     "mainhand"
   ],
   "supported_items": "#minecraft:enchantable/crossbow",
-  "exclusive_set": "#bswt:exclusive_set/multishot",
+  "exclusive_set": "#hbrs:exclusive_set/multishot",
   "weight": 2
 }
 enchantment piercing {
@@ -1422,8 +1325,8 @@ enchantment knockback {
 	"slots": [
 		"mainhand"
 	],
-	"supported_items": "#bswt:enchantable/knockback",
-	"exclusive_set": "#bswt:exclusive_set/force",
+	"supported_items": "#minecraft:enchantable/weapon",
+	"exclusive_set": "#hbrs:exclusive_set/force",
 	"weight": 2
 }
 enchantment flame {
@@ -1498,6 +1401,6 @@ enchantment quick_charge {
 		"offhand"
 	],
 	"supported_items": "#minecraft:enchantable/crossbow",
-	"exclusive_set": "#bswt:exclusive_set/crossbow_type",
+	"exclusive_set": "#hbrs:exclusive_set/crossbow_type",
 	"weight": 5
 }

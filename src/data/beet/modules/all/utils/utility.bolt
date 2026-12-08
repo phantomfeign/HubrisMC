@@ -7,12 +7,12 @@ advancement temp:root {
 }
  
 function utility:clear_armor:
-  unless predicate bswt:in_trial_chamber run item replace entity @s armor.head with minecraft:air
-  unless predicate bswt:in_trial_chamber run item replace entity @s armor.chest with minecraft:air
-  unless predicate bswt:in_trial_chamber run item replace entity @s armor.legs with minecraft:air
-  unless predicate bswt:in_trial_chamber run item replace entity @s armor.feet with minecraft:air
+  unless predicate hbrs:in_trial_chamber run item replace entity @s armor.head with minecraft:air
+  unless predicate hbrs:in_trial_chamber run item replace entity @s armor.chest with minecraft:air
+  unless predicate hbrs:in_trial_chamber run item replace entity @s armor.legs with minecraft:air
+  unless predicate hbrs:in_trial_chamber run item replace entity @s armor.feet with minecraft:air
 
-predicate bswt:in_trial_chamber {
+predicate hbrs:in_trial_chamber {
     "condition": "location_check",
     "predicate": {
         "structures": [
@@ -22,60 +22,60 @@ predicate bswt:in_trial_chamber {
 }
 
 function utility:projectile_tick:
-    scoreboard players remove @s bswt.projectileLifeSpan 1
-    execute if score @s bswt.projectileLifeSpan matches ..0 run kill @s
+    scoreboard players remove @s hbrs.projectileLifeSpan 1
+    execute if score @s hbrs.projectileLifeSpan matches ..0 run kill @s
 
 function utility:spawn_w_motion:
     #default: /function utility:spawn_w_motion {Type:snowball, X:0,Y:1,Z:6,Tags:loremipsum}
 
     #spawn the snowball & directional marker
-    $execute at @s anchored eyes run summon $(Type) ^ ^ ^ {Tags:["bswt.newProjectile",$(Tags)]}
-    $execute at @s anchored eyes run summon marker ^$(X) ^$(Y) ^$(Z) {Tags:["bswt.projectileTarget"]}
+    $execute at @s anchored eyes run summon $(Type) ^ ^ ^ {Tags:["hbrs.newProjectile",$(Tags)]}
+    $execute at @s anchored eyes run summon marker ^$(X) ^$(Y) ^$(Z) {Tags:["hbrs.projectileTarget"]}
 
     #store marker position as int
-    execute as @e[limit=1,sort=nearest,tag=bswt.projectileTarget]: 
-      store result score #target_x bswt.Math run data get entity @s Pos[0] 1000
-      store result score #target_y bswt.Math run data get entity @s Pos[1] 1000
-      store result score #target_z bswt.Math run data get entity @s Pos[2] 1000
+    execute as @e[limit=1,sort=nearest,tag=hbrs.projectileTarget]: 
+      store result score #target_x hbrs.Math run data get entity @s Pos[0] 1000
+      store result score #target_y hbrs.Math run data get entity @s Pos[1] 1000
+      store result score #target_z hbrs.Math run data get entity @s Pos[2] 1000
       kill @s
 
-    execute as @e[limit=1,sort=nearest,tag=bswt.newProjectile]:
+    execute as @e[limit=1,sort=nearest,tag=hbrs.newProjectile]:
     #store snowball position as int
-      store result score #my_x bswt.Math run data get entity @s Pos[0] 1000
-      store result score #my_y bswt.Math run data get entity @s Pos[1] 1000
-      store result score #my_z bswt.Math run data get entity @s Pos[2] 1000
+      store result score #my_x hbrs.Math run data get entity @s Pos[0] 1000
+      store result score #my_y hbrs.Math run data get entity @s Pos[1] 1000
+      store result score #my_z hbrs.Math run data get entity @s Pos[2] 1000
     
     #math!!
-      scoreboard players operation #target_x bswt.Math -= #my_x bswt.Math
-      scoreboard players operation #target_y bswt.Math -= #my_y bswt.Math
-      scoreboard players operation #target_z bswt.Math -= #my_z bswt.Math
+      scoreboard players operation #target_x hbrs.Math -= #my_x hbrs.Math
+      scoreboard players operation #target_y hbrs.Math -= #my_y hbrs.Math
+      scoreboard players operation #target_z hbrs.Math -= #my_z hbrs.Math
 
     #return to double
-      store result entity @s Motion[0] double 0.0001 run scoreboard players get #target_x bswt.Math
-      store result entity @s Motion[1] double 0.0001 run scoreboard players get #target_y bswt.Math
-      store result entity @s Motion[2] double 0.0001 run scoreboard players get #target_z bswt.Math
-      tag @s remove bswt.newProjectile
+      store result entity @s Motion[0] double 0.0001 run scoreboard players get #target_x hbrs.Math
+      store result entity @s Motion[1] double 0.0001 run scoreboard players get #target_y hbrs.Math
+      store result entity @s Motion[2] double 0.0001 run scoreboard players get #target_z hbrs.Math
+      tag @s remove hbrs.newProjectile
 
 function utility:get_motion_towards:
     #default: /function utility:get_motion_towards {x:05,y:03,target:"type=player"}
 
       $execute as @e[limit=1,sort=nearest,$(target)] run function utility:get_motion_towards/target
-      store result score #my_x bswt.Math run data get entity @s Pos[0] 1000
-      store result score #my_y bswt.Math run data get entity @s Pos[1] 1000
-      store result score #my_z bswt.Math run data get entity @s Pos[2] 1000
+      store result score #my_x hbrs.Math run data get entity @s Pos[0] 1000
+      store result score #my_y hbrs.Math run data get entity @s Pos[1] 1000
+      store result score #my_z hbrs.Math run data get entity @s Pos[2] 1000
     
-      scoreboard players operation #target_x bswt.Math -= #my_x bswt.Math
-      scoreboard players operation #target_y bswt.Math -= #my_y bswt.Math
-      scoreboard players operation #target_z bswt.Math -= #my_z bswt.Math
+      scoreboard players operation #target_x hbrs.Math -= #my_x hbrs.Math
+      scoreboard players operation #target_y hbrs.Math -= #my_y hbrs.Math
+      scoreboard players operation #target_z hbrs.Math -= #my_z hbrs.Math
 
-      $execute store result entity @s Motion[0] double 0.00$(x) run scoreboard players get #target_x bswt.Math
-      $execute store result entity @s Motion[1] double 0.00$(y) run scoreboard players get #target_y bswt.Math
-      $execute store result entity @s Motion[2] double 0.00$(x) run scoreboard players get #target_z bswt.Math
+      $execute store result entity @s Motion[0] double 0.00$(x) run scoreboard players get #target_x hbrs.Math
+      $execute store result entity @s Motion[1] double 0.00$(y) run scoreboard players get #target_y hbrs.Math
+      $execute store result entity @s Motion[2] double 0.00$(x) run scoreboard players get #target_z hbrs.Math
 
 function utility:get_motion_towards/target:
-      store result score #target_x bswt.Math run data get entity @s Pos[0] 1000
-      store result score #target_y bswt.Math run data get entity @s Pos[1] 1000
-      store result score #target_z bswt.Math run data get entity @s Pos[2] 1000
+      store result score #target_x hbrs.Math run data get entity @s Pos[0] 1000
+      store result score #target_y hbrs.Math run data get entity @s Pos[1] 1000
+      store result score #target_z hbrs.Math run data get entity @s Pos[2] 1000
 
 function utility:round_position:
     align xz run tp @s ~0.5 ~ ~0.5
@@ -87,11 +87,11 @@ function utility:round_dir:
     if entity @s[y_rotation=-135..-45] run rotate @s -90 0
 
 function utility:ghost_arrow/add:
-    tag @s add bswt.ghostArrow
+    tag @s add hbrs.ghostArrow
     item replace entity @s saddle with minecraft:arrow[minecraft:equippable={slot:"saddle",equip_sound:"minecraft:intentionally_empty"}]
 
 function utility:ghost_arrow/remove:
-    tag @s remove bswt.ghostArrow
+    tag @s remove hbrs.ghostArrow
     item replace entity @s saddle with minecraft:air
 
 function utility:ghost_arrow/check_overload:
@@ -129,42 +129,42 @@ item_modifier utility:load_intangible_arrow {
 
 function utility:damage_item/call:
     #e.g. function utility:damage_item/call {heal:0,dmg:1,hand_slot:SelectedItem,damaged_slot:weapon.mainhand}
-    data remove storage bswt.durability Item
-    scoreboard players set #damage bswt.Math 0
+    data remove storage hbrs.durability Item
+    scoreboard players set #damage hbrs.Math 0
 
-    $data modify storage bswt.durability Item set from entity @s $(hand_slot)
-    $data modify storage bswt.durability damaged_slot set value $(damaged_slot)
+    $data modify storage hbrs.durability Item set from entity @s $(hand_slot)
+    $data modify storage hbrs.durability damaged_slot set value $(damaged_slot)
 
-    if data storage bswt.durability Item.components."minecraft:damage" run \
-    store result score #damage bswt.Math run data get storage bswt.durability Item.components."minecraft:damage"
+    if data storage hbrs.durability Item.components."minecraft:damage" run \
+    store result score #damage hbrs.Math run data get storage hbrs.durability Item.components."minecraft:damage"
 
-    $scoreboard players add #damage bswt.Math $(dmg)
-    $scoreboard players remove #damage bswt.Math $(heal)
-    if score #damage bswt.Math matches ..0 run scoreboard players set #damage bswt.Math 0
+    $scoreboard players add #damage hbrs.Math $(dmg)
+    $scoreboard players remove #damage hbrs.Math $(heal)
+    if score #damage hbrs.Math matches ..0 run scoreboard players set #damage hbrs.Math 0
 
-    scoreboard players set #max_durability bswt.Math 1
-    execute store result score #max_durability bswt.Math run data get storage bswt.durability Item.components."minecraft:max_damage"
+    scoreboard players set #max_durability hbrs.Math 1
+    execute store result score #max_durability hbrs.Math run data get storage hbrs.durability Item.components."minecraft:max_damage"
 
-    $execute unless items entity @s $(damaged_slot) *[custom_data~{bswt.unbreakable:true}] if score #max_durability bswt.Math matches 1.. if score #damage bswt.Math >= #max_durability bswt.Math run playsound minecraft:entity.item.break player @a ~ ~ ~ 4
-    $execute unless items entity @s $(damaged_slot) *[custom_data~{bswt.unbreakable:true}] if score #max_durability bswt.Math matches 1.. if score #damage bswt.Math >= #max_durability bswt.Math run return run item replace entity @s $(damaged_slot) with minecraft:air
+    $execute unless items entity @s $(damaged_slot) *[custom_data~{hbrs.unbreakable:true}] if score #max_durability hbrs.Math matches 1.. if score #damage hbrs.Math >= #max_durability hbrs.Math run playsound minecraft:entity.item.break player @a ~ ~ ~ 4
+    $execute unless items entity @s $(damaged_slot) *[custom_data~{hbrs.unbreakable:true}] if score #max_durability hbrs.Math matches 1.. if score #damage hbrs.Math >= #max_durability hbrs.Math run return run item replace entity @s $(damaged_slot) with minecraft:air
 
-    store result storage bswt.durability damage int 1 run scoreboard players get #damage bswt.Math
-    with storage bswt.durability:
+    store result storage hbrs.durability damage int 1 run scoreboard players get #damage hbrs.Math
+    with storage hbrs.durability:
         $item modify entity @s $(damaged_slot) {function:"minecraft:set_components",components:{"minecraft:damage":$(damage)}}
 
 function utility:tp:
     tp @s ~ ~ ~
 
 function utility:tp_spawnpoint:
-    data modify storage bswt:spawnpoint X set from entity @s respawn.pos[0]
-    data modify storage bswt:spawnpoint Y set from entity @s respawn.pos[1]
-    data modify storage bswt:spawnpoint Z set from entity @s respawn.pos[2]
-    data modify storage bswt:spawnpoint Pitch set from entity @s respawn.pitch
-    data modify storage bswt:spawnpoint Yaw set from entity @s respawn.yaw
-    data modify storage bswt:spawnpoint Dimension set from entity @s respawn.dimension
+    data modify storage hbrs:spawnpoint X set from entity @s respawn.pos[0]
+    data modify storage hbrs:spawnpoint Y set from entity @s respawn.pos[1]
+    data modify storage hbrs:spawnpoint Z set from entity @s respawn.pos[2]
+    data modify storage hbrs:spawnpoint Pitch set from entity @s respawn.pitch
+    data modify storage hbrs:spawnpoint Yaw set from entity @s respawn.yaw
+    data modify storage hbrs:spawnpoint Dimension set from entity @s respawn.dimension
     data modify entity @s fall_distance set value 0.0f
 
-    with storage bswt:spawnpoint:
+    with storage hbrs:spawnpoint:
       $execute in $(Dimension) run tp @s $(X) $(Y).9 $(Z)
 
       effect give @s minecraft:blindness 1 2 true

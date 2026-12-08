@@ -41,7 +41,7 @@
             {
               "function": "minecraft:set_enchantments",
               "enchantments": {
-                "bswt:decay": 1
+                "hbrs:decay": 1
               }
             },
             {

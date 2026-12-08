@@ -1,5 +1,5 @@
 from beet:all/utils/tiers import TIERS, TIER_LOOKUP, EQUIPMENT_PATTERNS_LOOKUP
-recipe bswt:uniques/hellish_trident {
+recipe hbrs:uniques/hellish_trident {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -14,7 +14,7 @@ recipe bswt:uniques/hellish_trident {
 	"result": {
 		"id": "minecraft:trident",
 		"components": {
-			"minecraft:item_model": "bswt_texture:hellish_trident",
+			"minecraft:item_model": "hbrs:hellish_trident",
 			"minecraft:item_name": {
 				"text": "Hellish Trident",
 				"color": "light_purple"
@@ -22,14 +22,14 @@ recipe bswt:uniques/hellish_trident {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:hellish_trident",
+					"id": "hbrs:hellish_trident",
 					"amount": -3,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:hellish_trident",
+					"id": "hbrs:hellish_trident",
 					"amount": 8,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -57,7 +57,7 @@ recipe bswt:uniques/hellish_trident {
 					"italic": false
 				}
 			],
-			"minecraft:max_damage": TIERS[5]["durability"],
+			"minecraft:max_damage": TIERS["netherite"]["durability"],
 			"minecraft:piercing_weapon": {
 				"deals_knockback": true,
 				"dismounts": true,
@@ -87,7 +87,7 @@ recipe bswt:uniques/hellish_trident {
 		}
 	}
 }
-recipe bswt:uniques/hadal_trident {
+recipe hbrs:uniques/hadal_trident {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -110,14 +110,14 @@ recipe bswt:uniques/hadal_trident {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:hadal_trident",
+					"id": "hbrs:hadal_trident",
 					"amount": -3,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:hadal_trident",
+					"id": "hbrs:hadal_trident",
 					"amount": 8,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -145,7 +145,7 @@ recipe bswt:uniques/hadal_trident {
 					"italic": false
 				}
 			],
-			"minecraft:max_damage": TIERS[4]["durability"],
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
 			"minecraft:piercing_weapon": {
 				"deals_knockback": true,
 				"dismounts": true,
@@ -176,7 +176,7 @@ recipe bswt:uniques/hadal_trident {
 		}
 	}
 }
-recipe bswt:uniques/wind_mace {
+recipe hbrs:uniques/wind_mace {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -192,13 +192,13 @@ recipe bswt:uniques/wind_mace {
 	"result": {
 		"id": "minecraft:mace",
 		"components": {
-			"minecraft:max_damage": TIERS[4]["durability"],
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
 			"minecraft:item_name": {
 				"text": "Wind Mace",
 				"color": "light_purple"
 			},
 			"minecraft:enchantments": {
-                "bswt:crashing": 1
+                "hbrs:crashing": 1
             },
 			"minecraft:repairable": {
 				"items": [
@@ -206,8 +206,8 @@ recipe bswt:uniques/wind_mace {
 				]
 			},
 			"minecraft:custom_data": {
-				"bswt.right_click": true,
-				"bswt.wind_mace": true
+				"hbrs.right_click": true,
+				"hbrs.wind_mace": true
 			},
 			"minecraft:consumable": {
 				"consume_seconds": 999999,
@@ -229,7 +229,7 @@ recipe bswt:uniques/wind_mace {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:wind_mace",
+					"id": "hbrs:wind_mace",
 					"amount": 8,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -280,7 +280,7 @@ recipe bswt:uniques/wind_mace {
 		}
 	}
 }
-recipe bswt:uniques/rimed_stiletto {
+recipe hbrs:uniques/rimed_stiletto {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -302,12 +302,12 @@ recipe bswt:uniques/rimed_stiletto {
 				"color": "light_purple",
 				"italic": false
 			},
-			"minecraft:item_model": "bswt_texture:rimed_stiletto",
-			"minecraft:max_damage": TIERS[4]["durability"],
+			"minecraft:item_model": "hbrs:rimed_stiletto",
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:rimed_stiletto",
+					"id": "hbrs:rimed_stiletto",
 					"amount": -2,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -342,7 +342,7 @@ recipe bswt:uniques/rimed_stiletto {
 				}
 			],
 			"minecraft:enchantments": {
-                "bswt:frostbite": 1
+                "hbrs:frostbite": 1
             },
 				"minecraft:consumable": {
 				"animation": "none",
@@ -351,12 +351,12 @@ recipe bswt:uniques/rimed_stiletto {
 				"sound": "minecraft:intentionally_empty"
 			},
 				"minecraft:custom_data": {
-				"bswt.right_click": true
+				"hbrs.right_click": true
 			}
 		}
 	}
 }
-recipe bswt:uniques/crystalline_candle {
+recipe hbrs:uniques/crystalline_candle {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -378,7 +378,7 @@ recipe bswt:uniques/crystalline_candle {
 				"color": "light_purple",
 				"italic": false
 			},
-			"minecraft:item_model": "bswt_texture:crystalline_candle",
+			"minecraft:item_model": "hbrs:crystalline_candle",
 			"minecraft:max_damage": 120,
 			"minecraft:damage_type": "minecraft:freeze",
 			"minecraft:tooltip_display": {
@@ -405,14 +405,14 @@ recipe bswt:uniques/crystalline_candle {
 				"sound": "minecraft:intentionally_empty"
 			},
 				"minecraft:custom_data": {
-				"bswt.right_click": true,
-				"bswt.crystalline_candle": true,
-				"bswt.unbreakable": true
+				"hbrs.right_click": true,
+				"hbrs.crystalline_candle": true,
+				"hbrs.unbreakable": true
 			}
 		}
 	}
 }
-recipe bswt:uniques/amethyst_scythe {
+recipe hbrs:uniques/amethyst_scythe {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -428,14 +428,14 @@ recipe bswt:uniques/amethyst_scythe {
 	"result": {
 		"id": "minecraft:diamond_sword",
 		"components": {
-			"minecraft:item_model": "bswt_texture:amethyst_scythe",
+			"minecraft:item_model": "hbrs:amethyst_scythe",
 			"minecraft:item_name": {
 				"text": "Amethyst Scythe",
 				"italic": false
 			},
 			"minecraft:custom_data": {
-				"bswt.harvester": true,
-				"bswt.right_click": true
+				"hbrs.harvester": true,
+				"hbrs.right_click": true
 			},
 			"minecraft:consumable": {
 				"animation": "none",
@@ -446,21 +446,21 @@ recipe bswt:uniques/amethyst_scythe {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:block_interaction_range",
-					"id": "bswt:amethyst_scythe",
+					"id": "hbrs:amethyst_scythe",
 					"amount": 1,
 					"operation": "add_value",
 					"slot": "hand"
 				},
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:amethyst_scythe",
+					"id": "hbrs:amethyst_scythe",
 					"amount": -3,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:amethyst_scythe",
+					"id": "hbrs:amethyst_scythe",
 					"amount": 7,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -498,7 +498,7 @@ recipe bswt:uniques/amethyst_scythe {
 					"italic": false
 				}
 			],
-			"minecraft:max_damage": TIERS[4]["durability"],
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
 			"minecraft:attack_range": {
 				"min_reach": 1,
 				"max_reach": 4,
@@ -507,7 +507,7 @@ recipe bswt:uniques/amethyst_scythe {
 			},
 			"minecraft:minimum_attack_charge": 1,
 			"minecraft:enchantments": {
-				"bswt:hooking": 1
+				"hbrs:hooking": 1
 			},
 			"minecraft:repairable": {
 				"items": [
@@ -545,7 +545,7 @@ recipe bswt:uniques/amethyst_scythe {
 		}
 	}
 }
-recipe bswt:uniques/refractor {
+recipe hbrs:uniques/refractor {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -566,13 +566,13 @@ recipe bswt:uniques/refractor {
 				"color":"aqua",
 				"italic":false
 			},
-			"minecraft:item_model": "bswt_texture:refractor",
+			"minecraft:item_model": "hbrs:refractor",
 			"minecraft:max_damage": 100,
 			"minecraft:damage": 0,
             "!minecraft:enchantable":{},
 			"minecraft:custom_data": {
 				"summon_abyss_ray": true,
-				"bswt.right_click": true
+				"hbrs.right_click": true
 			},
 			"minecraft:consumable": {
 				"animation": "none",
@@ -613,14 +613,14 @@ recipe bswt:uniques/refractor {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:refractor",
+					"id": "hbrs:refractor",
 					"amount": -2.4,
 					"operation": "add_value",
                     "slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:refractor",
+					"id": "hbrs:refractor",
 					"amount": 2,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -629,7 +629,7 @@ recipe bswt:uniques/refractor {
 		}
 	}
 }
-recipe bswt:uniques/echo_blade {
+recipe hbrs:uniques/echo_blade {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -650,13 +650,13 @@ recipe bswt:uniques/echo_blade {
 				"color":"aqua",
 				"italic":false
 			},
-			"minecraft:item_model": "bswt_texture:sonic_amplifier",
+			"minecraft:item_model": "hbrs:sonic_amplifier",
 			"minecraft:max_damage": 100,
 			"minecraft:damage": 0,
             "!minecraft:enchantable":{},
 			"minecraft:custom_data": {
 				"summon_sonic_boom": true,
-				"bswt.right_click": true
+				"hbrs.right_click": true
 			},
 			"minecraft:tooltip_display": {
 				"hidden_components": [
@@ -701,14 +701,14 @@ recipe bswt:uniques/echo_blade {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:sonic_amplifier",
+					"id": "hbrs:sonic_amplifier",
 					"amount": -2.4,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:sonic_amplifier",
+					"id": "hbrs:sonic_amplifier",
 					"amount": 2,
 					"operation": "add_value",
 					"slot": "mainhand"

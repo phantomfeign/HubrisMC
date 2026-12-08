@@ -1,6 +1,6 @@
 import math
 
-advancement bswt:main/health/drink_ichor {
+advancement hbrs:main/health/drink_ichor {
     "parent": "temp:root",
 	"criteria": {
 		"drink": {
@@ -17,81 +17,81 @@ advancement bswt:main/health/drink_ichor {
 		}
 	},
 	"rewards": {
-		"function": "bswt:main/health/drink_ichor"
+		"function": "hbrs:main/health/drink_ichor"
 	}
 }
 
-function bswt:main/health/change/get_max:
-    store result score @s bswt.maxHealth run attribute @s minecraft:max_health get 1
+function hbrs:main/health/change/get_max:
+    store result score @s hbrs.maxHealth run attribute @s minecraft:max_health get 1
     for armor in ["helmet", "chestplate", "leggings", "boots"]:
-        store result score f"#bswt_bronze_{armor}" bswt.Math run attribute @s minecraft:max_health modifier value get f"bswt:bronze_{armor}" 1
-        scoreboard players operation @s bswt.maxHealth -= f"#bswt_bronze_{armor}" bswt.Math
+        store result score f"#hbrs_bronze_{armor}" hbrs.Math run attribute @s minecraft:max_health modifier value get f"hbrs:bronze_{armor}" 1
+        scoreboard players operation @s hbrs.maxHealth -= f"#hbrs_bronze_{armor}" hbrs.Math
 
-function bswt:main/health/change/decrease:
-    function bswt:main/health/change/get_max
-    scoreboard players set @s bswt.healthRecoveryTime 0 
+function hbrs:main/health/change/decrease:
+    function hbrs:main/health/change/get_max
+    scoreboard players set @s hbrs.healthRecoveryTime 0 
     tag @s remove died_recently
-    scoreboard players set @s bswt.Adrenaline 0
+    scoreboard players set @s hbrs.Adrenaline 0
 
-    if score @s bswt.maxHealth matches ..10 run return fail
-    scoreboard players remove @s bswt.maxHealth 2
-    function bswt:main/health/change/fix_hp
-    at @s run function bswt:main/health/fx/decrease
+    if score @s hbrs.maxHealth matches ..10 run return fail
+    scoreboard players remove @s hbrs.maxHealth 2
+    function hbrs:main/health/change/fix_hp
+    at @s run function hbrs:main/health/fx/decrease
 
-function bswt:main/health/change/increase:
-    function bswt:main/health/change/get_max
-    scoreboard players set @s bswt.healthRecoveryTime 0 
-    if score @s bswt.maxHealth matches 60.. run return fail
-    scoreboard players add @s bswt.maxHealth 2
-    function bswt:main/health/change/fix_hp
-    at @s run function bswt:main/health/fx/increase
+function hbrs:main/health/change/increase:
+    function hbrs:main/health/change/get_max
+    scoreboard players set @s hbrs.healthRecoveryTime 0 
+    if score @s hbrs.maxHealth matches 60.. run return fail
+    scoreboard players add @s hbrs.maxHealth 2
+    function hbrs:main/health/change/fix_hp
+    at @s run function hbrs:main/health/fx/increase
 
-function bswt:main/health/drink_ichor:
-    advancement revoke @s only bswt:main/health/drink_ichor
-    function bswt:main/health/fx/debuffs
-    function bswt:main/health/fx/ichor
-    function bswt:main/health/change/get_max
-    unless score @s bswt.maxHealth matches 20.. run scoreboard players set @s bswt.maxHealth 18
-    function bswt:main/health/change/fix_hp
-    function bswt:main/health/change/increase
+function hbrs:main/health/drink_ichor:
+    advancement revoke @s only hbrs:main/health/drink_ichor
+    function hbrs:main/health/fx/debuffs
+    function hbrs:main/health/fx/ichor
+    function hbrs:main/health/change/get_max
+    unless score @s hbrs.maxHealth matches 20.. run scoreboard players set @s hbrs.maxHealth 18
+    function hbrs:main/health/change/fix_hp
+    function hbrs:main/health/change/increase
 
-function bswt:main/health/change/fix_hp: 
-    if score @s bswt.maxHealth matches 60.. run scoreboard players set @s bswt.maxHealth 60
-    if score @s bswt.maxHealth matches ..10 run scoreboard players set @s bswt.maxHealth 10
+function hbrs:main/health/change/fix_hp: 
+    if score @s hbrs.maxHealth matches 60.. run scoreboard players set @s hbrs.maxHealth 60
+    if score @s hbrs.maxHealth matches ..10 run scoreboard players set @s hbrs.maxHealth 10
     for i in range (60):
-        if score @s bswt.maxHealth matches (i) run attribute @s minecraft:max_health base set (i)
+        if score @s hbrs.maxHealth matches (i) run attribute @s minecraft:max_health base set (i)
 
-function bswt:main/health/death:
-    function bswt:main/health/change/decrease
-    scoreboard players set @s bswt.playerDeaths 0 
-    function bswt:main/health/fx/debuffs
+function hbrs:main/health/death:
+    function hbrs:main/health/change/decrease
+    scoreboard players set @s hbrs.playerDeaths 0 
+    function hbrs:main/health/fx/debuffs
 
-function bswt:main/health/recovery/tick:
-    scoreboard players add @s bswt.healthRecoverySeconds 1
+function hbrs:main/health/recovery/tick:
+    scoreboard players add @s hbrs.healthRecoverySeconds 1
 
-    if score @s bswt.healthRecoverySeconds matches 60.. run scoreboard players add @s bswt.healthRecoveryTime 1
-    if score @s bswt.healthRecoverySeconds matches 60.. run playsound minecraft:block.amethyst_block.step player @s ~ ~ ~ 1 2
-    if score @s bswt.healthRecoverySeconds matches 60.. run title @s actionbar [{\
+    if score @s hbrs.healthRecoverySeconds matches 60.. run scoreboard players add @s hbrs.healthRecoveryTime 1
+    if score @s hbrs.healthRecoverySeconds matches 60.. run playsound minecraft:block.amethyst_block.step player @s ~ ~ ~ 1 2
+    if score @s hbrs.healthRecoverySeconds matches 60.. run title @s actionbar [{\
     "text":"Recovery Period: ","bold":false,"color":"white"},\
-    {"score":{"name":"*","objective":"bswt.healthRecoveryTime"}},\
+    {"score":{"name":"*","objective":"hbrs.healthRecoveryTime"}},\
     {"text":"/15","bold":false,"color":"white"}]
-    if score @s bswt.healthRecoverySeconds matches 60.. run scoreboard players remove @s bswt.healthRecoverySeconds 60
+    if score @s hbrs.healthRecoverySeconds matches 60.. run scoreboard players remove @s hbrs.healthRecoverySeconds 60
 
-    if score @s bswt.healthRecoveryTime matches 15.. unless score @s bswt.maxHealth matches 20.. run function bswt:main/health/change/increase
+    if score @s hbrs.healthRecoveryTime matches 15.. unless score @s hbrs.maxHealth matches 20.. run function hbrs:main/health/change/increase
 
-function bswt:main/health/fx/debuffs:
+function hbrs:main/health/fx/debuffs:
     effect give @s minecraft:darkness 3 0 true
     effect give @s minecraft:blindness 3 0 true
     effect give @s minecraft:nausea 3 0 true
     effect give @s minecraft:slowness 3 0 true
     effect give @s minecraft:weakness 10 0 true
 
-function bswt:main/health/fx/ichor:
+function hbrs:main/health/fx/ichor:
     playsound minecraft:item.totem.use master @a ~ ~ ~ 5 1.5
     playsound item.trident.thunder master @a ~ ~ ~ 5 2
     playsound minecraft:item.bottle.fill_dragonbreath master @a ~ ~ ~ 1 0.5
 
-function bswt:main/health/fx/increase:
+function hbrs:main/health/fx/increase:
     playsound minecraft:block.bell.resonate player @s ~ ~ ~ 1 1.5
 
     particle minecraft:end_rod ~ ~1 ~ 0 0 0 0.3 10
@@ -100,7 +100,7 @@ function bswt:main/health/fx/increase:
     particle minecraft:firework ~ ~1 ~ 0 0 0 0.3 10
     particle minecraft:electric_spark ~ ~1 ~ 0 0 0 0.3 10
 
-function bswt:main/health/fx/decrease:
+function hbrs:main/health/fx/decrease:
     positioned ~ ~1.5 ~:
         playsound minecraft:block.creaking_heart.break master @a ~ ~ ~ 5 2
         playsound minecraft:block.creaking_heart.break master @a ~ ~ ~ 8 0.5

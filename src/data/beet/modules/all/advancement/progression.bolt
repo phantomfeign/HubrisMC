@@ -1,6 +1,6 @@
 from beet import Advancement
 
-advancement bswt:progression/root {
+advancement hbrs:progression/root {
     "display": {
         "icon": {
             "id": "minecraft:lily_of_the_valley"
@@ -36,7 +36,7 @@ ADVANCEMENTS = {
         "parent": "obtain_campfire",
         "rewards": {
             "recipes": [],
-            "function": "bswt:food/smoker_recipes_unlock"
+            "function": "hbrs:food/smoker_recipes_unlock"
         },
     },
     "obtain_empty_boon": {
@@ -78,7 +78,7 @@ ADVANCEMENTS = {
 
 for filename, data in ADVANCEMENTS.items():
     item_id = f"minecraft:{data['item']}"
-    parent_id = f"bswt:progression/{data['parent']}"
+    parent_id = f"hbrs:progression/{data['parent']}"
 
     adv_body = {
         "display": {
@@ -106,9 +106,9 @@ for filename, data in ADVANCEMENTS.items():
     if "rewards" in data:
         adv_body["rewards"] = data["rewards"]
 
-    advancement f"bswt:progression/{filename}" adv_body
+    advancement f"hbrs:progression/{filename}" adv_body
 
-advancement bswt:progression/repair_gold {
+advancement hbrs:progression/repair_gold {
     "display": {
         "icon": {
             "id": "minecraft:golden_hoe",
@@ -121,7 +121,7 @@ advancement bswt:progression/repair_gold {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_gold",
+    "parent": "hbrs:progression/obtain_gold",
     "criteria": {
         "nope": {
             "trigger": "minecraft:impossible"
@@ -129,7 +129,7 @@ advancement bswt:progression/repair_gold {
     }
 }
 
-advancement bswt:progression/blast_diamond {
+advancement hbrs:progression/blast_diamond {
     "display": {
         "icon": {
             "id": "minecraft:allay_spawn_egg"
@@ -141,18 +141,18 @@ advancement bswt:progression/blast_diamond {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_blast_furnace",
+    "parent": "hbrs:progression/obtain_blast_furnace",
     "criteria": {
         "blast": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:blasting/diamond"
+                "recipe_id": "hbrs:blasting/diamond"
             }
         }
     }
 }
 
-advancement bswt:progression/blast_debris {
+advancement hbrs:progression/blast_debris {
     "display": {
         "icon": {
             "id": "minecraft:netherite_scrap"
@@ -164,18 +164,18 @@ advancement bswt:progression/blast_debris {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_blast_furnace",
+    "parent": "hbrs:progression/obtain_blast_furnace",
     "criteria": {
         "blast": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:blasting/debris"
+                "recipe_id": "hbrs:blasting/debris"
             }
         }
     }
 }
 
-advancement bswt:progression/bucket_lava {
+advancement hbrs:progression/bucket_lava {
     "display": {
         "icon": {
             "id": "minecraft:lava_bucket"
@@ -187,7 +187,7 @@ advancement bswt:progression/bucket_lava {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_copper",
+    "parent": "hbrs:progression/obtain_copper",
     "criteria": {
         "bucket_lava": {
             "trigger": "minecraft:item_used_on_block",
@@ -220,7 +220,7 @@ advancement bswt:progression/bucket_lava {
     }
 }
 
-advancement bswt:progression/enter_tartarus {
+advancement hbrs:progression/enter_tartarus {
     "display": {
         "icon": {
             "id": "minecraft:crying_obsidian"
@@ -232,7 +232,7 @@ advancement bswt:progression/enter_tartarus {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/bucket_lava",
+    "parent": "hbrs:progression/bucket_lava",
     "criteria": {
         "enter": {
             "trigger": "minecraft:nether_travel"
@@ -240,7 +240,7 @@ advancement bswt:progression/enter_tartarus {
     }
 }
 
-advancement bswt:progression/smith_hybrid_tool {
+advancement hbrs:progression/smith_hybrid_tool {
     "display": {
         "icon": {
             "id": "minecraft:emerald"
@@ -252,54 +252,54 @@ advancement bswt:progression/smith_hybrid_tool {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_diamond",
+    "parent": "hbrs:progression/obtain_diamond",
     "criteria": {
         "diamond_pulaski": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/diamond/mattock"
+                "recipe_id": "hbrs:equipment/smithed/diamond/mattock"
             }
         },
         "diamond_mattock": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/diamond/pulaski"
+                "recipe_id": "hbrs:equipment/smithed/diamond/pulaski"
             }
         },
         "diamond_mattock_alt": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/diamond/mattock_alt"
+                "recipe_id": "hbrs:equipment/smithed/diamond/mattock_alt"
             }
         },
         "diamond_pulaski_alt": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/diamond/pulaski_alt"
+                "recipe_id": "hbrs:equipment/smithed/diamond/pulaski_alt"
             }
         },
         "netherite_pulaski": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/netherite/mattock"
+                "recipe_id": "hbrs:equipment/smithed/netherite/mattock"
             }
         },
         "netherite_mattock": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/netherite/mattock"
+                "recipe_id": "hbrs:equipment/smithed/netherite/mattock"
             }
         },
         "netherite_mattock_alt": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/netherite/mattock_alt"
+                "recipe_id": "hbrs:equipment/smithed/netherite/mattock_alt"
             }
         },
         "netherite_pulaski_alt": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:equipment/smithed/netherite/pulaski_alt"
+                "recipe_id": "hbrs:equipment/smithed/netherite/pulaski_alt"
             }
         }
     },
@@ -317,7 +317,7 @@ advancement bswt:progression/smith_hybrid_tool {
     ]
 }
 
-advancement bswt:progression/craft_bronze {
+advancement hbrs:progression/craft_bronze {
     "display": {
         "icon": {
             "id": "minecraft:horse_spawn_egg",
@@ -330,60 +330,60 @@ advancement bswt:progression/craft_bronze {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/enter_tartarus",
+    "parent": "hbrs:progression/enter_tartarus",
     "criteria": {
         "pike": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_pike"
+                "recipe_id": "hbrs:smithing/bronze/bronze_pike"
             }
         },
         "halberd": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_halberd"
+                "recipe_id": "hbrs:smithing/bronze/bronze_halberd"
             }
         },
         "greatsword": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_greatsword"
+                "recipe_id": "hbrs:smithing/bronze/bronze_greatsword"
             }
         },
         "sickle": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_sickle"
+                "recipe_id": "hbrs:smithing/bronze/bronze_sickle"
             }
         },
         "cutlass": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_cutlass"
+                "recipe_id": "hbrs:smithing/bronze/bronze_cutlass"
             }
         },
         "helmet": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_helmet"
+                "recipe_id": "hbrs:smithing/bronze/bronze_helmet"
             }
         },
         "chestplate": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_chestplate"
+                "recipe_id": "hbrs:smithing/bronze/bronze_chestplate"
             }
         },
         "leggings": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_leggings"
+                "recipe_id": "hbrs:smithing/bronze/bronze_leggings"
             }
         },
         "boots": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": "bswt:smithing/bronze/bronze_boots"
+                "recipe_id": "hbrs:smithing/bronze/bronze_boots"
             }
         }
     },
@@ -402,7 +402,7 @@ advancement bswt:progression/craft_bronze {
     ]
 }
 
-advancement bswt:progression/unheard_lament {
+advancement hbrs:progression/unheard_lament {
     "display": {
         "icon": {
             "id": "minecraft:nether_star"
@@ -414,7 +414,7 @@ advancement bswt:progression/unheard_lament {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_iron",
+    "parent": "hbrs:progression/obtain_iron",
     "criteria": {
         "acquire": {
             "trigger": "minecraft:inventory_changed",
@@ -432,7 +432,7 @@ advancement bswt:progression/unheard_lament {
     }
 }
 
-advancement bswt:progression/obtain_chainmail {
+advancement hbrs:progression/obtain_chainmail {
     "display": {
         "icon": {
             "id": "minecraft:chainmail_chestplate",
@@ -445,7 +445,7 @@ advancement bswt:progression/obtain_chainmail {
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "bswt:progression/obtain_iron",
+    "parent": "hbrs:progression/obtain_iron",
     "criteria": {
         "acquire": {
             "trigger": "minecraft:inventory_changed",
@@ -556,11 +556,11 @@ for filename, data in TIER_ADVANCEMENTS.items():
         criteria[piece] = {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipe_id": f"bswt:equipment/{data['method']}/{data['tier']}/{piece}"
+                "recipe_id": f"hbrs:equipment/{data['method']}/{data['tier']}/{piece}"
             },
         }
 
-    advancement f"bswt:progression/{filename}" {
+    advancement f"hbrs:progression/{filename}" {
         "display": {
             "icon": {
                 "id": data["icon"],
@@ -573,7 +573,7 @@ for filename, data in TIER_ADVANCEMENTS.items():
             "announce_to_chat": true,
             "hidden": false
         },
-        "parent": f"bswt:progression/{data['parent']}",
+        "parent": f"hbrs:progression/{data['parent']}",
         "criteria": criteria,
         "requirements": [data["pieces"]],
     }

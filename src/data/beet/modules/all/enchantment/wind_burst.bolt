@@ -1,4 +1,5 @@
 enchantment wind_burst {
+	"anvil_cost": 0,
 	"description": {
 		"translate": "enchantment.minecraft.wind_burst"
 	},
@@ -8,7 +9,9 @@ enchantment wind_burst {
 				"affected": "attacker",
 				"effect": {
 					"type": "minecraft:explode",
+					"attribute_to_user": false,
 					"block_interaction": "trigger",
+					"create_fire": false,
 					"immune_blocks": "#minecraft:blocks_wind_charge_explosions",
 					"knockback_multiplier": 1.2,
 					"large_particle": {
@@ -25,44 +28,38 @@ enchantment wind_burst {
 					"condition": "minecraft:entity_properties",
 					"entity": "direct_attacker",
 					"predicate": {
-						"flags": {
+						"minecraft:flags": {
 							"is_flying": false
 						},
-						"movement": {
+						"minecraft:movement": {
 							"fall_distance": {
 								"min": 1.5
 							}
 						}
 					}
 				}
-			},
+			}
+		],
+		"minecraft:projectile_spawned": [
 			{
-				"affected": "victim",
-				"effect": {
-					"type": "minecraft:explode",
-					"block_interaction": "trigger",
-					"immune_blocks": "#minecraft:blocks_wind_charge_explosions",
-					"knockback_multiplier": 1.2,
-					"large_particle": {
-						"type": "minecraft:gust_emitter_large"
-					},
-					"radius": 3.5,
-					"small_particle": {
-						"type": "minecraft:gust_emitter_small"
-					},
-					"sound": "minecraft:entity.wind_charge.wind_burst"
-				},
-				"enchanted": "attacker",
-				"requirements": {
-					"condition": "minecraft:entity_properties",
-					"entity": "direct_attacker",
-					"predicate": {
-						"entity_type": "#minecraft:arrows"
+				"requirements": [
+					{
+						"condition": "minecraft:entity_properties",
+						"entity": "this",
+						"predicate": {
+							"minecraft:entity_type": "#minecraft:arrows",
+							"minecraft:nbt": "{crit:1b}"
+						}
 					}
+				],
+				"effect": {
+					"type": "minecraft:run_function",
+					"function": "hbrs:enchantment/wind_burst/call"
 				}
 			}
 		]
 	},
+	"exclusive_set": "#hbrs:exclusive_set/force",
 	"max_cost": {
 		"base": 0,
 		"per_level_above_first": 0
@@ -73,10 +70,15 @@ enchantment wind_burst {
 		"per_level_above_first": 0
 	},
 	"slots": [
-		"mainhand"
+		"hand"
 	],
-	"supported_items": "#bswt:enchantable/wind_burst",
-	"exclusive_set": "#bswt:exclusive_set/force",
-	"anvil_cost": 0,
+	"supported_items": "#hbrs:enchantable/wind_burst",
 	"weight": 2
 }
+
+function hbrs:enchantment/wind_burst/call:
+    summon minecraft:breeze_wind_charge ~ ~ ~ {Tags:["hbrs.wind_burst.spawned"]}
+    data modify entity @e[type=minecraft:breeze_wind_charge,tag=hbrs.wind_burst.spawned,limit=1,sort=nearest] Motion set from entity @s Motion
+    data modify entity @e[type=minecraft:breeze_wind_charge,tag=hbrs.wind_burst.spawned,limit=1,sort=nearest] Owner set from entity @s Owner
+    tag @e[type=minecraft:breeze_wind_charge,tag=hbrs.wind_burst.spawned,limit=1,sort=nearest] remove hbrs.wind_burst.spawned
+    kill @s

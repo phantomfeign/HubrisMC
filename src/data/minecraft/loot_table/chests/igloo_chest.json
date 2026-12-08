@@ -16,7 +16,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/apple",
+					"value": "hbrs:food/apple",
 					"functions": [
 						{
 							"count": {
@@ -104,7 +104,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/golden_apple"
+					"value": "hbrs:food/golden_apple"
 				}
 			],
 			"rolls": 1

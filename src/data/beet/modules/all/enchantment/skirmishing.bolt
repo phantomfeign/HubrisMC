@@ -1,6 +1,6 @@
-enchantment bswt:skirmishing {
+enchantment hbrs:skirmishing {
   "description": {
-    "translate": "enchantment.bswt.skirmishing",
+    "translate": "enchantment.hbrs.skirmishing",
     "fallback": "Skirmishing"
   },
   "effects": {
@@ -8,7 +8,7 @@ enchantment bswt:skirmishing {
       {
         "effect": {
           "type": "minecraft:run_function",
-          "function": "bswt:enchantment/skirmishing/tick"
+          "function": "hbrs:enchantment/skirmishing/tick"
         }
       }
     ]
@@ -30,7 +30,7 @@ enchantment bswt:skirmishing {
   "exclusive_set": "#minecraft:exclusive_set/damage",
   "weight": 10
 }
-predicate bswt:flag/sprinting {
+predicate hbrs:flag/sprinting {
   "condition": "minecraft:all_of",
   "terms": [
     {
@@ -44,6 +44,6 @@ predicate bswt:flag/sprinting {
     }
   ]
 }
-function bswt:enchantment/skirmishing/tick:
-    attribute @s minecraft:attack_speed modifier remove bswt.skirmishing
-    if predicate bswt:flag/sprinting run attribute @s minecraft:attack_speed modifier add bswt.skirmishing 0.5 add_value
+function hbrs:enchantment/skirmishing/tick:
+    attribute @s minecraft:attack_speed modifier remove hbrs.skirmishing
+    if predicate hbrs:flag/sprinting run attribute @s minecraft:attack_speed modifier add hbrs.skirmishing 0.5 add_value

@@ -1,6 +1,6 @@
-enchantment bswt:hefty {
+enchantment hbrs:hefty {
 	"description": {
-		"translate": "enchantment.bswt.hefty"
+		"translate": "enchantment.hbrs.hefty"
 	},
 	"anvil_cost": 2,
 	"max_cost": {
@@ -22,8 +22,8 @@ enchantment bswt:hefty {
 	"weight": 5
 }
 function utility:swap_hands:
-    summon minecraft:item_display ~ ~ ~ {Tags:["bswt.swap_hands"]}
-    item replace entity @e[limit=1,sort=nearest,type=item_display,tag=bswt.swap_hands] container.0 from entity @s weapon.offhand
+    summon minecraft:item_display ~ ~ ~ {Tags:["hbrs.swap_hands"]}
+    item replace entity @e[limit=1,sort=nearest,type=item_display,tag=hbrs.swap_hands] container.0 from entity @s weapon.offhand
     item replace entity @s weapon.offhand from entity @s weapon.mainhand
-    item replace entity @s weapon.mainhand from entity @e[limit=1,sort=nearest,type=item_display,tag=bswt.swap_hands] container.0
-    kill @e[limit=1,sort=nearest,type=item_display,tag=bswt.swap_hands]
+    item replace entity @s weapon.mainhand from entity @e[limit=1,sort=nearest,type=item_display,tag=hbrs.swap_hands] container.0
+    kill @e[limit=1,sort=nearest,type=item_display,tag=hbrs.swap_hands]

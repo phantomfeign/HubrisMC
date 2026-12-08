@@ -1,0 +1,148 @@
+from beet import ItemModel, Model
+
+TIERS = ["wooden", "stone", "copper", "iron", "golden", "rose_gold", "diamond", "netherite"]
+CUSTOM_TIERS = ["rose_gold"]
+
+# Base parent model for holding spears normally
+ctx.assets.models["hbrs:item/spear_held"] = Model({
+    "parent": "minecraft:item/spear_in_hand",
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [5, 90, -45],
+            "translation": [0, 4.0, 2],
+            "scale": [1.7, 1.7, 0.85]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [5, -90, 45],
+            "translation": [0, 4.0, 2],
+            "scale": [1.7, 1.7, 0.85]
+        },
+        "firstperson_righthand": {
+            "rotation": [-20, 90, -35],
+            "translation": [1.13, 3.2, 1.13],
+            "scale": [1.36, 1.36, 0.68]
+        },
+        "firstperson_lefthand": {
+            "rotation": [-20, -90, 35],
+            "translation": [1.13, 3.2, 1.13],
+            "scale": [1.36, 1.36, 0.68]
+        }
+    }
+})
+
+# Base parent model for aiming/charging the throw (flipped 180° horizontally)
+ctx.assets.models["hbrs:item/spear_throwing"] = Model({
+    "parent": "minecraft:item/spear_in_hand",
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [0, 90, -225],
+            "translation": [0, 5, 2],
+            "scale": [1.7, 1.7, 0.85]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [0, -90, 225],
+            "translation": [0, 5, 2],
+            "scale": [1.7, 1.7, 0.85]
+        },
+        "firstperson_righthand": {
+            "rotation": [-10, 90, -55],
+            "translation": [3.5, 4.0, 1.0],
+            "scale": [1.36, 1.36, 0.68]
+        },
+        "firstperson_lefthand": {
+            "rotation": [-10, -90, 55],
+            "translation": [3.5, 4.0, 1.0],
+            "scale": [1.36, 1.36, 0.68]
+        }
+    }
+})
+
+# Base parent model for the armor stand's mainhand during flight (tip pointing straight forward)
+ctx.assets.models["hbrs:item/spear_flight"] = Model({
+    "parent": "minecraft:item/spear_in_hand",
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [0, 90, -45],
+            "translation": [-6, -15, -5],
+            "scale": [3.4, 3.4, 1.7]
+        }
+    }
+})
+
+# Per-tier held/throwing/flight models and item model definitions
+for tier in TIERS:
+    if tier in CUSTOM_TIERS:
+        ns = "hbrs"
+    else:
+        ns = "minecraft"
+    gui_model = f"{ns}:item/{tier}_spear"
+    held_texture = f"{ns}:item/{tier}_spear_held"
+
+    ctx.assets.models[f"hbrs:item/{tier}_spear_held"] = Model({
+        "parent": "hbrs:item/spear_held",
+        "textures": {"layer0": held_texture}
+    })
+
+    ctx.assets.models[f"hbrs:item/{tier}_spear_throwing"] = Model({
+        "parent": "hbrs:item/spear_throwing",
+        "textures": {"layer0": held_texture}
+    })
+
+    ctx.assets.models[f"hbrs:item/{tier}_spear_flight"] = Model({
+        "parent": "hbrs:item/spear_flight",
+        "textures": {"layer0": held_texture}
+    })
+    
+    ctx.assets.models["hbrs:item/spear"] = Model({
+        "parent": "minecraft:item/generated",
+    })
+    if tier in CUSTOM_TIERS:
+        ctx.assets.models[f"hbrs:item/{tier}_spear"] = Model({
+            "parent": "minecraft:item/generated",
+            "textures": {
+                "layer0": f"hbrs:item/{tier}_spear"
+            }
+        })
+
+    # Write to minecraft:<tier>_spear for vanilla tiers and hbrs:<tier>_spear for custom tiers
+    ctx.assets.item_models[f"{ns}:{tier}_spear"] = ItemModel({
+        "model": {
+            "type": "minecraft:select",
+            "property": "minecraft:custom_model_data",
+            "index": 0,
+            "cases": [
+                {
+                    "when": "flight",
+                    "model": {
+                        "type": "minecraft:model",
+                        "model": f"hbrs:item/{tier}_spear_flight"
+                    }
+                }
+            ],
+            "fallback": {
+                "type": "minecraft:select",
+                "property": "minecraft:display_context",
+                "cases": [
+                    {
+                        "when": ["gui", "ground", "fixed"],
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": gui_model
+                        }
+                    }
+                ],
+                "fallback": {
+                    "type": "minecraft:condition",
+                    "property": "minecraft:using_item",
+                    "on_true": {
+                        "type": "minecraft:model",
+                        "model": f"hbrs:item/{tier}_spear_throwing"
+                    },
+                    "on_false": {
+                        "type": "minecraft:model",
+                        "model": f"hbrs:item/{tier}_spear_held"
+                    }
+                }
+            }
+        }
+    })

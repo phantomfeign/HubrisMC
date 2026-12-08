@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/golden_apple"
+					"value": "hbrs:food/golden_apple"
 				},
 				{
 					"type": "minecraft:item",

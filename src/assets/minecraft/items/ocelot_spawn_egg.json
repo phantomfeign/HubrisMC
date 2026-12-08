@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "bswt_texture:item/golden_rapier"
+    "model": "hbrs:item/golden_rapier"
   }
 }

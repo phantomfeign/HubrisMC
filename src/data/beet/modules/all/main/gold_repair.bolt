@@ -1,11 +1,11 @@
 function main:gold_repair/check_damage:
     # Filter out regular diamond gear that does not have the rose_gold custom data
-    if items entity @s contents #bswt:equipment/rose_gold_gear unless items entity @s contents *[minecraft:custom_data~{"bswt.rose_gold":true}] run return 0
+    if items entity @s contents #hbrs:equipment/rose_gold_gear unless items entity @s contents *[minecraft:custom_data~{"hbrs.rose_gold":true}] run return 0
 
     tag @s add this
     function utility:round_position
-    store result score #damage bswt.goldRepair run data get entity @e[type=item,tag=this,limit=1] Item.components."minecraft:damage"
-    if score #damage bswt.goldRepair matches 0 run return 0
+    store result score #damage hbrs.goldRepair run data get entity @e[type=item,tag=this,limit=1] Item.components."minecraft:damage"
+    if score #damage hbrs.goldRepair matches 0 run return 0
     at @s as @s run function main:gold_repair/check_gold
 
 function main:gold_repair/check_gold:
@@ -21,21 +21,21 @@ function main:gold_repair/repair:
     playsound entity.experience_orb.pickup player @a ~ ~ ~ 3 1 1
 
     as @a[tag=RepairPlayer]:
-        advancement grant @s only bswt:progression/repair_gold
+        advancement grant @s only hbrs:progression/repair_gold
         tag @s remove RepairPlayer
 
-    store result score #damage bswt.goldRepair run data get entity @e[limit=1,sort=nearest,type=item,tag=this] Item.components."minecraft:damage"
-    if score #damage bswt.goldRepair matches 0 run return 0
-    scoreboard players remove #damage bswt.goldRepair 100
-    if score #damage bswt.goldRepair matches ..-1 run scoreboard players set #damage bswt.goldRepair 0
-    store result entity @e[limit=1,sort=nearest,type=item,tag=this] Item.components."minecraft:damage" int 1 run scoreboard players get #damage bswt.goldRepair
+    store result score #damage hbrs.goldRepair run data get entity @e[limit=1,sort=nearest,type=item,tag=this] Item.components."minecraft:damage"
+    if score #damage hbrs.goldRepair matches 0 run return 0
+    scoreboard players remove #damage hbrs.goldRepair 100
+    if score #damage hbrs.goldRepair matches ..-1 run scoreboard players set #damage hbrs.goldRepair 0
+    store result entity @e[limit=1,sort=nearest,type=item,tag=this] Item.components."minecraft:damage" int 1 run scoreboard players get #damage hbrs.goldRepair
 
-    store result score #gold_count bswt.goldRepair run data get entity @s Item.count
-    scoreboard players remove #gold_count bswt.goldRepair 1
-    if score #gold_count bswt.goldRepair matches 1.. run store result entity @s Item.count int 1 run scoreboard players get #gold_count bswt.goldRepair
-    if score #gold_count bswt.goldRepair matches 0 run kill @s
+    store result score #gold_count hbrs.goldRepair run data get entity @s Item.count
+    scoreboard players remove #gold_count hbrs.goldRepair 1
+    if score #gold_count hbrs.goldRepair matches 1.. run store result entity @s Item.count int 1 run scoreboard players get #gold_count hbrs.goldRepair
+    if score #gold_count hbrs.goldRepair matches 0 run kill @s
 
-item_tag bswt:equipment/rose_gold_gear {
+item_tag hbrs:equipment/rose_gold_gear {
     "values": [
         "minecraft:diamond_helmet",
         "minecraft:diamond_chestplate",
@@ -50,7 +50,7 @@ item_tag bswt:equipment/rose_gold_gear {
     ]
 }
 
-item_tag bswt:equipment/gold_gear {
+item_tag hbrs:equipment/gold_gear {
     "values": [
         "minecraft:golden_helmet",
         "minecraft:golden_chestplate",
@@ -61,6 +61,6 @@ item_tag bswt:equipment/gold_gear {
         "minecraft:golden_axe",
         "minecraft:golden_shovel",
         "minecraft:golden_hoe",
-        "#bswt:equipment/rose_gold_gear"
+        "#hbrs:equipment/rose_gold_gear"
     ]
 }

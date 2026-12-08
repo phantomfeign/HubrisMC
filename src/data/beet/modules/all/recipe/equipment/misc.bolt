@@ -1,6 +1,6 @@
 from beet:all/utils/tiers import TIERS, TIER_LOOKUP, EQUIPMENT_PATTERNS_LOOKUP
 
-recipe bswt:misc_equipment/elytra {
+recipe hbrs:misc_equipment/elytra {
 	"type": "minecraft:crafting_shaped",
 	"key": {
 		"X": "minecraft:honeycomb",
@@ -24,7 +24,7 @@ recipe bswt:misc_equipment/elytra {
 		}
 	}
 }
-recipe bswt:misc_equipment/bucket {
+recipe hbrs:misc_equipment/bucket {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -40,7 +40,7 @@ recipe bswt:misc_equipment/bucket {
 		"id": "minecraft:bucket"
 	}
 }
-recipe bswt:misc_equipment/copper_shears {
+recipe hbrs:misc_equipment/copper_shears {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -57,12 +57,12 @@ recipe bswt:misc_equipment/copper_shears {
 				"text": "Copper Shears",
 				"italic": false
 			},
-			"minecraft:item_model": "bswt_texture:copper_shears",
-			"minecraft:max_damage":TIERS[1]["durability"]
+			"minecraft:item_model": "hbrs:copper_shears",
+			"minecraft:max_damage":TIERS["copper"]["durability"]
 		}
 	}
 }
-recipe bswt:misc_equipment/turtle_helmet {
+recipe hbrs:misc_equipment/turtle_helmet {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -98,7 +98,7 @@ recipe bswt:misc_equipment/turtle_helmet {
 		}
 	}
 }
-recipe bswt:misc_equipment/percussive_firestarter {
+recipe hbrs:misc_equipment/percussive_firestarter {
 	"type": "minecraft:crafting_shapeless",
 	"category": "equipment",
 	"ingredients": [
@@ -110,7 +110,7 @@ recipe bswt:misc_equipment/percussive_firestarter {
 		"components": {
 			"minecraft:max_damage": 1,
 			"minecraft:item_name": "Percussion Firestarter",
-			"minecraft:item_model": "bswt_texture:percussion_firestarter",
+			"minecraft:item_model": "hbrs:percussion_firestarter",
 			"minecraft:lore": [
 				{
 					"text": "One-time use!",
@@ -123,7 +123,7 @@ recipe bswt:misc_equipment/percussive_firestarter {
 		}
 	}
 }
-recipe bswt:misc_equipment/flint_and_steel {
+recipe hbrs:misc_equipment/flint_and_steel {
 	"type": "minecraft:crafting_shapeless",
 	"category": "equipment",
 	"ingredients": [
@@ -143,7 +143,7 @@ recipe bswt:misc_equipment/flint_and_steel {
 		}
 	}
 }
-recipe bswt:misc_equipment/magnet {
+recipe hbrs:misc_equipment/magnet {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -162,10 +162,10 @@ recipe bswt:misc_equipment/magnet {
         "!minecraft:entity_data": {},
         "minecraft:max_stack_size":1,
         "minecraft:item_name": "Magnet",
-        "minecraft:item_model": "bswt_texture:magnet",
+        "minecraft:item_model": "hbrs:magnet",
         "minecraft:max_damage": 1000,
         "minecraft:damage":0,
-        "minecraft:custom_data": {"bswt.attractsItems":true},
+        "minecraft:custom_data": {"hbrs.attractsItems":true},
 			"minecraft:lore": [
 				{
 					"text": "Attracts items, moreso while sneaking.",
@@ -175,7 +175,7 @@ recipe bswt:misc_equipment/magnet {
         }
     }
 }
-recipe bswt:misc_equipment/calibrated_compass {
+recipe hbrs:misc_equipment/calibrated_compass {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"pattern": [
@@ -215,7 +215,7 @@ recipe bswt:misc_equipment/calibrated_compass {
 		}
 	}
 }
-recipe bswt:misc_equipment/iron_shears {
+recipe hbrs:misc_equipment/iron_shears {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -232,28 +232,28 @@ recipe bswt:misc_equipment/iron_shears {
 				"text": "Iron Shears",
 				"italic": false
 			},
-			"minecraft:max_damage":TIERS[2]["durability"]
+			"minecraft:max_damage":TIERS["iron"]["durability"]
 		}
 	}
 }
-recipe bswt:misc_equipment/iron_shield {
+recipe hbrs:misc_equipment/iron_shield {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
 		"X": "minecraft:iron_ingot",
-		"W": "#minecraft:planks"
+		"#": "#minecraft:planks"
 	},
 	"pattern": [
-		"XWX",
-		"XWX",
-		"XWX"
+		"X#X",
+		"X#X",
+		"X#X"
 	],
 	"result": {
 		"id": "minecraft:shield",
 		"components": {
 			"minecraft:item_name": "Iron Shield",
 			"minecraft:item_model": "minecraft:shield",
-			"minecraft:max_damage": 300,
+			"minecraft:max_damage": 250,
 			"minecraft:damage": 0,
 			"minecraft:lore": [
 				{
@@ -278,8 +278,58 @@ recipe bswt:misc_equipment/iron_shield {
 		}
 	}
 }
-
-recipe bswt:misc_equipment/bundle {
+recipe hbrs:misc_equipment/heavy_shield {
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"X": "minecraft:iron_ingot",
+		"#": "minecraft:iron_block"
+	},
+	"pattern": [
+		"X#X",
+		"X#X",
+		"X#X"
+	],
+	"result": {
+		"id": "minecraft:shield",
+		"components": {
+			"minecraft:item_name": "Rampart Shield",
+			"minecraft:item_model": "minecraft:shield",
+			"minecraft:max_damage": 500,
+			"minecraft:damage": 0,
+			"minecraft:lore": [
+				{
+					"text": "🛡: 100%",
+					"color": "gray",
+					"italic": false
+				},
+				{
+					"text": "-10% Movespeed",
+					"color": "gray",
+					"italic": false
+				}
+			],
+			"minecraft:repairable": {
+				"items": [
+					"minecraft:iron_ingot"
+				]
+			},
+			"minecraft:attribute_modifiers": [
+				{
+					"type": "minecraft:movement_speed",
+					"id": "hbrs:heavy_shield",
+					"amount": -0.1,
+					"operation": "add_multiplied_base",
+					"slot": "hand",
+					"display": {
+						"type": "hidden"
+					}
+				}
+			]
+		}
+	}
+}
+recipe hbrs:misc_equipment/bundle {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
@@ -319,7 +369,7 @@ for color in [
     "light_gray", "cyan", "purple", "blue",
     "brown", "green", "red", "black"
 ]:
-    recipe f"bswt:misc_equipment/{color}_bundle" {
+    recipe f"hbrs:misc_equipment/{color}_bundle" {
         "type": "minecraft:crafting_transmute",
         "category": "equipment",
         "group": "bundle_dye",

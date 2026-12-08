@@ -119,7 +119,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/enchanted_golden_apple",
+					"value": "hbrs:food/enchanted_golden_apple",
 					"functions": [
 						{
 							"count": {
@@ -264,7 +264,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/adamantine_upgrade"
+					"value": "hbrs:generic/adamantine_upgrade"
 				}
 			],
 			"rolls": 1

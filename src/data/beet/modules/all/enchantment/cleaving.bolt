@@ -1,21 +1,33 @@
-enchantment bswt:cleaving {
+enchantment hbrs:cleaving {
 	"description": {
-		"translate": "enchantment.bswt.cleaving",
+		"translate": "enchantment.hbrs.cleaving",
 		"fallback": "Cleaving"
 	},
 	"effects": {
 		"minecraft:post_attack": [
 			{
 				"requirements": {
-					"condition": "minecraft:entity_properties",
-					"entity": "this",
-					"predicate": {
-						"minecraft:slots": {
-							"armor.*": {
-								"items": "minecraft:air"
+					"condition": "minecraft:any_of",
+					"terms": [
+						{
+							"condition": "minecraft:entity_properties",
+							"entity": "this",
+							"predicate": {
+								"minecraft:slots": {
+									"armor.*": {
+										"items": "minecraft:air"
+									}
+								}
+							}
+						},
+						{
+							"condition": "minecraft:entity_properties",
+							"entity": "this",
+							"predicate": {
+								"minecraft:nbt": "{Tags:[\"hbrs.bludgeoned\"]}"
 							}
 						}
-					}
+					]
 				},
 				"effect": {
 					"type": "minecraft:damage_entity",

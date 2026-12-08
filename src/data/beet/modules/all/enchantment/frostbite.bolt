@@ -1,6 +1,6 @@
-enchantment bswt:frostbite {
+enchantment hbrs:frostbite {
 	"description": {
-		"translate": "enchantment.bswt.frostbite"
+		"translate": "enchantment.hbrs.frostbite"
 	},
 	"effects": {
 		"minecraft:post_attack": [
@@ -9,7 +9,7 @@ enchantment bswt:frostbite {
 				"affected": "victim",
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:mob_effect/frostbite/apply"
+					"function": "hbrs:mob_effect/frostbite/apply"
 				}
 			}
 		]
@@ -28,20 +28,20 @@ enchantment bswt:frostbite {
 		"mainhand"
 	],
 	"supported_items": "#minecraft:enchantable/weapon",
-	"exclusive_set": "#bswt:exclusive_set/status",
+	"exclusive_set": "#hbrs:exclusive_set/status",
 	"weight": 10
 }
 
-function bswt:enchantment/frostbite/stomp/start:
-	unless score @s bswt.cd.FrostbiteStomp matches 0 run return fail
-	scoreboard players set @s bswt.cd.FrostbiteStomp 1
-	unless entity @e[tag=bswt.iceStatue,distance=..8] run return fail
-	scoreboard players set @s bswt.cd.FrostbiteStomp 10
-	summon minecraft:marker ~ ~1 ~ {Tags:["bswt.frostbiteStompMarker"]}
+function hbrs:enchantment/frostbite/stomp/start:
+	unless score @s hbrs.cd.FrostbiteStomp matches 0 run return fail
+	scoreboard players set @s hbrs.cd.FrostbiteStomp 1
+	unless entity @e[tag=hbrs.iceStatue,distance=..8] run return fail
+	scoreboard players set @s hbrs.cd.FrostbiteStomp 10
+	summon minecraft:marker ~ ~1 ~ {Tags:["hbrs.frostbiteStompMarker"]}
 
-function bswt:enchantment/frostbite/stomp/tick:
-	unless entity @e[tag=bswt.iceStatue,distance=..12] run return run kill @s
-	if entity @e[tag=bswt.iceStatue,distance=..2] run as @e[limit=1,sort=nearest,tag=bswt.iceStatue] run damage @s 1
-	facing entity @e[tag=bswt.iceStatue,limit=1,sort=nearest] eyes run tp @s ^ ^ ^0.5
+function hbrs:enchantment/frostbite/stomp/tick:
+	unless entity @e[tag=hbrs.iceStatue,distance=..12] run return run kill @s
+	if entity @e[tag=hbrs.iceStatue,distance=..2] run as @e[limit=1,sort=nearest,tag=hbrs.iceStatue] run damage @s 1
+	facing entity @e[tag=hbrs.iceStatue,limit=1,sort=nearest] eyes run tp @s ^ ^ ^0.5
 	particle minecraft:dust_color_transition{from_color:[0.5,0.8,1],to_color:[0,0.1,0.5],scale:1} ~ ~ ~ 0.1 0.1 0.1 0 2
 	particle minecraft:snowflake ~ ~ ~ 0.1 0.1 0.1 0 3

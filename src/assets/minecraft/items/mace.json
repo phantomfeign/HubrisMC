@@ -17,7 +17,7 @@
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "bswt_texture:item/mace_held"
+      "model": "hbrs:item/mace_held"
     },
     "property": "minecraft:display_context"
   },

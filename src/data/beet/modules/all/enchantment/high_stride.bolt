@@ -1,0 +1,31 @@
+enchantment hbrs:high_stride {
+	"description": {
+		"translate": "enchantment.hbrs.high_stride"
+	},
+	"supported_items": "#minecraft:enchantable/leg_armor",
+	"exclusive_set": "#hbrs:exclusive_set/bounding",
+	"weight": 5,
+	"max_level": 1,
+	"min_cost": {
+		"base": 0,
+		"per_level_above_first": 1
+	},
+	"max_cost": {
+		"base": 0,
+		"per_level_above_first": 1
+	},
+	"anvil_cost": 0,
+	"slots": [
+		"feet"
+	],
+	"effects": {
+		"minecraft:attributes": [
+			{
+				"attribute": "minecraft:step_height",
+				"id": "hbrs:high_stride",
+				"amount": 0.5,
+				"operation": "add_value"
+			}
+		]
+	}
+}

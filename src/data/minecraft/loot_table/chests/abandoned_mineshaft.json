@@ -32,7 +32,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:equipment/iron/iron_pickaxe",
+					"value": "hbrs:equipment/iron/iron_pickaxe",
 					"weight": 1,
 					"functions": [
 						{
@@ -55,7 +55,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/golden_apple",
+					"value": "hbrs:food/golden_apple",
 					"functions": [
 						{
 							"function": "minecraft:set_count",
@@ -68,7 +68,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:food/glow_berries",
+					"value": "hbrs:food/glow_berries",
 					"functions": [
 						{
 							"function": "minecraft:set_count",
@@ -127,7 +127,7 @@
 				{
 					"type": "minecraft:loot_table",
 					"functions": [],
-					"value": "bswt:generic/rough_diamond",
+					"value": "hbrs:generic/rough_diamond",
 					"weight": 2
 				}
 			]
@@ -170,7 +170,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:generic/diamond_upgrade"
+					"value": "hbrs:generic/diamond_upgrade"
 				}
 			],
 			"conditions": [

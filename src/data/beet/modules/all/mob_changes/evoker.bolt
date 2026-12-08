@@ -1,0 +1,5 @@
+function hbrs:mob/evoker/spawn:
+    item replace entity @s weapon.offhand with minecraft:totem_of_undying
+    item replace entity @s weapon.mainhand with minecraft:totem_of_undying
+    attribute @s minecraft:max_health base set 28
+    data merge entity @s {Health:28.0f}

@@ -9,19 +9,104 @@ CUSTOM_NAMES = {
     "netherite": "Adamantine",
     "rose_gold": "Rose Gold",
 }
-
+WEAPON_CONFIGS = {
+    "sword": {
+        "damage_mult": 1.0,
+        "speed_mult": 1.0,
+    },
+    "axe": {
+        "damage_mult": 1.5,
+        "speed_mult": 0.5,
+        "lore": [{"text": "-0.5→", "color": "red", "italic": false}],
+        "extra_modifiers": [
+            {
+                "type": "minecraft:entity_interaction_range",
+                "id": "hbrs:{tier}_axe_reach",
+                "amount": -0.5,
+                "operation": "add_value",
+                "slot": "mainhand",
+            }
+        ],
+    },
+    "spear": {
+        "damage_mult": 0.5,
+        "speed_mult": 0.75,
+        "custom_data": {"hbrs.spear": True},
+        "lore": [{"text": "+1→", "color": "green", "italic": false}],
+        "components": {
+            "minecraft:attack_range": {
+                "min_reach": 1.0,
+                "max_reach": 4.0,
+                "min_creative_reach": 0,
+                "max_creative_reach": 0,
+                "hitbox_margin": 0.125,
+                "mob_factor": 0.5,
+            },
+            "!minecraft:kinetic_weapon": {},
+            "minecraft:consumable": {
+                "consume_seconds": 99999999,
+                "animation": "trident",
+                "sound": "minecraft:intentionally_empty",
+                "has_consume_particles": false,
+                "on_consume_effects": [
+                    {
+                        "type": "minecraft:play_sound",
+                        "sound": "minecraft:item.trident.throw",
+                    }
+                ],
+            },
+        },
+    },
+    "hoe": {
+        "damage_mult": 0.4,
+        "speed_mult": 1.4,
+    },
+    "shovel": {
+        "damage_mult": 1,
+        "speed_mult": 0.8,
+        "lore": [
+            {"text": "-0.5→", "color": "red", "italic": false},
+            {"text": "Knocks enemies back further", "color": "gray", "italic": false},
+        ],
+        "extra_modifiers": [
+            {
+                "type": "minecraft:entity_interaction_range",
+                "id": "hbrs:{tier}_shovel_reach",
+                "amount": -0.5,
+                "operation": "add_value",
+                "slot": "mainhand",
+            },
+            {
+                "type": "minecraft:attack_knockback",
+                "id": "hbrs:{tier}_shovel",
+                "amount": 0.1,
+                "operation": "add_value",
+                "slot": "hand",
+            },
+        ],
+    },
+        "pickaxe": {
+        "damage_mult": 0.4,
+        "speed_mult": 0.7,
+        "lore": [{"text": "Disables shields (2⌚)", "color": "gray", "italic": false}],
+        "components": {
+            "minecraft:weapon": {
+                "disable_blocking_for_seconds": 2.0
+            }
+        }
+    }
+}
 
 def get_result_id(_base_tier, _item_type):
     if _base_tier == "rose_gold":
         return f"minecraft:diamond_{_item_type}"
     return f"minecraft:{_base_tier}_{_item_type}"
 
-
 def build_components(_base_tier, _item_type):
     _tier = TIER_LOOKUP[_base_tier]
     _is_tool = _item_type in TOOLS
-    _is_weapon = _item_type in TOOLS + WEAPONS
     _lore = []
+    _extra_lore = []
     _components = {
         "minecraft:tooltip_display": {
             "hidden_components": ["minecraft:attribute_modifiers"]
@@ -30,16 +115,65 @@ def build_components(_base_tier, _item_type):
         "minecraft:lore": _lore,
     }
 
-    # custom item model for rose gold
-    if _base_tier == "rose_gold":
-        _components["minecraft:item_model"] = f"bswt_texture:rose_gold_{_item_type}"
-        _components["minecraft:custom_data"] = {"bswt_rose_gold": True}
+    _extra_modifiers = []
 
-    # mining stats
+    # combat stats
+    if _item_type in WEAPON_CONFIGS:
+        cfg = WEAPON_CONFIGS[_item_type]
+
+        raw_dmg = _tier["weapon_damage"] * cfg["damage_mult"]
+        _attack_damage = raw_dmg
+
+        raw_spd = _tier["attack_speed"] * cfg["speed_mult"]
+        _attack_speed = raw_spd
+
+        if "custom_data" in cfg:
+            _components.setdefault("minecraft:custom_data", {}).update(cfg["custom_data"])
+
+        if "lore" in cfg:
+            _extra_lore.extend(cfg["lore"])
+
+        if "components" in cfg:
+            _components.update(cfg["components"])
+
+        if "extra_modifiers" in cfg:
+            for mod in cfg["extra_modifiers"]:
+                mod_copy = dict(mod)
+                mod_copy["id"] = mod_copy["id"].format(tier=_base_tier)
+                _extra_modifiers.append(mod_copy)
+
+    _components["minecraft:attribute_modifiers"] = [
+        {
+            "type": "minecraft:attack_damage",
+            "id": f"hbrs:{_base_tier}_{_item_type}",
+            "amount": _attack_damage - 1,
+            "operation": "add_value",
+            "slot": "mainhand",
+        },
+        {
+            "type": "minecraft:attack_speed",
+            "id": f"hbrs:{_base_tier}_{_item_type}",
+            "amount": round(-(4 - _attack_speed), 1),
+            "operation": "add_value",
+            "slot": "mainhand",
+        },
+        *_extra_modifiers,
+    ]
+
+    #——————————————— LORE
+    # 1. atk dmg & 2. atk spd
+    if _base_tier == "rose_gold":
+        _dmg_color = "#e69cb8" 
+    else:
+        _dmg_color = "red"
+    _lore.append({"text": f"{round(_attack_damage, 2):g}🗡", "color": _dmg_color, "italic": false})
+    _lore.append({"text": f"{round(_attack_speed, 2):g}⌚", "color": "yellow", "italic": false})
+
+    # 3. mining spd
     if _is_tool:
         _mining_speed = _tier["mining_speed"]
-        _components["minecraft:lore"].append(
-            {"text": f"{_mining_speed}⛏", "color": "gold", "italic": false}
+        _lore.append(
+            {"text": f"{round(_mining_speed, 2)}⛏", "color": "gold", "italic": false}
         )
         _components["minecraft:tool"] = {
             "rules": [
@@ -53,91 +187,39 @@ def build_components(_base_tier, _item_type):
             "damage_per_block": 1,
         }
 
-    # combat stats
-    if _is_weapon:
-        if _item_type == "sword":
-            _attack_damage = _tier["weapon_damage"]
-            _attack_speed = _tier["attack_speed"]
-        elif _item_type == "axe":
-            _attack_damage = int(_tier["weapon_damage"] * 1.5)
-            _attack_speed = round(_tier["attack_speed"] / 2, 1)
-        elif _item_type == "spear":
-            _attack_damage = int(_tier["weapon_damage"] * 0.7)
-            _attack_speed = round(_tier["attack_speed"] * 0.75, 1)
-        elif _item_type == "hoe":
-            _attack_damage = int(_tier["weapon_damage"] * 0.5)
-            _attack_speed = round(_tier["attack_speed"] * 2.0, 1)
-        elif _item_type == "shovel":
-            _attack_damage = int(_tier["weapon_damage"] * 1.2)
-            _attack_speed = round(_tier["attack_speed"] * 0.8, 1)
-        elif _item_type == "pickaxe":
-            _attack_damage = int(_tier["weapon_damage"] * 0.7)
-            _attack_speed = round(_tier["attack_speed"] * 0.7, 1)
-
-        _components["minecraft:attribute_modifiers"] = [
+    # 4. extras
+    if _base_tier == "wooden" and _item_type == "sword":
+        _components["minecraft:attribute_modifiers"].append(
             {
-                "type": "minecraft:attack_damage",
-                "id": f"bswt:{_base_tier}_{_item_type}",
-                "amount": _attack_damage - 1,
+                "type": "minecraft:entity_interaction_range",
+                "id": "hbrs:wooden_sword_reach",
+                "amount": -1,
                 "operation": "add_value",
                 "slot": "mainhand",
-            },
+            }
+        )
+        _extra_lore.append(
             {
-                "type": "minecraft:attack_speed",
-                "id": f"bswt:{_base_tier}_{_item_type}",
-                "amount": round(-(4 - _attack_speed), 1),
-                "operation": "add_value",
-                "slot": "mainhand",
-            },
-        ]
-
-        if _base_tier == "rose_gold":
-            _components["minecraft:lore"].append(
-                {"text": f"{_attack_damage}🗡", "color": "#e69cb8", "italic": false}
-            )
-        else:
-            _components["minecraft:lore"].append(
-                {"text": f"{_attack_damage}🗡", "color": "red", "italic": false}
-            )
-
-        _components["minecraft:lore"].append(
-            {"text": f"{_attack_speed}⌚", "color": "yellow", "italic": false}
+                "text": "-1→",
+                "color": "red",
+                "italic": false,
+            }
         )
 
-        # pickaxe shield disable
-        if _item_type == "pickaxe":
-            _components["minecraft:lore"].append(
-                {"text": "Disables shields (2⌚)", "color": "gray", "italic": false}
-            )
-            _components["minecraft:weapon"] = {
-                "disable_blocking_for_seconds": 2.0
+    if _base_tier == "rose_gold":
+        _components.setdefault("minecraft:custom_data", {})["hbrs_rose_gold"] = True
+        _components["minecraft:item_model"] = f"hbrs:rose_gold_{_item_type}"
+        _components["minecraft:damage_type"] = "hbrs:rose_gold"
+        _extra_lore.append(
+            {
+                "text": "Lifesteals, and regenerates when you do.",
+                "color": "gray",
+                "italic": false,
             }
+        )
 
-        # spear reach
-        if _item_type == "spear":
-            _components["minecraft:lore"].append(
-                {"text": "+1→", "color": "green", "italic": false}
-            )
-            _components["minecraft:attack_range"] = {
-                "min_reach": 1.0,
-                "max_reach": 4.0,
-                "min_creative_reach": 0,
-                "max_creative_reach": 0,
-                "hitbox_margin": 0.125,
-                "mob_factor": 0.5,
-            }
-
-        if _base_tier == "rose_gold":
-            _components["minecraft:lore"].extend(
-                [
-                    {
-                        "text": "Lifesteals, and regenerates when you do.",
-                        "color": "gray",
-                        "italic": false,
-                    }
-                ]
-            )
-            _components["minecraft:damage_type"] = "bswt:rose_gold"
+    _lore.extend(_extra_lore)
+    #——————————————— LORE
 
     # custom item names
     if _base_tier in CUSTOM_NAMES:
@@ -148,16 +230,21 @@ def build_components(_base_tier, _item_type):
 
     return _components
 
+def add_crafted_recipe(_base_tier, _material, _item_type, _recipe_tier=None):
+    recipe_folder = _recipe_tier or _base_tier
+    if ":" in _material: 
+        ingredient = _material 
+    else:
+        ingredient = f"minecraft:{_material}"
 
-def add_crafted_recipe(_base_tier, _material, _item_type):
-    ctx.data.recipes[f"bswt:equipment/crafted/{_base_tier}/{_item_type}"] = Recipe(
+    ctx.data.recipes[f"hbrs:equipment/crafted/{recipe_folder}/{_item_type}"] = Recipe(
         {
             "type": "minecraft:crafting_shaped",
             "category": "equipment",
             "pattern": EQUIPMENT_PATTERNS_LOOKUP[_item_type]["pattern"],
             "key": {
                 "#": "minecraft:stick",
-                "X": f"minecraft:{_material}",
+                "X": ingredient,
             },
             "result": {
                 "id": get_result_id(_base_tier, _item_type),
@@ -166,9 +253,8 @@ def add_crafted_recipe(_base_tier, _material, _item_type):
         }
     )
 
-
 def add_smithed_recipe(_base_tier, _addition, _item_type):
-    ctx.data.recipes[f"bswt:equipment/smithed/{_base_tier}/{_item_type}"] = Recipe(
+    ctx.data.recipes[f"hbrs:equipment/smithed/{_base_tier}/{_item_type}"] = Recipe(
         {
             "type": "minecraft:smithing_transform",
             "addition": f"minecraft:{_addition}",
@@ -183,7 +269,9 @@ def add_smithed_recipe(_base_tier, _addition, _item_type):
 
 
 # ——————————— RECIPE GEN
+
 CRAFTED_TIERS = {
+    "wooden": "flint",
     "copper": "copper_ingot",
     "iron": "iron_ingot",
     "golden": "gold_ingot",
@@ -196,8 +284,12 @@ SMITHED_TIERS = {
 }
 
 for _tier_name, _material in CRAFTED_TIERS.items():
+    if _tier_name == "wooden":
+        _folder = "primative"
+    else:
+        _folder = None
     for _equip_type in TOOLS + WEAPONS:
-        add_crafted_recipe(_tier_name, _material, _equip_type)
+        add_crafted_recipe(_tier_name, _material, _equip_type, _recipe_tier=_folder)
 
 for _tier_name, _addition in SMITHED_TIERS.items():
     for _equip_type in TOOLS + WEAPONS:

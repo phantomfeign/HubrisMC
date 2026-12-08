@@ -1,6 +1,6 @@
-enchantment bswt:bow_mechanics {
+enchantment hbrs:bow_mechanics {
 	"description": {
-		"translate": "enchantment.bswt.bow_mechanics"
+		"translate": "enchantment.hbrs.bow_mechanics"
 	},
 	"supported_items": [
 		"minecraft:bow",
@@ -25,14 +25,14 @@ enchantment bswt:bow_mechanics {
 			{
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/bow_mechanics/ignite"
+					"function": "hbrs:enchantment/bow_mechanics/ignite"
 				}
 			}
 		]
 	}
 }
 
-block_tag bswt:flammable_torches {
+block_tag hbrs:flammable_torches {
   "values": [
     "minecraft:torch",
     "minecraft:wall_torch",
@@ -43,9 +43,9 @@ block_tag bswt:flammable_torches {
   ]
 }
 
-function bswt:enchantment/bow_mechanics/ignite:
+function hbrs:enchantment/bow_mechanics/ignite:
     tag @s add FlintArrow
-    on origin unless items entity @s weapon.offhand minecraft:flint_and_steel unless block ~ ~ ~ #bswt:flammable_torches unless block ~ ~1 ~ #bswt:flammable_torches run return fail
+    on origin unless items entity @s weapon.offhand minecraft:flint_and_steel unless block ~ ~ ~ #hbrs:flammable_torches unless block ~ ~1 ~ #hbrs:flammable_torches run return fail
     on origin:
 	    function utility:damage_item/call {heal:0,dmg:1,hand_slot:SelectedItem,damaged_slot:weapon.mainhand}
         playsound minecraft:item.flintandsteel.use player @a

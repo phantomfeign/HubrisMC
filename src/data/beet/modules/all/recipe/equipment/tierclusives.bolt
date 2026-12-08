@@ -1,6 +1,6 @@
 from beet:all/utils/tiers import TIERS, TIER_LOOKUP, EQUIPMENT_PATTERNS_LOOKUP
 
-recipe bswt:equipment/crafted/bronze/gauntlet {
+recipe hbrs:equipment/crafted/bronze/gauntlet {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"pattern": [
@@ -27,7 +27,7 @@ recipe bswt:equipment/crafted/bronze/gauntlet {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_knockback",
-					"id": "bswt:bronze_gauntlet",
+					"id": "hbrs:bronze_gauntlet",
 					"amount": 1,
 					"operation": "add_value",
 					"display": {
@@ -36,7 +36,7 @@ recipe bswt:equipment/crafted/bronze/gauntlet {
 				},
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:bronze_gauntlet",
+					"id": "hbrs:bronze_gauntlet",
 					"amount": -1,
 					"operation": "add_value",
 					"display": {
@@ -45,7 +45,7 @@ recipe bswt:equipment/crafted/bronze/gauntlet {
 				},
 				{
 					"type": "minecraft:block_interaction_range",
-					"id": "bswt:bronze_gauntlet",
+					"id": "hbrs:bronze_gauntlet",
 					"amount": 1,
 					"operation": "add_value",
 					"display": {
@@ -54,7 +54,7 @@ recipe bswt:equipment/crafted/bronze/gauntlet {
 				},
 				{
 					"type": "minecraft:entity_interaction_range",
-					"id": "bswt:bronze_gauntlet",
+					"id": "hbrs:bronze_gauntlet",
 					"amount": 1,
 					"operation": "add_value",
 					"display": {
@@ -100,7 +100,7 @@ recipe bswt:equipment/crafted/bronze/gauntlet {
 		}
 	}
 }
-recipe bswt:equipment/crafted/copper/sickle {
+recipe hbrs:equipment/crafted/copper/sickle {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -115,8 +115,8 @@ recipe bswt:equipment/crafted/copper/sickle {
 	"result": {
 		"id": "minecraft:copper_hoe",
 		"components": {
-			"minecraft:max_damage": TIERS[1]["durability"],
-			"minecraft:item_model": "bswt_texture:copper_sickle",
+			"minecraft:max_damage": TIERS["copper"]["durability"],
+			"minecraft:item_model": "hbrs:copper_sickle",
 			"minecraft:item_name": {
 				"text": "Copper Sickle",
                 "color": "white"
@@ -124,14 +124,14 @@ recipe bswt:equipment/crafted/copper/sickle {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:copper_sickle",
+					"id": "hbrs:copper_sickle",
 					"amount": -2.6,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:copper_sickle",
+					"id": "hbrs:copper_sickle",
 					"amount": 5,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -155,13 +155,13 @@ recipe bswt:equipment/crafted/copper/sickle {
 				}
 			],
 			"minecraft:enchantments": {
-				"bswt:hooking": 1
+				"hbrs:hooking": 1
 			},
 			"enchantment_glint_override": false
 		}
 	}
 }
-recipe bswt:equipment/smithed/bronze/sickle {
+recipe hbrs:equipment/smithed/bronze/sickle {
     "type": "minecraft:smithing_transform",
     "addition": "minecraft:horse_spawn_egg",
     "base": "minecraft:copper_hoe",
@@ -169,8 +169,8 @@ recipe bswt:equipment/smithed/bronze/sickle {
 	"result": {
 		"id": "minecraft:stone_hoe",
 		"components": {
-			"minecraft:max_damage": TIERS[4]["durability"],
-			"minecraft:item_model": "bswt_texture:bronze_sickle",
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
+			"minecraft:item_model": "hbrs:bronze_sickle",
 			"minecraft:item_name": {
 				"text": "Bronze Sickle",
                 "color": "aqua"
@@ -178,14 +178,14 @@ recipe bswt:equipment/smithed/bronze/sickle {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:bronze_sickle",
+					"id": "hbrs:bronze_sickle",
 					"amount": -2.6,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:bronze_sickle",
+					"id": "hbrs:bronze_sickle",
 					"amount": 7,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -209,13 +209,13 @@ recipe bswt:equipment/smithed/bronze/sickle {
 				}
 			],
 			"minecraft:enchantments": {
-				"bswt:hooking": 1
+				"hbrs:hooking": 1
 			},
 			"enchantment_glint_override": false
 		}
 	}
 }
-recipe bswt:equipment/crafted/iron/halberd {
+recipe hbrs:equipment/crafted/iron/halberd {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -230,34 +230,34 @@ recipe bswt:equipment/crafted/iron/halberd {
 	"result": {
 		"id": "minecraft:iron_axe",
 		"components": {
-            "minecraft:max_damage": TIERS[2]["durability"],
-			"minecraft:item_model": "bswt_texture:iron_halberd",
+            "minecraft:max_damage": TIERS["iron"]["durability"],
+			"minecraft:item_model": "hbrs:iron_halberd",
 			"minecraft:item_name": "Iron Halberd",
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:block_interaction_range",
-					"id": "bswt:iron_halberd",
+					"id": "hbrs:iron_halberd",
 					"amount": 1,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:entity_interaction_range",
-					"id": "bswt:iron_halberd",
+					"id": "hbrs:iron_halberd",
 					"amount": 1,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:iron_halberd",
+					"id": "hbrs:iron_halberd",
 					"amount": -3.2,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:iron_halberd",
+					"id": "hbrs:iron_halberd",
 					"amount": 3,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -285,17 +285,11 @@ recipe bswt:equipment/crafted/iron/halberd {
 					"italic": false
 				},
 				{
-					"text": "2-4→",
+					"text": "+1→",
 					"color": "green",
 					"italic": false
 				}
 			],
-			"minecraft:attack_range": {
-				"min_reach": 2,
-				"max_reach": 4,
-				"min_creative_reach": 2,
-				"max_creative_reach": 4
-			},
 			"minecraft:tool": {
 				"rules": [
 					{
@@ -310,7 +304,7 @@ recipe bswt:equipment/crafted/iron/halberd {
 		}
 	}
 }
-recipe bswt:equipment/smithed/bronze/halberd {
+recipe hbrs:equipment/smithed/bronze/halberd {
 	"type": "minecraft:crafting_shaped",
     "type": "minecraft:smithing_transform",
     "addition": "minecraft:horse_spawn_egg",
@@ -319,8 +313,8 @@ recipe bswt:equipment/smithed/bronze/halberd {
 	"result": {
 		"id": "minecraft:stone_axe",
 		"components": {
-			"minecraft:max_damage": TIERS[4]["durability"],
-			"minecraft:item_model": "bswt_texture:bronze_halberd",
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
+			"minecraft:item_model": "hbrs:bronze_halberd",
 			"minecraft:item_name": {
                 "text": "Bronze Halberd",
                 "color": "aqua"
@@ -328,28 +322,28 @@ recipe bswt:equipment/smithed/bronze/halberd {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:block_interaction_range",
-					"id": "bswt:bronze_halberd",
+					"id": "hbrs:bronze_halberd",
 					"amount": 1,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:entity_interaction_range",
-					"id": "bswt:bronze_halberd",
+					"id": "hbrs:bronze_halberd",
 					"amount": 1,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:bronze_halberd",
+					"id": "hbrs:bronze_halberd",
 					"amount": -3.2,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:bronze_halberd",
+					"id": "hbrs:bronze_halberd",
 					"amount": 10,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -377,17 +371,11 @@ recipe bswt:equipment/smithed/bronze/halberd {
 					"italic": false
 				},
 				{
-					"text": "2-4→",
+					"text": "+1→",
 					"color": "green",
 					"italic": false
 				}
 			],
-			"minecraft:attack_range": {
-				"min_reach": 2,
-				"max_reach": 4,
-				"min_creative_reach": 2,
-				"max_creative_reach": 4
-			},
 			"minecraft:tool": {
 				"rules": [
 					{
@@ -402,7 +390,7 @@ recipe bswt:equipment/smithed/bronze/halberd {
 		}
 	}
 }
-recipe bswt:equipment/crafted/iron/greatsword {
+recipe hbrs:equipment/crafted/iron/greatsword {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -417,8 +405,8 @@ recipe bswt:equipment/crafted/iron/greatsword {
 	"result": {
 		"id": "minecraft:iron_sword",
 		"components": {
-            "minecraft:max_damage": TIERS[2]["durability"],
-			"minecraft:item_model": "bswt_texture:iron_greatsword",
+            "minecraft:max_damage": TIERS["iron"]["durability"],
+			"minecraft:item_model": "hbrs:iron_greatsword",
 			"minecraft:item_name": {
 				"text": "Iron Greatsword",
 				"color": "white",
@@ -426,14 +414,14 @@ recipe bswt:equipment/crafted/iron/greatsword {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:iron_greatsword",
+					"id": "hbrs:iron_greatsword",
 					"amount": -2.6,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:iron_greatsword",
+					"id": "hbrs:iron_greatsword",
 					"amount": 5,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -474,7 +462,7 @@ recipe bswt:equipment/crafted/iron/greatsword {
 		}
 	}
 }
-recipe bswt:equipment/smithed/bronze/greatsword {
+recipe hbrs:equipment/smithed/bronze/greatsword {
     "type": "minecraft:smithing_transform",
     "addition": "minecraft:horse_spawn_egg",
     "base": "minecraft:iron_sword",
@@ -482,8 +470,8 @@ recipe bswt:equipment/smithed/bronze/greatsword {
 	"result": {
 		"id": "minecraft:stone_sword",
 		"components": {
-			"minecraft:max_damage": TIERS[4]["durability"],
-			"minecraft:item_model": "bswt_texture:bronze_greatsword",
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
+			"minecraft:item_model": "hbrs:bronze_greatsword",
 			"minecraft:item_name": {
 				"text": "Bronze Greatsword",
 				"color": "aqua"
@@ -491,14 +479,14 @@ recipe bswt:equipment/smithed/bronze/greatsword {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:bronze_greatsword",
+					"id": "hbrs:bronze_greatsword",
 					"amount": -2.6,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:bronze_greatsword",
+					"id": "hbrs:bronze_greatsword",
 					"amount": 7,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -535,7 +523,7 @@ recipe bswt:equipment/smithed/bronze/greatsword {
 		}
 	}
 }
-recipe bswt:equipment/crafted/golden/rapier {
+recipe hbrs:equipment/crafted/golden/rapier {
 	"type": "minecraft:crafting_shaped",
 	"category": "equipment",
 	"key": {
@@ -552,9 +540,9 @@ recipe bswt:equipment/crafted/golden/rapier {
 		"components": {
 			"minecraft:max_stack_size": 1,
 			"minecraft:damage": 0,
-			"minecraft:max_damage": TIERS[3]["durability"],
+			"minecraft:max_damage": TIERS["golden"]["durability"],
 			"!minecraft:entity_data": {},
-			"minecraft:item_model": "bswt_texture:golden_rapier",
+			"minecraft:item_model": "hbrs:golden_rapier",
 			"minecraft:item_name": {
 				"text": "Golden Rapier",
 				"color": "white"
@@ -563,14 +551,14 @@ recipe bswt:equipment/crafted/golden/rapier {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:golden_rapier",
+					"id": "hbrs:golden_rapier",
 					"amount": -1.4,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:golden_rapier",
+					"id": "hbrs:golden_rapier",
 					"amount": 3,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -609,7 +597,7 @@ recipe bswt:equipment/crafted/golden/rapier {
 		}
 	}
 }
-recipe bswt:equipment/smithed/rose_gold/rapier {
+recipe hbrs:equipment/smithed/rose_gold/rapier {
 	"type": "minecraft:smithing_transform",
 	"addition": "minecraft:axolotl_spawn_egg",
 	"base": "minecraft:ocelot_spawn_egg",
@@ -617,28 +605,28 @@ recipe bswt:equipment/smithed/rose_gold/rapier {
 	"result": {
 		"id": "minecraft:diamond_sword",
 		"components": {
-			"minecraft:max_damage": TIERS[2]["durability"],
-			"minecraft:item_model": "bswt_texture:rose_gold_rapier",
+			"minecraft:max_damage": TIERS["iron"]["durability"],
+			"minecraft:item_model": "hbrs:rose_gold_rapier",
 			"minecraft:item_name": {
 				"text": "Rose Gold Rapier",
 				"color": "aqua"
 			},
 			"minecraft:custom_data": {
-				"bswt.rose_gold": true
+				"hbrs.rose_gold": true
 			},
 			"minecraft:minimum_attack_charge": 1,
-			"minecraft:damage_type": "bswt:rose_gold",
+			"minecraft:damage_type": "hbrs:rose_gold",
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:rose_gold_rapier",
+					"id": "hbrs:rose_gold_rapier",
 					"amount": -1.4,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:rose_gold_rapier",
+					"id": "hbrs:rose_gold_rapier",
 					"amount": 3,
 					"operation": "add_value",
 					"slot": "mainhand"
@@ -682,7 +670,7 @@ recipe bswt:equipment/smithed/rose_gold/rapier {
 		}
 	}
 }
-recipe bswt:equipment/crafted/bronze/rapier {
+recipe hbrs:equipment/crafted/bronze/rapier {
     "type": "minecraft:smithing_transform",
     "addition": "minecraft:horse_spawn_egg",
     "base": "minecraft:ocelot_spawn_egg",
@@ -690,8 +678,8 @@ recipe bswt:equipment/crafted/bronze/rapier {
 	"result": {
 		"id": "minecraft:stone_sword",
 		"components": {
-			"minecraft:max_damage": TIERS[4]["durability"],
-			"minecraft:item_model": "bswt_texture:bronze_rapier",
+			"minecraft:max_damage": TIERS["diamond"]["durability"],
+			"minecraft:item_model": "hbrs:bronze_rapier",
 			"minecraft:item_name": {
 				"text": "Bronze Rapier",
 				"color": "white"
@@ -700,14 +688,14 @@ recipe bswt:equipment/crafted/bronze/rapier {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:attack_speed",
-					"id": "bswt:bronze_rapier",
+					"id": "hbrs:bronze_rapier",
 					"amount": -1.4,
 					"operation": "add_value",
 					"slot": "mainhand"
 				},
 				{
 					"type": "minecraft:attack_damage",
-					"id": "bswt:bronze_rapier",
+					"id": "hbrs:bronze_rapier",
 					"amount": 5,
 					"operation": "add_value",
 					"slot": "mainhand"

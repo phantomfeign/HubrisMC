@@ -1,18 +1,18 @@
 {
   "replace":true,
   "values": [
-    "bswt:wandering_trader/bamboo",
-    "bswt:wandering_trader/budding_amethyst",
-    "bswt:wandering_trader/nautlilus_shell",
-    "bswt:wandering_trader/nether_wart",
-    "bswt:wandering_trader/cacao_kit",
-    "bswt:wandering_trader/bundle_exotic_saplings",
-    "bswt:wandering_trader/sulfur_spikes",
-    "bswt:wandering_trader/axolotl_bucket",
-    "bswt:wandering_trader/sulfur_cube_bucket",
-    "bswt:wandering_trader/sniffer_egg",
-    "bswt:wandering_trader/sweet_berries",
-    "bswt:wandering_trader/glow_berries",
-    "bswt:wandering_trader/sugar_cane"
+    "hbrs:wandering_trader/bamboo",
+    "hbrs:wandering_trader/budding_amethyst",
+    "hbrs:wandering_trader/nautlilus_shell",
+    "hbrs:wandering_trader/nether_wart",
+    "hbrs:wandering_trader/cacao_kit",
+    "hbrs:wandering_trader/bundle_exotic_saplings",
+    "hbrs:wandering_trader/sulfur_spikes",
+    "hbrs:wandering_trader/axolotl_bucket",
+    "hbrs:wandering_trader/sulfur_cube_bucket",
+    "hbrs:wandering_trader/sniffer_egg",
+    "hbrs:wandering_trader/sweet_berries",
+    "hbrs:wandering_trader/glow_berries",
+    "hbrs:wandering_trader/sugar_cane"
   ]
 }

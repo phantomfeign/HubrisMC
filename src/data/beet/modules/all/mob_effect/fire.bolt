@@ -1,4 +1,4 @@
-predicate bswt:mob_effect/is_on_fire {
+predicate hbrs:mob_effect/is_on_fire {
   "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
@@ -7,34 +7,34 @@ predicate bswt:mob_effect/is_on_fire {
     }
   }
 }
-function bswt:mob_effect/fire/apply_flat:
+function hbrs:mob_effect/fire/apply_flat:
     data modify entity @s Fire set value 0
-    if block ~ ~ ~ minecraft:water run return run function bswt:mob_effect/fire/end
-    scoreboard players set @s bswt.fireTimer 1
-    tag @s add bswt.OnFire
+    if block ~ ~ ~ minecraft:water run return run function hbrs:mob_effect/fire/end
+    scoreboard players set @s hbrs.fireTimer 1
+    tag @s add hbrs.OnFire
     data modify entity @s HasVisualFire set value 1b
     #frostbite
-    if score @s bswt.frostbiteTimer matches 1.. run function bswt:mob_effect/frostbite/remove
+    if score @s hbrs.frostbiteTimer matches 1.. run function hbrs:mob_effect/frostbite/remove
 
-function bswt:mob_effect/fire/apply:
+function hbrs:mob_effect/fire/apply:
     data modify entity @s Fire set value 0
-    if block ~ ~ ~ minecraft:water run return run function bswt:mob_effect/fire/end
-    as @s unless score @s bswt.fireTimer matches ..0 run scoreboard players add @s bswt.fireTimer 2
-    as @s unless score @s bswt.fireTimer matches 1.. run scoreboard players set @s bswt.fireTimer 8
-    tag @s add bswt.OnFire
+    if block ~ ~ ~ minecraft:water run return run function hbrs:mob_effect/fire/end
+    as @s unless score @s hbrs.fireTimer matches ..0 run scoreboard players add @s hbrs.fireTimer 2
+    as @s unless score @s hbrs.fireTimer matches 1.. run scoreboard players set @s hbrs.fireTimer 8
+    tag @s add hbrs.OnFire
     data modify entity @s HasVisualFire set value 1b
     #frostbite
-    if score @s bswt.frostbiteTimer matches 1.. run function bswt:mob_effect/frostbite/remove
+    if score @s hbrs.frostbiteTimer matches 1.. run function hbrs:mob_effect/frostbite/remove
 
-function bswt:mob_effect/fire/tick:
-    scoreboard players remove @s bswt.fireTimer 1
+function hbrs:mob_effect/fire/tick:
+    scoreboard players remove @s hbrs.fireTimer 1
     damage @s 1 minecraft:on_fire
-    if block ~ ~ ~ minecraft:water run function bswt:mob_effect/fire/remove
-    if score @s bswt.fireTimer matches ..0 run function bswt:mob_effect/fire/remove
+    if block ~ ~ ~ minecraft:water run function hbrs:mob_effect/fire/remove
+    if score @s hbrs.fireTimer matches ..0 run function hbrs:mob_effect/fire/remove
 
-function bswt:mob_effect/fire/remove:
+function hbrs:mob_effect/fire/remove:
     if block ~ ~ ~ minecraft:water run playsound block.fire.extinguish player @a ~ ~ ~ 3 1
-    scoreboard players set @s bswt.fireTimer 0
+    scoreboard players set @s hbrs.fireTimer 0
     data modify entity @s HasVisualFire set value 0b
-    tag @s remove bswt.OnFire
+    tag @s remove hbrs.OnFire
 

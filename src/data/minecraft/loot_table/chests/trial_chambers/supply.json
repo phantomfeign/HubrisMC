@@ -19,7 +19,7 @@
 						},
 						{
 							"function": "minecraft:exploration_map",
-							"destination": "bswt:appears_on_nether_explorer_maps",
+							"destination": "hbrs:appears_on_nether_explorer_maps",
 							"decoration": "minecraft:banner_black",
 							"zoom": 1,
 							"search_radius": 100,
@@ -141,7 +141,7 @@
 				},
 				{
 					"type": "minecraft:loot_table",
-					"value": "bswt:misc/fire_charge",
+					"value": "hbrs:misc/fire_charge",
 					"weight": 40
 				},
 				{

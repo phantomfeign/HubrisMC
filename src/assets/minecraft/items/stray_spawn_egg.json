@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "bswt_texture:item/arrow_cartridge"
+    "model": "hbrs:item/arrow_cartridge"
   }
 }

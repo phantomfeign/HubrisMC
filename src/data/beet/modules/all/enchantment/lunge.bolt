@@ -1,3 +1,3 @@
-function bswt:enchantment/lunge/use:
-    scoreboard players set @s bswt.cd.Lunge 3
+function hbrs:enchantment/lunge/use:
+    scoreboard players set @s hbrs.cd.Lunge 3
     tag @s remove canLunge

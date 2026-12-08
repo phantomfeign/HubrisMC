@@ -1,0 +1,33 @@
+entity_type_tag main:horse_riding/mounts {
+    "values": [
+        "minecraft:horse",
+        "minecraft:donkey",
+        "minecraft:mule",
+        "minecraft:zombie_horse",
+        "minecraft:skeleton_horse"
+    ]
+}
+
+function main:horse_riding/is_riding:
+    on vehicle if entity @s[type=#main:horse_riding/mounts] run return 1
+    return 0
+
+function main:horse_riding/duck:
+    tag @s add hbrs.horseDuck
+    attribute @s minecraft:scale modifier add hbrs:horse_duck -0.6 add_value
+
+function main:horse_riding/unduck:
+    tag @s remove hbrs.horseDuck
+    attribute @s minecraft:scale modifier remove hbrs:horse_duck
+
+function main:horse_riding/check_overhead:
+    positioned ~ ~1.6 ~ unless block ~ ~ ~ #hbrs:nonsolid run return 1
+    positioned ~ ~1.6 ~ rotated ~ 0 unless block ^ ^ ^1 #hbrs:nonsolid run return 1
+    positioned ~ ~1.6 ~ rotated ~ 0 unless block ^ ^ ^2 #hbrs:nonsolid run return 1
+    return 0
+
+function main:horse_riding/tick:
+    as @s[tag=hbrs.horseDuck] unless function main:horse_riding/is_riding run function main:horse_riding/unduck
+    if function main:horse_riding/is_riding:
+        if entity @s[tag=!hbrs.horseDuck] if function main:horse_riding/check_overhead run function main:horse_riding/duck
+        if entity @s[tag=hbrs.horseDuck] unless function main:horse_riding/check_overhead run function main:horse_riding/unduck

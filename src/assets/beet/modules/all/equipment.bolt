@@ -39,28 +39,28 @@ for crossbow in [
         "_arrow",
         "_firework"
     ]:
-        ctx.assets[f"bswt_texture:item/{crossbow}{state}"] = Model({
+        ctx.assets[f"hbrs:item/{crossbow}{state}"] = Model({
             "parent": "minecraft:item/crossbow",
             "textures": {
-                "layer0": f"bswt_texture:item/{crossbow}{state}"
+                "layer0": f"hbrs:item/{crossbow}{state}"
             }
         })
 
-    ctx.assets.extra[f"assets/bswt_texture/items/{crossbow}.json"] = JsonFile({
+    ctx.assets.extra[f"assets/hbrs/items/{crossbow}.json"] = JsonFile({
         "model": {
             "type": "minecraft:select",
             "cases": [
                 {
                     "model": {
                         "type": "minecraft:model",
-                        "model": f"bswt_texture:item/{crossbow}_arrow"
+                        "model": f"hbrs:item/{crossbow}_arrow"
                     },
                     "when": "arrow"
                 },
                 {
                     "model": {
                         "type": "minecraft:model",
-                        "model": f"bswt_texture:item/{crossbow}_firework"
+                        "model": f"hbrs:item/{crossbow}_firework"
                     },
                     "when": "rocket"
                 }
@@ -69,7 +69,7 @@ for crossbow in [
                 "type": "minecraft:condition",
                 "on_false": {
                     "type": "minecraft:model",
-                    "model": f"bswt_texture:item/{crossbow}_standby"
+                    "model": f"hbrs:item/{crossbow}_standby"
                 },
                 "on_true": {
                     "type": "minecraft:range_dispatch",
@@ -77,21 +77,21 @@ for crossbow in [
                         {
                             "model": {
                                 "type": "minecraft:model",
-                                "model": f"bswt_texture:item/{crossbow}_pulling_1"
+                                "model": f"hbrs:item/{crossbow}_pulling_1"
                             },
                             "threshold": 0.58
                         },
                         {
                             "model": {
                                 "type": "minecraft:model",
-                                "model": f"bswt_texture:item/{crossbow}_pulling_2"
+                                "model": f"hbrs:item/{crossbow}_pulling_2"
                             },
                             "threshold": 1
                         }
                     ],
                     "fallback": {
                         "type": "minecraft:model",
-                        "model": f"bswt_texture:item/{crossbow}_pulling_0"
+                        "model": f"hbrs:item/{crossbow}_pulling_0"
                     },
                     "property": "minecraft:crossbow/pull"
                 },

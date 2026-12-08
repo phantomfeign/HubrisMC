@@ -1,4 +1,4 @@
-recipe bswt:smelting/gold_nugget {
+recipe hbrs:smelting/gold_nugget {
   "type": "minecraft:smelting",
   "group": "gold_nugget",
   "ingredient": "minecraft:raw_gold",
@@ -7,7 +7,7 @@ recipe bswt:smelting/gold_nugget {
   },
   "cookingtime": 150
 }
-recipe bswt:smelting/iron_nugget {
+recipe hbrs:smelting/iron_nugget {
   "type": "minecraft:smelting",
   "group": "iron_nugget",
   "ingredient": "minecraft:raw_iron",
@@ -17,7 +17,7 @@ recipe bswt:smelting/iron_nugget {
   },
   "cookingtime": 150
 }
-recipe bswt:blasting/diamond {
+recipe hbrs:blasting/diamond {
 	"type": "minecraft:blasting",
 	"experience": 0,
 	"group": "coal",

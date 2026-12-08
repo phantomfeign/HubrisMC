@@ -1,4 +1,4 @@
-advancement bswt:mob_effect/petrified/clear {
+advancement hbrs:mob_effect/petrified/clear {
   "parent": "temp:root",
   "criteria": {
     "requirement": {
@@ -7,7 +7,7 @@ advancement bswt:mob_effect/petrified/clear {
         "player": {
           "minecraft:entity_tags": {
             "all_of": [
-              "bswt.Petrified"
+              "hbrs.Petrified"
             ]
           }
         },
@@ -20,31 +20,31 @@ advancement bswt:mob_effect/petrified/clear {
     }
   },
   "rewards": {
-    "function": "bswt:mob_effect/petrified/clear"
+    "function": "hbrs:mob_effect/petrified/clear"
   }
 }
-function bswt:mob_effect/petrified/clear:
-    advancement revoke @s only bswt:mob_effect/petrified/clear
+function hbrs:mob_effect/petrified/clear:
+    advancement revoke @s only hbrs:mob_effect/petrified/clear
     
-    attribute @s minecraft:attack_damage modifier remove bswt.petrified
-    attribute @s minecraft:movement_speed modifier remove bswt.petrified
-    attribute @s minecraft:jump_strength modifier remove bswt.petrified
-    attribute @s minecraft:knockback_resistance modifier remove bswt.petrified
+    attribute @s minecraft:attack_damage modifier remove hbrs.petrified
+    attribute @s minecraft:movement_speed modifier remove hbrs.petrified
+    attribute @s minecraft:jump_strength modifier remove hbrs.petrified
+    attribute @s minecraft:knockback_resistance modifier remove hbrs.petrified
 
-    scoreboard players set @s bswt.petrifiedTimer 0
-    tag @s remove bswt.Petrified
+    scoreboard players set @s hbrs.petrifiedTimer 0
+    tag @s remove hbrs.Petrified
 
-function bswt:mob_effect/petrified/apply:
-    #function bswt:mob_effect/petrified/apply {duration:60}
-    $scoreboard players set @s bswt.petrifiedTimer $(duration)
+function hbrs:mob_effect/petrified/apply:
+    #function hbrs:mob_effect/petrified/apply {duration:60}
+    $scoreboard players set @s hbrs.petrifiedTimer $(duration)
 
-    attribute @s minecraft:attack_damage modifier add bswt.petrified -100 add_value
-    attribute @s minecraft:movement_speed modifier add bswt.petrified -100 add_value
-    attribute @s minecraft:jump_strength modifier add bswt.petrified -1 add_value
-    attribute @s minecraft:knockback_resistance modifier add bswt.petrified 1 add_value
-    tag @s add bswt.Petrified
+    attribute @s minecraft:attack_damage modifier add hbrs.petrified -100 add_value
+    attribute @s minecraft:movement_speed modifier add hbrs.petrified -100 add_value
+    attribute @s minecraft:jump_strength modifier add hbrs.petrified -1 add_value
+    attribute @s minecraft:knockback_resistance modifier add hbrs.petrified 1 add_value
+    tag @s add hbrs.Petrified
 
-function bswt:mob_effect/petrified/tick:
-    scoreboard players remove @s bswt.petrifiedTimer 1
-    if score @s bswt.petrifiedTimer matches ..0 run function bswt:mob_effect/petrified/clear
+function hbrs:mob_effect/petrified/tick:
+    scoreboard players remove @s hbrs.petrifiedTimer 1
+    if score @s hbrs.petrifiedTimer matches ..0 run function hbrs:mob_effect/petrified/clear
 

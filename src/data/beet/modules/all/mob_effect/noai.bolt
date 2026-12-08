@@ -1,12 +1,12 @@
-function bswt:mob_effect/noai/tick:
-    scoreboard players remove @s bswt.noAITimer 1
-    if score @s bswt.noAITimer matches ..0:
+function hbrs:mob_effect/noai/tick:
+    scoreboard players remove @s hbrs.noAITimer 1
+    if score @s hbrs.noAITimer matches ..0:
         data merge entity @s {NoAI:0b}
-        scoreboard players set @s bswt.noAITimer 0
-        tag @s remove bswt.noAI
+        scoreboard players set @s hbrs.noAITimer 0
+        tag @s remove hbrs.noAI
 
-function bswt:mob_effect/noai/apply:
-    #function bswt:mob_effect/noai/apply {duration:1}
+function hbrs:mob_effect/noai/apply:
+    #function hbrs:mob_effect/noai/apply {duration:1}
     data merge entity @s {NoAI:1b}
-    $scoreboard players set @s bswt.noAITimer $(duration)
-    tag @s add bswt.noAI
+    $scoreboard players set @s hbrs.noAITimer $(duration)
+    tag @s add hbrs.noAI

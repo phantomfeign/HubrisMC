@@ -1,15 +1,15 @@
 
-enchantment bswt:viper {
+enchantment hbrs:viper {
 	"anvil_cost": 0,
 	"description": {
-		"translate": "enchantment.bswt.viper"
+		"translate": "enchantment.hbrs.viper"
 	},
 	"effects": {
 		"minecraft:projectile_spawned": [
 			{
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/viper/start"
+					"function": "hbrs:enchantment/viper/start"
 				}
 			}
 		],
@@ -21,7 +21,7 @@ enchantment bswt:viper {
 					"predicate": {
 						"minecraft:entity_tags": {
 							"all_of": [
-								"bswt.viperOrigin"
+								"hbrs.viperOrigin"
 							]
 						},
 						"minecraft:flags": {
@@ -53,7 +53,7 @@ enchantment bswt:viper {
 						},
 						{
 							"type": "minecraft:run_function",
-							"function": "bswt:enchantment/viper/cleanup"
+							"function": "hbrs:enchantment/viper/cleanup"
 						}
 					]
 				}
@@ -66,7 +66,7 @@ enchantment bswt:viper {
 						"predicate": {
 							"minecraft:entity_tags": {
 								"all_of": [
-									"bswt.viperOrigin"
+									"hbrs.viperOrigin"
 								]
 							}
 						}
@@ -118,7 +118,7 @@ enchantment bswt:viper {
 						},
 						{
 							"type": "minecraft:run_function",
-							"function": "bswt:enchantment/viper/cleanup"
+							"function": "hbrs:enchantment/viper/cleanup"
 						}
 					]
 				}
@@ -128,14 +128,14 @@ enchantment bswt:viper {
 					"condition": "minecraft:entity_scores",
 					"entity": "this",
 					"scores": {
-						"bswt.viperTimer": {
+						"hbrs.viperTimer": {
 							"min": 0
 						}
 					}
 				},
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "bswt:enchantment/viper/tick"
+					"function": "hbrs:enchantment/viper/tick"
 				}
 			}
 		]
@@ -153,50 +153,50 @@ enchantment bswt:viper {
 		"hand"
 	],
 	"supported_items": "minecraft:trident",
-	"exclusive_set": "#bswt:exclusive_set/riptide",
+	"exclusive_set": "#hbrs:exclusive_set/riptide",
 	"weight": 1
 }
-predicate bswt:enchantment/viper/score {
+predicate hbrs:enchantment/viper/score {
     "condition": "minecraft:entity_scores",
     "entity": "this",
     "scores": {
-        "bswt.viperTimer": {
+        "hbrs.viperTimer": {
             "min": 1
         }
     }
 }
-function bswt:enchantment/viper/start:
-    tag @s add bswt.viperTrident
-    execute on origin run function bswt:enchantment/viper/origin
+function hbrs:enchantment/viper/start:
+    tag @s add hbrs.viperTrident
+    execute on origin run function hbrs:enchantment/viper/origin
 
-function bswt:enchantment/viper/tick:
-    scoreboard players remove @s bswt.viperTimer 1
-    tag @s add bswt.viperImmune
-    execute as @e[type=!#bswt:nonliving_entity,tag=!bswt.viperImmune,distance=..2] run damage @s 6 minecraft:magic
-    tag @s remove bswt.viperImmune
+function hbrs:enchantment/viper/tick:
+    scoreboard players remove @s hbrs.viperTimer 1
+    tag @s add hbrs.viperImmune
+    execute as @e[type=!#hbrs:nonliving_entity,tag=!hbrs.viperImmune,distance=..2] run damage @s 6 minecraft:magic
+    tag @s remove hbrs.viperImmune
     particle minecraft:tinted_leaves{color:[0.604, 0.702, 0.259, 1.0]} ~ ~ ~ 1 1 1 0 3
     particle minecraft:instant_effect{color:[0.5, 0.6, 0.2]} ~ ~ ~ 0 0 0 0 0
     playsound block.azalea_leaves.break player @a ~ ~ ~ 4 1
 
-function bswt:enchantment/viper/cleanup:
-    tag @s remove bswt.viperOrigin
-    scoreboard players set @s bswt.viperTimer 10
+function hbrs:enchantment/viper/cleanup:
+    tag @s remove hbrs.viperOrigin
+    scoreboard players set @s hbrs.viperTimer 10
     playsound item.trident.riptide_1 player @s ~ ~ ~ 1 1.5
     playsound item.spear.lunge_1 player @s ~ ~ ~ 1 1
     effect give @s minecraft:poison 2 0
 
-function bswt:enchantment/viper/origin:
-    tag @s add bswt.viperOrigin
-    execute if entity @s[gamemode=creative] run return run kill @e[limit=1,sort=nearest,type=minecraft:trident,tag=bswt.viperTrident]
-    execute unless items entity @s weapon.mainhand * run return run function bswt:enchantment/viper/replace_hand {slot:weapon.mainhand}
-    execute unless items entity @s weapon.offhand * run return run function bswt:enchantment/viper/replace_hand {slot:weapon.offhand}
+function hbrs:enchantment/viper/origin:
+    tag @s add hbrs.viperOrigin
+    execute if entity @s[gamemode=creative] run return run kill @e[limit=1,sort=nearest,type=minecraft:trident,tag=hbrs.viperTrident]
+    execute unless items entity @s weapon.mainhand * run return run function hbrs:enchantment/viper/replace_hand {slot:weapon.mainhand}
+    execute unless items entity @s weapon.offhand * run return run function hbrs:enchantment/viper/replace_hand {slot:weapon.offhand}
     for i in range (8):
         SLOT=f"hotbar.{i}"
-        execute unless items entity @s SLOT * run return run function bswt:enchantment/viper/replace_hand {slot:SLOT}
+        execute unless items entity @s SLOT * run return run function hbrs:enchantment/viper/replace_hand {slot:SLOT}
     for i in range (26):
         SLOT=f"inventory.{i}"
-        execute unless items entity @s SLOT * run return run function bswt:enchantment/viper/replace_hand {slot:SLOT}
+        execute unless items entity @s SLOT * run return run function hbrs:enchantment/viper/replace_hand {slot:SLOT}
 
-function bswt:enchantment/viper/replace_hand:
-    $item replace entity @s $(slot) from entity @e[limit=1,sort=nearest,type=minecraft:trident,tag=bswt.viperTrident] contents
-    kill @e[limit=1,sort=nearest,type=minecraft:trident,tag=bswt.viperTrident]
+function hbrs:enchantment/viper/replace_hand:
+    $item replace entity @s $(slot) from entity @e[limit=1,sort=nearest,type=minecraft:trident,tag=hbrs.viperTrident] contents
+    kill @e[limit=1,sort=nearest,type=minecraft:trident,tag=hbrs.viperTrident]

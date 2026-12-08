@@ -1,6 +1,6 @@
-enchantment bswt:giant_slayer {
+enchantment hbrs:giant_slayer {
   "description": {
-    "translate": "enchantment.bswt.giant_slayer",
+    "translate": "enchantment.hbrs.giant_slayer",
     "fallback": "Giant Slayer"
   },
   "effects": {
@@ -10,7 +10,7 @@ enchantment bswt:giant_slayer {
         "affected": "victim",
         "effect": {
           "type": "minecraft:run_function",
-          "function": "bswt:enchantmentgiant_slayer/hit"
+          "function": "hbrs:enchantmentgiant_slayer/hit"
         }
       }
     ]
@@ -32,13 +32,13 @@ enchantment bswt:giant_slayer {
   "exclusive_set": "#minecraft:exclusive_set/damage",
   "weight": 10
 }
-function bswt:enchantment/giant_slayer/hit:
-    store result score @s bswt.healthDummy run attribute @s minecraft:max_health get 100
+function hbrs:enchantment/giant_slayer/hit:
+    store result score @s hbrs.healthDummy run attribute @s minecraft:max_health get 100
 
-    scoreboard players operation @s bswt.healthDummy *= #2 bswt.Math
-    scoreboard players operation @s bswt.healthDummy /= #100 bswt.Math
+    scoreboard players operation @s hbrs.healthDummy *= #2 hbrs.Math
+    scoreboard players operation @s hbrs.healthDummy /= #100 hbrs.Math
 
-    store result storage bswt.giant_slayer damage float 0.01 run scoreboard players get @s bswt.healthDummy
+    store result storage hbrs.giant_slayer damage float 0.01 run scoreboard players get @s hbrs.healthDummy
 
-    with storage bswt.giant_slayer:
+    with storage hbrs.giant_slayer:
         $damage @s $(damage) magic
