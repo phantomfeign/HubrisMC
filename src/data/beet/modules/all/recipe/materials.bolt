@@ -1,4 +1,4 @@
-recipe hbrs:material/abyssal_star_to_shard {
+recipe hbrs:material/eidolic_star_to_shard {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
@@ -12,14 +12,14 @@ recipe hbrs:material/abyssal_star_to_shard {
       "!minecraft:entity_data": {},
       "minecraft:enchantment_glint_override":true,
       "minecraft:item_name": {
-        "text": "Abyssal Shard",
+        "text": "Eidolic Shard",
         "color": "aqua"
       }
     },
     "count": 5
   }
 }
-recipe hbrs:material/abyssal_shards_to_star {
+recipe hbrs:material/eidolic_shards_to_star {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {

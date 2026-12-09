@@ -65,7 +65,7 @@ recipe hbrs:uniques/hellish_trident {
 				"hit_sound": "minecraft:item.spear.hit"
 			},
 			"minecraft:attack_range": {
-				"min_reach": 1,
+				"min_reach": 0,
 				"max_reach": 3.5,
 				"min_creative_reach": 1,
 				"max_creative_reach": 3.5
@@ -153,7 +153,7 @@ recipe hbrs:uniques/hadal_trident {
 				"hit_sound": "minecraft:item.spear.hit"
 			},
 			"minecraft:attack_range": {
-				"min_reach": 1,
+				"min_reach": 0,
 				"max_reach": 3.5,
 				"min_creative_reach": 1,
 				"max_creative_reach": 3.5
@@ -500,7 +500,7 @@ recipe hbrs:uniques/amethyst_scythe {
 			],
 			"minecraft:max_damage": TIERS["diamond"]["durability"],
 			"minecraft:attack_range": {
-				"min_reach": 1,
+				"min_reach": 0,
 				"max_reach": 4,
 				"min_creative_reach": 1,
 				"max_creative_reach": 4
@@ -602,7 +602,7 @@ recipe hbrs:uniques/refractor {
 					"italic": false
 				},
 				{
-					"text": "of raw abyssal energy.",
+					"text": "of raw eidolic energy.",
 					"color": "light_purple",
 					"italic": false
 				}

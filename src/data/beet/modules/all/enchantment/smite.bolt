@@ -1,0 +1,48 @@
+enchantment smite {
+	"anvil_cost": 0,
+	"description": {
+		"translate": "enchantment.minecraft.smite"
+	},
+	"effects": {
+		"minecraft:tick": [
+			{
+				"effect": {
+					"type": "minecraft:run_function",
+					"function": "hbrs:enchantments/smite/tick"
+				}
+			}
+		],
+		"minecraft:post_attack": [
+			{
+				"affected": "victim",
+				"enchanted": "attacker",
+				"effect": {
+					"type": "minecraft:apply_mob_effect",
+					"max_amplifier": 0,
+					"min_amplifier": 0,
+					"max_duration": 3,
+					"min_duration": 3,
+					"to_apply": "minecraft:weakness"
+				}
+			}
+		]
+	},
+	"exclusive_set": "#hbrs:exclusive_set/status",
+	"max_cost": {
+		"base": 0,
+		"per_level_above_first": 0
+	},
+	"max_level": 1,
+	"min_cost": {
+		"base": 0,
+		"per_level_above_first": 0
+	},
+	"slots": [
+		"mainhand"
+	],
+	"supported_items": "#minecraft:enchantable/melee_weapon",
+	"weight": 5
+}
+
+function hbrs:enchantments/smite/tick:
+    as @e[type=#minecraft:undead,distance=..1] run effect give @s weakness 1 0

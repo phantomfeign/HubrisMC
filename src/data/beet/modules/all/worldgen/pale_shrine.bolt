@@ -1,0 +1,50 @@
+structure hbrs:pale_shrine {
+  "type": "minecraft:jigsaw",
+  "biomes": "minecraft:pale_garden",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "hbrs:pale_shrine",
+  "size": 1,
+  "start_height": {
+    "absolute": 0
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false
+}
+
+structure_set hbrs:pale_shrine {
+  "structures": [
+    {
+      "structure": "hbrs:pale_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 50,
+    "separation": 20,
+    "salt": 6942069
+  }
+}
+
+template_pool hbrs:pale_shrine {
+  "name": "hbrs:pale_shrine",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "hbrs:pale_shrine",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}
+
+function hbrs:worldgen/pale_shrine/tick:
+    as @e[tag=BlessedBlade] run execute positioned as @s align xz run particle minecraft:enchant ~0.5 ~2.25 ~0.5 0.1 0 0.1 0 1
+    kill @e[type=minecraft:armor_stand,tag=BlessedBlade,nbt=!{HandItems:[{count:1}]}]
