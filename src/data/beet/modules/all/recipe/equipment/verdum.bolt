@@ -206,7 +206,7 @@ recipe hbrs:equipment/crafted/verdum/piercer {
 				"hit_sound": "minecraft:item.spear.hit"
 			},
 			"minecraft:attack_range": {
-				"min_reach": 1,
+				"min_reach": 0,
 				"max_reach": 3.5,
 				"min_creative_reach": 1,
 				"max_creative_reach": 3.5

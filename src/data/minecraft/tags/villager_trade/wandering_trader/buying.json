@@ -2,7 +2,7 @@
   "replace":true,
   "values": [
     "hbrs:wandering_trader/buy_ender_pearl",
-    "hbrs:wandering_trader/buy_abyssal_shard",
+    "hbrs:wandering_trader/buy_eidolic_shard",
     "hbrs:wandering_trader/buy_resin_brick",
     "hbrs:wandering_trader/buy_ominous_trial_key"
   ]

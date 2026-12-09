@@ -64,10 +64,10 @@ function ticking_functions:tick_2t/call:
     schedule function ticking_functions:tick_2t/call 2t replace
     function ticking_functions:tick_2t/universal
     as @a at @s run function ticking_functions:tick_2t/players
-        
+
 function ticking_functions:tick_2t/universal:
     function hbrs:enchantment/toxic_cloud/tick
-
+    function hbrs:worldgen/pale_shrine/tick    
 function ticking_functions:tick_2t/players:
     pass
 
