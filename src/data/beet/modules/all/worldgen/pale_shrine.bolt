@@ -1,50 +1,59 @@
-structure hbrs:pale_shrine {
-  "type": "minecraft:jigsaw",
-  "biomes": "minecraft:pale_garden",
-  "step": "surface_structures",
-  "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
-  "start_pool": "hbrs:pale_shrine",
-  "size": 1,
-  "start_height": {
-    "absolute": 0
-  },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
-  "max_distance_from_center": 80,
-  "use_expansion_hack": false
-}
+import beet:all/utils/worldgen as hbrsWG
 
-structure_set hbrs:pale_shrine {
-  "structures": [
-    {
-      "structure": "hbrs:pale_shrine",
-      "weight": 1
-    }
-  ],
-  "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 50,
-    "separation": 20,
-    "salt": 6942069
-  }
-}
+ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenStructure({
+    "type": "minecraft:jigsaw",
+    "biomes": "minecraft:pale_garden",
+    "step": "surface_structures",
+    "spawn_overrides": {},
+    "terrain_adaptation": "beard_thin",
+    "start_pool": "hbrs:pale_shrine",
+    "size": 1,
+    "start_height": {"absolute": 0},
+    "project_start_to_heightmap": "WORLD_SURFACE_WG",
+    "max_distance_from_center": 80,
+    "use_expansion_hack": False,
+})
 
-template_pool hbrs:pale_shrine {
-  "name": "hbrs:pale_shrine",
-  "fallback": "minecraft:empty",
-  "elements": [
-    {
-      "weight": 1,
-      "element": {
-        "element_type": "minecraft:single_pool_element",
-        "location": "hbrs:pale_shrine",
-        "projection": "rigid",
-        "processors": "minecraft:empty"
-      }
-    }
-  ]
-}
+ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenStructureSet({
+    "structures": [
+        {"structure": "hbrs:pale_shrine", "weight": 1}
+    ],
+    "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 50,
+        "separation": 20,
+        "salt": 6942069,
+    },
+})
+
+ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenTemplatePool({
+    "name": "hbrs:pale_shrine",
+    "fallback": "minecraft:empty",
+    "elements": [
+        {
+            "weight": 1,
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "hbrs:pale_shrine",
+                "projection": "rigid",
+                "processors": "minecraft:empty",
+            },
+        }
+    ],
+})
 
 function hbrs:worldgen/pale_shrine/tick:
-    as @e[tag=BlessedBlade] run execute positioned as @s align xz run particle minecraft:enchant ~0.5 ~2.25 ~0.5 0.1 0 0.1 0 1
-    kill @e[type=minecraft:armor_stand,tag=BlessedBlade,nbt=!{HandItems:[{count:1}]}]
+    particle minecraft:ash ~ ~ ~ 1 5 1 0 1
+    unless items entity @s weapon.mainhand minecraft:stone_pickaxe:
+      as @p run function hbrs:worldgen/pale_shrine/pickup
+      kill @s
+
+function hbrs:worldgen/pale_shrine/pickup:
+    particle minecraft:enchant ~ ~0.5 ~ 0 0 0 0 10
+    playsound minecraft:block.creaking_heart.break
+    playsound minecraft:entity.creaking.sway
+    playsound minecraft:entity.creaking.deactivate
+
+function hbrs:worldgen/pale_shrine/give:
+    #data merge entity @n[type=minecraft:armor_stand] {Marker:0b,NoGravity:1b,Silent:1b,Invisible:1b,ShowArms:1b,Pose:{RightArm:[10f,90f,-90f]}}
+    give @s minecraft:stone_pickaxe[!minecraft:tool,minecraft:item_name={text:"Pale Kris",color:"#ffb347",italic:false},minecraft:item_model="hbrs:pale_kris",minecraft:max_damage=600,minecraft:attribute_modifiers=[{type:"minecraft:attack_damage",id:"hbrs:pale_kris",amount:-2.4,operation:"add_value",slot:"mainhand"},{type:"minecraft:attack_speed",id:"hbrs:pale_kris",amount:-2.4,operation:"add_value",slot:"mainhand"}],minecraft:damage_type="minecraft:freeze",minecraft:tooltip_display={hidden_components:["minecraft:attribute_modifiers"]},minecraft:lore=[{text:"6🗡",color:"red",italic:false},{text:"1.6⌚",color:"yellow",italic:false}],minecraft:enchantments={"hbrs:exposure":1,"minecraft:smite":1}]
