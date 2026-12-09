@@ -6,7 +6,7 @@ append function_tag load {
 } 
 
 function load:load:
-    tellraw @a {"text":"Have a healthy dose of Hubris.","color":"#c6b3c8"}
+    tellraw @a {"text":"Have a healthy dose of Hubris!","color":"#c6b3c8"}
     tellraw @a {"text":"Lost? Check the Advancement Menu!","color":"#a990a9"}
     tellraw @a {"text":"Hubris for Java 26.2 by phantomfeign","color":"#87658a"}
     forceload add -1 -1 1 1

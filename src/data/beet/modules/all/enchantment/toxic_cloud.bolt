@@ -85,8 +85,8 @@ function hbrs:enchantment/toxic_cloud/tag_arrow:
     tag @s add hbrs.toxic_arrow
     on origin if items entity @s weapon.* *[minecraft:enchantments~[{enchantments:"minecraft:fire_aspect"}]] run tag @n[type=#minecraft:arrows,tag=hbrs.new_toxic_arrow] add hbrs.explosive_toxic_arrow
     tag @s remove hbrs.new_toxic_arrow
-    if entity @s[tag=hbrs.explosive_toxic_arrow] at @s run return run particle minecraft:flame
-    particle minecraft:noxious_gas
+    if entity @s[tag=hbrs.explosive_toxic_arrow] on origin positioned ^ ^ ^1 run return run particle minecraft:flame
+    on origin positioned ^ ^ ^1 run particle minecraft:noxious_gas
 
 function hbrs:enchantment/toxic_cloud/create_cloud:
     if entity @s[tag=hbrs.explosive_toxic_arrow] run function hbrs:enchantment/toxic_cloud/explode
