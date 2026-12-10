@@ -43,7 +43,8 @@ ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenTemplatePool({
 })
 
 function hbrs:worldgen/pale_shrine/tick:
-    particle minecraft:ash ~ ~ ~ 1 5 1 0 1
+    particle minecraft:ash ~ ~ ~ 2 5 2 0 10
+    particle minecraft:dripping_lava ~ ~ ~ 2 5 2 0 1
     unless items entity @s weapon.mainhand minecraft:stone_pickaxe:
       as @p run function hbrs:worldgen/pale_shrine/pickup
       kill @s

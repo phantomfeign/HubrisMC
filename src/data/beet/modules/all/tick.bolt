@@ -67,7 +67,7 @@ function ticking_functions:tick_2t/call:
 
 function ticking_functions:tick_2t/universal:
     function hbrs:enchantment/toxic_cloud/tick
-    as @e[type=minecraft:armor_stand,tag=hbrs.pale_shrine_holder] positioned ~ ~ ~ run function hbrs:worldgen/pale_shrine/tick
+    as @e[type=minecraft:armor_stand,tag=hbrs.pale_shrine_holder] at @s run function hbrs:worldgen/pale_shrine/tick
 
 function ticking_functions:tick_2t/players:
     pass

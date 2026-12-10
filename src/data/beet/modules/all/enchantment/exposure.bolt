@@ -1,4 +1,4 @@
-{
+enchantment hbrs:exposure {
   "description": {
     "translate": "enchantment.hbrs.exposure",
     "fallback": "Exposure"
