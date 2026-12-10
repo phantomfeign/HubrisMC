@@ -15,7 +15,7 @@ This project is still in beta. While most additions are fully fleshed out, it ha
 * **3 New Materials**: Bronze, Rose Gold, and Verdum.
 
 I don't want to write an essay about this project, and most people don't want to read it. If you're really curious, look through the files. :)
-With that said, here is a [spreadsheet](https://docs.google.com/spreadsheets/d/17MUg3FiVnB0Mte_Do59BJYvlgQeRxHqMXAnb5kieemQ/edit?usp=sharing) with a semi-wiki on the datapack.
+With that said, here is a [spreadsheet](https://docs.google.com/spreadsheets/d/17MUg3FiVnB0Mte_Do59BJYvlgQeRxHqMXAnb5kieemQ/edit?usp=sharing) with a partial wiki on the datapack.
 
 # Installation
 How to install:
@@ -28,8 +28,8 @@ This is because some item ids have been used for different purposes. I have also
 To re-generate a world **after** creating it, follow these steps. 
 _This will delete all your builds as well._
 1. LEAVE the world
-2. Go into your file explorer, then minecraft -> saves -> (your world's name) -> dimensions -> minecraft -> overworld
-3. Delete "entities", "poi", and "players"
+2. Go into your file explorer, then minecraft -> saves -> (your world's name) -> dimensions -> minecraft -> overworld (or whatever dimension you want to re-generate)
+3. Delete "entities", "poi", and "region"
 
 # Some Tips
 * Take your time. If you hop into a cave with little food or armor, _you will die_. 
