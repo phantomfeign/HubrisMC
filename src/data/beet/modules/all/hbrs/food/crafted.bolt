@@ -1,0 +1,50 @@
+from beet:all/utils/food import build_lore, format_effects
+
+# —————————————— crafted recipe definitions
+RECIPES = [
+    {
+        "id": "gnocchi",
+        "name": "Gnocchi",
+        "ingredients": [
+            "#minecraft:eggs",
+            "minecraft:baked_potato",
+            "minecraft:baked_potato",
+            "minecraft:bowl",
+        ],
+        "count": 2,
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "heal_hearts": 4},
+        ],
+    },
+]
+
+# —————————————— generated crafting recipes
+for recipe in RECIPES:
+    recipe_id = recipe["id"]
+    recipe f"hbrs:food/{recipe_id}" {
+        "type": "minecraft:crafting_shapeless",
+        "category": recipe.get("category", "misc"),
+        "ingredients": recipe["ingredients"],
+        "result": {
+            "id": recipe.get("base_item", "minecraft:poisonous_potato"),
+            "count": recipe.get("count", 1),
+            "components": {
+                "minecraft:item_name": {
+                    "text": recipe["name"],
+                    "italic": false,
+                },
+                "minecraft:item_model": recipe.get("model", f"hbrs:{recipe_id}"),
+                "minecraft:lore": build_lore(recipe),
+                "minecraft:consumable": {
+                    "consume_seconds": recipe.get("eat_time", 1.5),
+                    "on_consume_effects": [
+                        {
+                            "type": "apply_effects",
+                            "effects": format_effects(recipe.get("effects", [])),
+                        }
+                    ],
+                },
+            },
+        },
+    }

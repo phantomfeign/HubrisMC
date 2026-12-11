@@ -111,6 +111,7 @@ function ticking_functions:tick_1s/call:
     as @a at @s run function ticking_functions:tick_1s/players
         
 function ticking_functions:tick_1s/universal:
+    function main:cauldron_cooking/tick
     as @e[type=minecraft:skeleton,tag=hbrs.dpsDummy] if score @s hbrs.combatTicks matches 1.. run function utility:dummy/report_dps
     as @e[type=#hbrs:living_entity,tag=hbrs.lacerated] run function hbrs:enchantment/laceration/tick
     as @e[type=#minecraft:impact_projectiles,tag=hbrs.timed_projectile] run function utility:projectile_tick

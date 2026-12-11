@@ -16,6 +16,7 @@ function load:load:
 
 function load:scoreboard:
     function main:weapons/spear/load
+    function main:cauldron_cooking/load
     function hbrs:grappler/load
     scoreboard objectives add hbrs.maxHealth dummy
     scoreboard players add @a hbrs.maxHealth 0

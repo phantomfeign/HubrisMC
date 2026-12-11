@@ -1,0 +1,64 @@
+from beet:all/utils/food import build_lore, format_effects
+
+# —————————————— food loot table definitions
+FOODS = [
+    {
+        "id": "apple",
+        "item": "minecraft:apple",
+        "eat_time": 0.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 0, "heal_hearts": 1},
+        ],
+    },
+]
+
+# —————————————— generated loot tables
+for food in FOODS:
+    food_id = food["id"]
+    components = {
+        "minecraft:lore": build_lore(food),
+        "minecraft:consumable": {
+            "consume_seconds": food.get("eat_time", 1.5),
+            "on_consume_effects": [
+                {
+                    "type": "apply_effects",
+                    "effects": format_effects(food.get("effects", [])),
+                }
+            ],
+        },
+    }
+
+    if "name" in food:
+        components["minecraft:item_name"] = {
+            "text": food["name"],
+            "italic": false,
+        }
+    if "model" in food:
+        components["minecraft:item_model"] = food["model"]
+
+    loot_table f"hbrs:food/{food_id}" {
+        "type": "minecraft:block",
+        "functions": [
+            {"function": "minecraft:explosion_decay"},
+        ],
+        "pools": [
+            {
+                "rolls": 1,
+                "conditions": [],
+                "entries": [
+                    {
+                        "type": "minecraft:item",
+                        "name": food.get("item", f"minecraft:{food_id}"),
+                        "conditions": [],
+                        "functions": [
+                            {
+                                "function": "minecraft:set_components",
+                                "components": components,
+                            }
+                        ],
+                    }
+                ],
+            }
+        ],
+        "random_sequence": f"hbrs:loot_table/food/{food_id}",
+    }
