@@ -1,6 +1,6 @@
-from beet:all/utils/food import build_lore, format_effects
+from beet:all/utils/food import build_food_result
 
-# —————————————— crafted recipe definitions
+# —————————————— recipe definitions
 RECIPES = [
     {
         "id": "gnocchi",
@@ -9,42 +9,113 @@ RECIPES = [
             "#minecraft:eggs",
             "minecraft:baked_potato",
             "minecraft:baked_potato",
-            "minecraft:bowl",
+            "minecraft:bowl"
         ],
         "count": 2,
         "eat_time": 1.5,
         "effects": [
-            {"id": "minecraft:regeneration", "amplifier": 1, "heal_hearts": 4},
-        ],
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 4}
+        ]
     },
+    {
+        "id": "egg_toast",
+        "name": "Egg Toast",
+        "model": "hbrs:egg_toast",
+        "pattern": [
+            "EEE",
+            "BBB"
+        ],
+        "key": {
+            "B": "minecraft:bread",
+            "E": "#minecraft:eggs"
+        },
+        "count": 2,
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 4},
+            {"id": "minecraft:speed", "amplifier": 0, "duration": 150}
+        ]
+    },
+    {
+        "id": "golden_apple",
+        "base_item": "minecraft:golden_apple",
+        "pattern": [
+            "###",
+            "#X#",
+            "###"
+        ],
+        "key": {
+            "#": "minecraft:gold_ingot",
+            "X": "minecraft:apple"
+        },
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 2, "hearts_healed": 3},
+            {"id": "minecraft:absorption", "amplifier": 1, "duration": 300}
+        ]
+    },
+    {
+        "id": "enchanted_golden_apple",
+        "base_item": "minecraft:enchanted_golden_apple",
+        "pattern": [
+            "#S#",
+            "DXD",
+            "#D#"
+        ],
+        "key": {
+            "#": "minecraft:gold_block",
+            "X": "minecraft:golden_apple",
+            "S": "minecraft:ghast_tear",
+            "D": "minecraft:diamond_block"
+        },
+        "eat_time": 4.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 2, "hearts_healed": 10},
+            {"id": "minecraft:absorption", "amplifier": 3, "duration": 300}
+        ]
+    },
+    {
+        "id": "golden_carrot",
+        "base_item": "minecraft:golden_carrot",
+        "pattern": [
+            "N#N",
+            "#X#",
+            "N#N"
+        ],
+        "key": {
+            "#": "minecraft:gold_ingot",
+            "X": "minecraft:carrot",
+            "N": "minecraft:gold_nugget"
+        },
+        "eat_time": 1.0,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 2, "hearts_healed": 3},
+            {"id": "minecraft:night_vision", "amplifier": 0, "duration": 300}
+        ]
+    }
 ]
 
-# —————————————— generated crafting recipes
-for recipe in RECIPES:
-    recipe_id = recipe["id"]
-    recipe f"hbrs:food/{recipe_id}" {
-        "type": "minecraft:crafting_shapeless",
-        "category": recipe.get("category", "misc"),
-        "ingredients": recipe["ingredients"],
-        "result": {
-            "id": recipe.get("base_item", "minecraft:poisonous_potato"),
-            "count": recipe.get("count", 1),
-            "components": {
-                "minecraft:item_name": {
-                    "text": recipe["name"],
-                    "italic": false,
-                },
-                "minecraft:item_model": recipe.get("model", f"hbrs:{recipe_id}"),
-                "minecraft:lore": build_lore(recipe),
-                "minecraft:consumable": {
-                    "consume_seconds": recipe.get("eat_time", 1.5),
-                    "on_consume_effects": [
-                        {
-                            "type": "apply_effects",
-                            "effects": format_effects(recipe.get("effects", [])),
-                        }
-                    ],
-                },
-            },
-        },
-    }
+# —————————————— generated recipes
+for recipe_cfg in RECIPES:
+    recipe_id = recipe_cfg["id"]
+    recipe_path = f"hbrs:food/crafted/{recipe_id}"
+
+    result_obj = build_food_result(recipe_cfg)
+
+    if "pattern" in recipe_cfg:
+        recipe_data = {
+            "type": "minecraft:crafting_shaped",
+            "category": recipe_cfg.get("category", "misc"),
+            "pattern": recipe_cfg["pattern"],
+            "key": recipe_cfg["key"],
+            "result": result_obj
+        }
+    else:
+        recipe_data = {
+            "type": "minecraft:crafting_shapeless",
+            "category": recipe_cfg.get("category", "misc"),
+            "ingredients": recipe_cfg["ingredients"],
+            "result": result_obj
+        }
+
+    recipe recipe_path recipe_data

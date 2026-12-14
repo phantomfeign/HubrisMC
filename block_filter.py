@@ -36,7 +36,7 @@ NETHERITE_ITEMS = [
 
 FOOD_AND_BREWING = [
     "ender_eye", "glass_bottle", "suspicious_stew", "cake", "pumpkin_pie",
-    "mushroom_stew", "beetroot_soup", "bread", "golden_carrot", "golden_apple",
+    "mushroom_stew", "beetroot_soup", "baked_potato", "bread", "golden_carrot", "golden_apple",
     "cookie", "honey_bottle", "melon",
 ]
 

@@ -1,0 +1,130 @@
+from beet import LootTable
+import beet:all/utils/worldgen as hbrsWG
+
+def recipe_page(title, body):
+    return [
+        "",
+        {"bold": True, "text": f"{title}\n"},
+        body
+    ]
+
+def pool(entry_type, value, min_rolls, max_rolls):
+    entry = {"type": f"minecraft:{entry_type}"}
+    if entry_type == "loot_table":
+        entry["value"] = value
+    else:
+        entry["name"] = value
+    return {
+        "rolls": {"min": min_rolls, "max": max_rolls},
+        "entries": [entry]
+    }
+
+PAGES = [
+    [
+        "To the gods who watch my pot, and my beloved, brave daughter: some recipes I have collected over my long years.\n\n\n\n",
+        {"italic": True, "text": "May Thanatos take whoever reads this without bringing me a jug of wine."}
+    ],
+    recipe_page(
+        "Soup of the Woods",
+        "When the winter chill settles deep into your joints, take one potato from the cellar, two carrots from the mud, and three brown mushrooms from the shaded side of the oaks. Never pick the red ones, unless you wish to meet your grandfather early."
+    ),
+    "Boil them slow over low embers. Thick as river silt, it takes time to slurp down, yet it chases the ache from your bones better than the village physician's leeches.",
+    recipe_page(
+        "The Foreigner's Pork Broth",
+        "A traveler from across the eastern sea taught me this, though I tell my wife I invented it. Throw one cut of pork in the cauldron with two strips of dried sea-kelp, one brown mushroom, and two eggs."
+    ),
+    "Any bird's eggs will do, so long as they aren't rotten. Slurp it down while it still scalds your tongue. Piping hot, it warms the belly through and leaves your hands nimble enough to split oak kindling until dusk.",
+    recipe_page(
+        "Poacher's Pot",
+        "For celebrating a successful day of hunting. Toss one rabbit and one fowl into the bubbling water, along with two potatoes and two carrots to soak up the grease."
+    ),
+    "Heavy and stubborn, the meat makes your jaw work for its supper. Once it settles in your belly, it puts the spring of its ingredients right back into your knees.",
+    recipe_page(
+        "A Hearth Keeper's Favorite",
+        "Cold wind always sweeps hard across the flat meadows, so take one slab of beef, one potato, one carrot, and one onion from the cellar. Simmer them all together until the broth grows rich and dark."
+    ),
+    "Honest and hearty, this meal sticks to your ribs, gives strength to your arms, and keeps your hide tough as bronze against the gale."
+]
+
+POOLS = [
+    {
+        "rolls": 1,
+        "entries": [
+            {
+                "type": "minecraft:item",
+                "name": "minecraft:written_book",
+                "functions": [
+                    {
+                        "function": "minecraft:set_components",
+                        "components": {
+                            "minecraft:custom_name": "For the Hearth",
+                            "minecraft:written_book_content": {
+                                "title": "For the Hearth",
+                                "author": "Mavros",
+                                "generation": 0,
+                                "pages": PAGES
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+]
+
+EXTRA_POOLS = [
+    ("item", "minecraft:bowl", 3, 6),
+    ("loot_table", "hbrs:food/carrot", 1, 4),
+    ("loot_table", "hbrs:food/potato", 1, 4),
+    ("loot_table", "hbrs:food/brown_mushroom", 1, 4)
+]
+
+for entry_type, val, lo, hi in EXTRA_POOLS:
+    POOLS.append(pool(entry_type, val, lo, hi))
+
+ctx.data.loot_tables["hbrs:chests/oak_cabin_barrel"] = LootTable({
+    "type": "minecraft:chest",
+    "pools": POOLS
+})
+
+ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenStructure({
+    "type": "minecraft:jigsaw",
+    "biomes": "minecraft:pale_garden",
+    "step": "surface_structures",
+    "spawn_overrides": {},
+    "terrain_adaptation": "beard_thin",
+    "start_pool": "hbrs:pale_shrine",
+    "size": 1,
+    "start_height": {"absolute": 0},
+    "project_start_to_heightmap": "WORLD_SURFACE_WG",
+    "max_distance_from_center": 80,
+    "use_expansion_hack": False,
+})
+
+ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenStructureSet({
+    "structures": [
+        {"structure": "hbrs:pale_shrine", "weight": 1}
+    ],
+    "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 50,
+        "separation": 20,
+        "salt": 6942069,
+    },
+})
+
+ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenTemplatePool({
+    "name": "hbrs:pale_shrine",
+    "fallback": "minecraft:empty",
+    "elements": [
+        {
+            "weight": 1,
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "hbrs:pale_shrine",
+                "projection": "rigid",
+                "processors": "minecraft:empty",
+            },
+        }
+    ],
+})

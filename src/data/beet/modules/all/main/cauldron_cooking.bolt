@@ -3,28 +3,89 @@ from beet:all/utils/food import build_lore, format_effects
 # —————————————— recipe definitions
 RECIPES = [
     {
-        "id": "poisonous_potato",
+        "id": "mushroom_soup",
         "name": "Mushroom Soup",
         "model": "minecraft:mushroom_stew",
         "ingredients": {
-            "minecraft:baked_potato": 1,
-            "minecraft:carrot": 1,
-            "minecraft:brown_mushroom": 3,
+            "minecraft:potato": 1,
+            "minecraft:carrot": 2,
+            "minecraft:brown_mushroom": 3
+        },
+        "eat_time": 2,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 4}
+        ]
+    },
+    {
+        "id": "tonkotsu",
+        "name": "Ramen (Tonkotsu)",
+        "model": "minecraft:rabbit_stew",
+        "ingredients": {
+            "minecraft:brown_mushroom": 1,
+            "minecraft:dried_kelp": 2,
+            "#minecraft:eggs": 2,
+            "minecraft:porkchop": 1
+        },
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 0, "hearts_healed": 4.5},
+            {"id": "minecraft:haste", "amplifier": 0, "duration": 1200},
+        ]
+    },
+    {
+        "id": "gamey_stew",
+        "name": "Gamey Stew",
+        "model": "minecraft:rabbit_stew",
+        "ingredients": {
+            "minecraft:potato": 2,
+            "minecraft:carrot": 2,
+            "minecraft:rabbit": 1,
+            "minecraft:chicken": 1
         },
         "eat_time": 2.5,
         "effects": [
-            {"id": "minecraft:regeneration", "amplifier": 1, "heal_hearts": 4},
-        ],
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 4},
+            {"id": "minecraft:speed", "amplifier": 0, "duration": 600},
+            {"id": "minecraft:jump_boost", "amplifier": 0, "duration": 600}
+        ]
     },
+    {
+        "id": "goulash",
+        "name": "Goulash",
+        "model": "minecraft:rabbit_stew",
+        "ingredients": {
+            "minecraft:beetroot": 1,
+            "minecraft:potato": 1,
+            "minecraft:carrot": 1,
+            "minecraft:beef": 1
+        },
+        "eat_time": 2.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 4},
+            {"id": "minecraft:strength", "amplifier": 0, "duration": 300},
+            {"id": "minecraft:resistance", "amplifier": 0, "duration": 300}
+        ]
+    }
 ]
 
-RECIPES.sort(key=lambda recipe: len(recipe["ingredients"]), reverse=True)
+def ingredient_slug(ingredient):
+    if isinstance(ingredient, (list, tuple)):
+        parts = []
+        for item in ingredient:
+            parts.append(item.split(":")[-1])
+        return "_or_".join(parts)
+    return ingredient.split(":")[-1]
 
-USED_COUNTS = {
-    count
-    for recipe in RECIPES
-    for count in recipe["ingredients"].values()
-}
+def ingredient_count(recipe):
+    return len(recipe["ingredients"])
+
+RECIPES.sort(key=ingredient_count, reverse=True)
+
+UNIQUE_INGREDIENTS = {}
+for recipe in RECIPES:
+    for ingredient, count in recipe["ingredients"].items():
+        slug = ingredient_slug(ingredient)
+        UNIQUE_INGREDIENTS[f"{slug}_{count}"] = (ingredient, count)
 
 # —————————————— load & tick
 function main:cauldron_cooking/load:
@@ -32,9 +93,17 @@ function main:cauldron_cooking/load:
     scoreboard objectives add hbrs.cauldron_water dummy
 
 function main:cauldron_cooking/tick:
+    as @e[type=item,predicate=main:cauldron_cooking/in_eligible_cauldron] at @s align xyz:
+        unless entity @e[type=interaction,tag=hbrs.cauldron_soup,dx=0,dy=0,dz=0] unless entity @a[dx=0,dy=0,dz=0] run data modify entity @s PickupDelay set value 40s
+        for recipe in RECIPES:
+            recipe_id = recipe["id"]
+            unless entity @e[type=interaction,tag=hbrs.cauldron_soup,dx=0,dy=0,dz=0] run function f"main:cauldron_cooking/complete/{recipe_id}"
+
     as @e[type=interaction,tag=hbrs.cauldron_soup] at @s:
-        # remove soup marker if cauldron was broken or emptied
-        unless block ~ ~ ~ minecraft:water_cauldron run return run kill @s
+        # remove soup marker and name label if cauldron was broken or emptied
+        unless block ~ ~ ~ minecraft:water_cauldron:
+            kill @e[type=text_display,tag=hbrs.cauldron_soup_label,distance=..1.5]
+            return run kill @s
 
         # read current water level into scoreboard
         for level in (1, 2, 3):
@@ -42,7 +111,9 @@ function main:cauldron_cooking/tick:
 
         # dilute back to normal water if water level exceeds stored servings
         if score @s hbrs.cauldron_water > @s hbrs.cauldron_servings:
-            playsound minecraft:item.bucket.empty block @a ~ ~ ~ 0.6 1.2
+            playsound minecraft:entity.generic.splash block @a ~ ~ ~ 0.8 1.1
+            playsound minecraft:block.fire.extinguish block @a ~ ~ ~ 0.4 0.8
+            kill @e[type=text_display,tag=hbrs.cauldron_soup_label,distance=..1.5]
             kill @s
 
 # —————————————— cauldron predicate and collect advancement
@@ -52,8 +123,15 @@ predicate main:cauldron_cooking/in_eligible_cauldron {
         {
             "condition": "minecraft:location_check",
             "predicate": {
-                "block": {"blocks": "minecraft:water_cauldron"}
-            },
+                "block": {
+                    "blocks": "minecraft:water_cauldron",
+                    "state": {
+                        "level": {
+                            "min": "3"
+                        }
+                    }
+                }
+            }
         },
         {
             "condition": "minecraft:any_of",
@@ -63,21 +141,31 @@ predicate main:cauldron_cooking/in_eligible_cauldron {
                     "offsetY": -1,
                     "predicate": {
                         "block": {
-                            "blocks": ["minecraft:campfire", "minecraft:soul_campfire"],
-                            "state": {"lit": true},
+                            "blocks": [
+                                "minecraft:campfire",
+                                "minecraft:soul_campfire"
+                            ],
+                            "state": {
+                                "lit": "true"
+                            }
                         }
-                    },
+                    }
                 },
                 {
                     "condition": "minecraft:location_check",
                     "offsetY": -1,
                     "predicate": {
-                        "block": {"blocks": ["minecraft:lava", "minecraft:magma_block"]}
-                    },
-                },
-            ],
-        },
-    ],
+                        "block": {
+                            "blocks": [
+                                "minecraft:lava",
+                                "minecraft:magma_block"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
 }
 
 advancement main:cauldron_cooking/collect_soup {
@@ -88,32 +176,47 @@ advancement main:cauldron_cooking/collect_soup {
                 "item": {"items": "minecraft:bowl"},
                 "entity": {
                     "minecraft:entity_type": "minecraft:interaction",
-                    "minecraft:entity_tags": {"all_of": ["hbrs.cauldron_soup"]},
-                },
-            },
+                    "minecraft:entity_tags": {"all_of": ["hbrs.cauldron_soup"]}
+                }
+            }
         }
     },
-    "rewards": {"function": "main:cauldron_cooking/collect"},
+    "rewards": {"function": "main:cauldron_cooking/collect"}
 }
 
-# —————————————— generated predicates, loot tables, and complete functions
+# —————————————— generated shared ingredient predicates and item modifiers
+for key, pair in UNIQUE_INGREDIENTS.items():
+    ingredient, count = pair
+    if isinstance(ingredient, tuple):
+        items_value = list(ingredient)
+    else:
+        items_value = ingredient
+
+    predicate f"main:cauldron_cooking/ingredient/{key}" {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+            "minecraft:slots": {
+                "contents": {
+                    "items": items_value,
+                    "count": {"min": count}
+                }
+            }
+        }
+    }
+
+    item_modifier f"main:cauldron_cooking/{key}" {
+        "function": "minecraft:set_count",
+        "count": -count,
+        "add": true
+    }
+
+# —————————————— generate result & complete
 for recipe in RECIPES:
     recipe_id = recipe["id"]
-    for i, (ingredient, count) in enumerate(recipe["ingredients"].items()):
-        predicate f"main:cauldron_cooking/ingredient/{recipe_id}_{i}" {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-                "minecraft:slots": {
-                    "contents": {
-                        "items": ingredient,
-                        "count": {"min": count},
-                    }
-                }
-            },
-        }
+    recipe_name = recipe["name"]
 
-    loot_table f"main:cauldron_cooking/{recipe_id}" {
+    loot_table f"hbrs:food/{recipe_id}" {
         "pools": [
             {
                 "rolls": 1,
@@ -126,8 +229,8 @@ for recipe in RECIPES:
                                 "function": "minecraft:set_components",
                                 "components": {
                                     "minecraft:item_name": {
-                                        "text": recipe["name"],
-                                        "italic": false,
+                                        "text": recipe_name,
+                                        "italic": false
                                     },
                                     "minecraft:item_model": recipe.get(
                                         "model", "minecraft:mushroom_stew"
@@ -140,52 +243,60 @@ for recipe in RECIPES:
                                                 "type": "apply_effects",
                                                 "effects": format_effects(
                                                     recipe.get("effects", [])
-                                                ),
+                                                )
                                             }
-                                        ],
-                                    },
-                                },
+                                        ]
+                                    }
+                                }
                             }
-                        ],
+                        ]
                     }
-                ],
+                ]
             }
         ]
     }
 
     function f"main:cauldron_cooking/complete/{recipe_id}":
-        align xyz:
-            if entity @e[limit=1,sort=nearest,distance=..2,tag=hbrs.cauldron_soup,type=interaction] run return fail
-            for i in range(len(recipe["ingredients"])):
-                unless entity @e[type=item,predicate=f"main:cauldron_cooking/ingredient/{recipe_id}_{i}",dx=0,dy=0,dz=0] run return fail
-            for i, count in enumerate(recipe["ingredients"].values()):
-                item modify entity @e[type=item,predicate=f"main:cauldron_cooking/ingredient/{recipe_id}_{i}",limit=1,dx=0,dy=0,dz=0] contents f"main:cauldron_cooking/consume_{count}"
-            playsound minecraft:block.lava.extinguish block @a ~ ~ ~ 0.5 1.4
-            particle minecraft:smoke ~ ~0.5 ~ 0.15 0.1 0.15 0.02 8
-            summon minecraft:interaction ~0.5 ~ ~0.5:
-                tag @s add hbrs.cauldron_soup
-                tag @s add f"soup_{recipe_id}"
-                for level in (1, 2, 3):
-                    if block ~ ~ ~ minecraft:water_cauldron[level=(level)] run scoreboard players set @s hbrs.cauldron_servings (level)
+        if entity @e[type=interaction,tag=hbrs.cauldron_soup,dx=0,dy=0,dz=0] run return fail
 
-# —————————————— generated count modifiers and bowl collection
-for count in sorted(USED_COUNTS):
-    item_modifier f"main:cauldron_cooking/consume_{count}" {
-        "function": "minecraft:set_count",
-        "count": -count,
-        "add": true,
-    }
+        # verify every required ingredient stack is present
+        for ingredient, count in recipe["ingredients"].items():
+            slug = ingredient_slug(ingredient)
+            key = f"{slug}_{count}"
+            unless entity @e[type=item,predicate=f"main:cauldron_cooking/ingredient/{key}",dx=0,dy=0,dz=0] run return fail
 
+        # consume exact required counts
+        for ingredient, count in recipe["ingredients"].items():
+            slug = ingredient_slug(ingredient)
+            key = f"{slug}_{count}"
+            item modify entity @e[type=item,predicate=f"main:cauldron_cooking/ingredient/{key}",limit=1,dx=0,dy=0,dz=0] contents f"main:cauldron_cooking/{key}"
+
+        playsound minecraft:block.lava.extinguish block @a ~ ~ ~ 0.5 1.4
+        particle minecraft:smoke ~ ~0.5 ~ 0.15 0.1 0.15 0.02 8
+        summon minecraft:interaction ~0.5 ~ ~0.5 {Tags: ["hbrs.cauldron_soup", f"soup_{recipe_id}"], width: 0.75f, height: 0.85f}
+        summon minecraft:text_display ~0.5 ~1.25 ~0.5 {
+            Tags: ["hbrs.cauldron_soup_label"],
+            text: {"text": (recipe_name), "color": "gold"},
+            billboard: "center"
+        }
+        scoreboard players set @e[type=interaction,tag=hbrs.cauldron_soup,sort=nearest,limit=1,dx=0,dy=0,dz=0] hbrs.cauldron_servings 3
+
+# —————————————— bowl collection
 function main:cauldron_cooking/collect:
     advancement revoke @s only main:cauldron_cooking/collect_soup
+    unless items entity @s weapon.* minecraft:bowl run return fail
+    unless entity @e[type=interaction,tag=hbrs.cauldron_soup,sort=nearest,limit=1,distance=..6] run return fail
     clear @s minecraft:bowl 1
     playsound minecraft:item.bottle.fill block @s ~ ~ ~ 1 1
+    tag @s add hbrs.collecting_soup
     as @e[type=interaction,tag=hbrs.cauldron_soup,sort=nearest,limit=1,distance=..6] at @s:
         for recipe in RECIPES:
             recipe_id = recipe["id"]
-            if entity @s[tag=f"soup_{recipe_id}"] run loot give @p loot f"main:cauldron_cooking/{recipe_id}"
+            if entity @s[tag=f"soup_{recipe_id}"] run loot give @a[tag=hbrs.collecting_soup,limit=1] loot f"hbrs:food/{recipe_id}"
         scoreboard players remove @s hbrs.cauldron_servings 1
-        if score @s hbrs.cauldron_servings matches ..0 run kill @s
-        if block ~ ~ ~ minecraft:water_cauldron[level=3] run setblock ~ ~ ~ minecraft:water_cauldron[level=2]
-        if block ~ ~ ~ minecraft:water_cauldron[level=2] run setblock ~ ~ ~ minecraft:water_cauldron[level=1]
+        if score @s hbrs.cauldron_servings matches ..0 run kill @e[type=text_display,tag=hbrs.cauldron_soup_label,distance=..1.5]
+        kill @s[scores={hbrs.cauldron_servings=..0}]
         if block ~ ~ ~ minecraft:water_cauldron[level=1] run setblock ~ ~ ~ minecraft:cauldron
+        if block ~ ~ ~ minecraft:water_cauldron[level=2] run setblock ~ ~ ~ minecraft:water_cauldron[level=1]
+        if block ~ ~ ~ minecraft:water_cauldron[level=3] run setblock ~ ~ ~ minecraft:water_cauldron[level=2]
+    tag @s remove hbrs.collecting_soup
