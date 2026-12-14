@@ -1,0 +1,45 @@
+from beet:all/utils/food import build_food_result
+
+# —————————————— recipe definitions
+RECIPES = [
+    {
+        "id": "baked_potato",
+        "base_item": "minecraft:baked_potato",
+        "ingredient": "minecraft:potato",
+        "cook_time": 600,
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 2}
+        ]
+    },
+    {
+        "id": "bread",
+        "base_item": "minecraft:bread",
+        "model": "hbrs:bread",
+        "ingredient": "minecraft:bee_spawn_egg",
+        "cook_time": 600,
+        "eat_time": 2,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 3}
+        ]
+    }
+]
+
+# —————————————— generated recipes
+for recipe in RECIPES:
+    recipe_id = recipe["id"]
+    namespace = recipe.get("namespace", "hbrs")
+    recipe_path = f"hbrs:food/campfire/{recipe_id}"
+
+    recipe_data = {
+        "type": "minecraft:campfire_cooking",
+        "category": recipe.get("category", "food"),
+        "ingredient": recipe["ingredient"],
+        "cookingtime": recipe.get("cook_time", 600),
+        "result": build_food_result(recipe)
+    }
+
+    if "experience" in recipe:
+        recipe_data["experience"] = recipe["experience"]
+
+    recipe recipe_path recipe_data

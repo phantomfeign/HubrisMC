@@ -7,7 +7,7 @@ FOODS = [
         "item": "minecraft:apple",
         "eat_time": 0.5,
         "effects": [
-            {"id": "minecraft:regeneration", "amplifier": 0, "heal_hearts": 1},
+            {"id": "minecraft:regeneration", "amplifier": 0, "hearts_healed": 1},
         ],
     },
 ]

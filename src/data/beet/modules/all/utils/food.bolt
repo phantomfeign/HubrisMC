@@ -2,22 +2,23 @@ import textwrap
 
 REGEN_TICKS = (50, 25, 12, 6, 3, 1)
 
-ABSORPTION_TEXT = {
-    ("minecraft:absorption", 0): "you feel revitalized, and ",
+LEAD_TEXT = {
+    "minecraft:absorption": "you feel revitalized, and ",
+    "minecraft:night_vision": "your gaze sharpens, and "
 }
 
 ENERGY_TEXT = {
-    ("minecraft:speed", 0): "a surging energy and ",
-    ("minecraft:strength", 0): "a powerful energy and ",
-    ("minecraft:resistance", 0): "a sturdy energy and ",
-    ("minecraft:jump_boost", 0): "a bounding energy and ",
+    "minecraft:speed": "a surging energy and ",
+    "minecraft:strength": "a powerful energy and ",
+    "minecraft:resistance": "a sturdy energy and ",
+    "minecraft:jump_boost": "a bounding energy and "
 }
 
-MAIN_TEXT = {
-    ("minecraft:regeneration", 0): "a gentle warmth slowly settles in as ",
-    ("minecraft:regeneration", 1): "a soothing warmth courses steadily within as ",
-    ("minecraft:regeneration", 2): "a surge of warmth invigorates you as ",
-}
+REGEN_TEXT = (
+    "a gentle warmth slowly settles in as ",
+    "a soothing warmth courses steadily within as ",
+    "a surge of warmth invigorates you as "
+)
 
 EAT_TIME_TEXT = {
     0.5: "you hastily wolf it down.",
@@ -28,71 +29,142 @@ EAT_TIME_TEXT = {
     3.0: "you take your time with it.",
     3.5: "you savor each mouthful.",
     4.0: "you leisurely savor each bite.",
-    4.5: "you are sure to leave no crumbs.",
+    4.5: "you are sure to leave no crumbs."
 }
 
+
 def regen_ticks_per_health(amplifier=0):
-    return REGEN_TICKS[min(amplifier, 5)]
+    return REGEN_TICKS[min(amplifier, len(REGEN_TICKS) - 1)]
 
-def build_lore(recipe):
+
+def _regen_half_hearts(effect):
+    amplifier = effect.get("amplifier", 0)
+    if "hearts_healed" in effect:
+        return int(effect["hearts_healed"] * 2)
+    duration = effect.get("duration", 0)
+    return duration // regen_ticks_per_health(amplifier)
+
+
+def _build_heart_lines(effects):
+    half_hearts = 0
+    absorption_hearts = 0
+
+    for effect in effects:
+        effect_id = effect["id"]
+        if effect_id == "minecraft:regeneration":
+            half_hearts += _regen_half_hearts(effect)
+        elif effect_id == "minecraft:absorption":
+            absorption_hearts += (effect.get("amplifier", 0) + 1) * 2
+
     lines = []
-    effects = recipe.get("effects", [])
-
-    half_hearts = sum(
-        int(effect["heal_hearts"] * 2)
-        if "heal_hearts" in effect
-        else effect.get("duration", 0) // regen_ticks_per_health(effect.get("amplifier", 0))
-        for effect in effects
-        if effect["id"] == "minecraft:regeneration"
-    )
     if half_hearts > 0:
         hearts = "❤" * (half_hearts // 2) + "♡" * (half_hearts % 2)
         lines.append({"text": hearts, "color": "#54d877", "italic": False})
+    if absorption_hearts > 0:
+        lines.append({"text": "❤" * absorption_hearts, "color": "#ffec3d", "italic": False})
 
-    absorption_clauses = []
+    return lines
+
+
+def _build_description_lines(recipe, effects):
+    lead_clauses = []
     energy_clauses = []
     main_clause = ""
 
     for effect in effects:
-        key = (effect["id"], effect.get("amplifier", 0))
-        if key in ABSORPTION_TEXT:
-            absorption_clauses.append(ABSORPTION_TEXT[key])
-        elif key in ENERGY_TEXT:
-            energy_clauses.append(ENERGY_TEXT[key])
-        elif key in MAIN_TEXT:
-            main_clause = MAIN_TEXT[key]
+        effect_id = effect["id"]
+        if effect_id in LEAD_TEXT:
+            clause = LEAD_TEXT[effect_id]
+            if clause not in lead_clauses:
+                lead_clauses.append(clause)
+        elif effect_id in ENERGY_TEXT:
+            clause = ENERGY_TEXT[effect_id]
+            if clause not in energy_clauses:
+                energy_clauses.append(clause)
+        elif effect_id == "minecraft:regeneration":
+            tier = min(effect.get("amplifier", 0), len(REGEN_TEXT) - 1)
+            main_clause = REGEN_TEXT[tier]
 
     if len(energy_clauses) > 1:
         energy_clauses = ["a balanced energy and "]
 
-    eat_clause = EAT_TIME_TEXT.get(recipe.get("eat_time", 1.5), "you eat it.")
-    sentence = "".join(
-        filter(None, [*absorption_clauses, *energy_clauses, main_clause, eat_clause])
-    ).strip()
+    eat_time = recipe.get("eat_time", 1.5)
+    eat_clause = EAT_TIME_TEXT.get(eat_time, "you eat it.")
 
-    if sentence:
-        sentence = sentence[0].upper() + sentence[1:]
-        lines.extend(
-            {"text": line, "color": "gray", "italic": False}
-            for line in textwrap.wrap(sentence, width=44)
-        )
+    body_parts = energy_clauses + [main_clause, eat_clause]
+    body_sentence = "".join(filter(None, body_parts)).strip()
 
+    sentences = []
+    for clause in lead_clauses:
+        sentences.append(clause[0].upper() + clause[1:] + ".")
+    if body_sentence:
+        sentences.append(body_sentence[0].upper() + body_sentence[1:])
+
+    full_text = " ".join(sentences)
+    if not full_text:
+        return []
+
+    lines = []
+    for line in textwrap.wrap(full_text, width=44):
+        lines.append({"text": line, "color": "gray", "italic": False})
     return lines
+
+def build_lore(recipe):
+    effects = recipe.get("effects", [])
+    return _build_heart_lines(effects) + _build_description_lines(recipe, effects)
+
 
 def format_effects(effects):
     formatted = []
     for effect in effects:
+        effect_id = effect["id"]
         amplifier = effect.get("amplifier", 0)
-        is_regen_hearts = effect["id"] == "minecraft:regeneration" and "heal_hearts" in effect
-        duration = (
-            int(effect["heal_hearts"] * 2 * regen_ticks_per_health(amplifier))
-            if is_regen_hearts
-            else effect.get("duration", 1)
-        )
+
+        if effect_id == "minecraft:regeneration" and "hearts_healed" in effect:
+            duration = int(effect["hearts_healed"] * 2 * regen_ticks_per_health(amplifier))
+        else:
+            duration = effect.get("duration", 1)
+
+        show_particles = effect_id != "minecraft:regeneration"
+
         formatted.append({
-            "id": effect["id"],
+            "id": effect_id,
             "amplifier": amplifier,
-            "duration": duration,
-            "show_particles": False,
+            "duration": duration * 20,
+            "show_particles": show_particles
         })
+
     return formatted
+
+
+def build_food_result(recipe):
+    eat_time = recipe.get("eat_time", 1.5)
+    effects = recipe.get("effects", [])
+
+    components = {
+        "minecraft:lore": build_lore(recipe),
+        "minecraft:consumable": {
+            "consume_seconds": eat_time,
+            "on_consume_effects": [
+                {
+                    "type": "apply_effects",
+                    "effects": format_effects(effects)
+                }
+            ]
+        }
+    }
+
+    if "name" in recipe:
+        components["minecraft:item_name"] = {"text": recipe["name"], "italic": False}
+    if "model" in recipe:
+        components["minecraft:item_model"] = recipe["model"]
+
+    result_obj = {
+        "id": recipe.get("base_item", "minecraft:poisonous_potato"),
+        "components": components
+    }
+
+    if "count" in recipe:
+        result_obj["count"] = recipe["count"]
+
+    return result_obj
