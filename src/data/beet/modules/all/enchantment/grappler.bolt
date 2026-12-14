@@ -28,52 +28,52 @@ enchantment hbrs:grappler {
 		]
 	}
 }
-function main:grappler/tag:
+function hbrs:enchantment/grappler/tag:
     tag @s add hbrs.grapplerBobber
 
-function main:grappler/load:
+function hbrs:enchantment/grappler/load:
     scoreboard objectives add hbrs.grappler dummy
     scoreboard objectives add hbrs.grappler.fishing_rod minecraft.used:minecraft.fishing_rod
     for i in range(4):
         scoreboard objectives add f"hbrs.grappler.UUID{i}" dummy    
 
-function main:grappler/hook:
+function hbrs:enchantment/grappler/hook:
     tag @s add hbrs.grappler.hooked
 
-    function main:grappler/uuid/cache_score
-    as @a at @s run function main:grappler/match_player
+    function hbrs:enchantment/grappler/uuid/cache_score
+    as @a at @s run function hbrs:enchantment/grappler/match_player
 
-function main:grappler/uuid/bobber:
+function hbrs:enchantment/grappler/uuid/bobber:
     tag @s add hbrs.grappler.init
 
-    as @p[scores={hbrs.grappler.fishing_rod=1..}] run function main:grappler/uuid/cache_nbt
+    as @p[scores={hbrs.grappler.fishing_rod=1..}] run function hbrs:enchantment/grappler/uuid/cache_nbt
     scoreboard players reset * hbrs.grappler.fishing_rod
 
-    function main:grappler/uuid/copy_cache
+    function hbrs:enchantment/grappler/uuid/copy_cache
 
-function main:grappler/uuid/cache_nbt:
+function hbrs:enchantment/grappler/uuid/cache_nbt:
     for i in range(4):
         store result score .Cache f"hbrs.grappler.UUID{i}" run data get entity @s f"UUID[{i}]"
 
-function main:grappler/uuid/cache_score:
+function hbrs:enchantment/grappler/uuid/cache_score:
     for i in range(4):
         store result score .Cache f"hbrs.grappler.UUID{i}" run scoreboard players get @s f"hbrs.grappler.UUID{i}"
 
-function main:grappler/uuid/copy_cache:
+function hbrs:enchantment/grappler/uuid/copy_cache:
     for i in range(4):
         scoreboard players operation @s f"hbrs.grappler.UUID{i}" = .Cache f"hbrs.grappler.UUID{i}"
         
-function main:grappler/match_player:
+function hbrs:enchantment/grappler/match_player:
     for i in range(4):
         store result score .Player f"hbrs.grappler.UUID{i}" run data get entity @s f"UUID[{i}]"
 
     if score .Player hbrs.grappler.UUID0 = .Cache hbrs.grappler.UUID0 \
     if score .Player hbrs.grappler.UUID1 = .Cache hbrs.grappler.UUID1 \
     if score .Player hbrs.grappler.UUID2 = .Cache hbrs.grappler.UUID2 \
-    if score .Player hbrs.grappler.UUID3 = .Cache hbrs.grappler.UUID3 run function main:grappler/call
+    if score .Player hbrs.grappler.UUID3 = .Cache hbrs.grappler.UUID3 run function hbrs:enchantment/grappler/call
 
-function main:grappler/call:
-    schedule function main:grappler/wait 2t append
+function hbrs:enchantment/grappler/call:
+    schedule function hbrs:enchantment/grappler/wait 2t append
     tag @s add hbrs.grappler.grappling
     
     if predicate hbrs:flag/on_ground:
@@ -86,10 +86,10 @@ function main:grappler/call:
         if entity @e[sort=nearest,limit=1,tag=hbrs.grappler.hooked,distance=(dist)] run scoreboard players set @s hbrs.grappler (val)
         if entity @e[sort=nearest,limit=1,tag=hbrs.grappler.hooked,distance=(dist)] run say (i)
 
-function main:grappler/wait:
-    as @a[tag=hbrs.grappler.grappling] at @s run function main:grappler/impulse
+function hbrs:enchantment/grappler/wait:
+    as @a[tag=hbrs.grappler.grappling] at @s run function hbrs:enchantment/grappler/impulse
 
-function main:grappler/impulse:
+function hbrs:enchantment/grappler/impulse:
     tag @s remove hbrs.grappler.grappling
     store result score $strength player_motion.api.launch run scoreboard players get @s hbrs.grappler
     facing entity @e[sort=nearest,limit=1,tag=hbrs.grappler.hooked] eyes run function player_motion:api/launch_looking

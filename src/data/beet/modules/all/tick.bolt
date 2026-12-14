@@ -43,6 +43,7 @@ function ticking_functions:tick_1t/universal:
 function ticking_functions:tick_1t/players:
     function main:horse_riding/tick
     function main:minecart/tick
+    function hbrs:enchantment/glider/tick
     if entity @s[tag=hbrs.holdingCrucifix]:
         scoreboard players remove @s hbrs.usingCrucifix 1
         if score @s hbrs.usingCrucifix matches ..0 run function main:spirit/crucifix/holding/clear

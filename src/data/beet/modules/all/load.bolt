@@ -17,7 +17,8 @@ function load:load:
 function load:scoreboard:
     function main:weapons/spear/load
     function main:cauldron_cooking/load
-    function hbrs:grappler/load
+    function hbrs:enchantment/grappler/load
+    function hbrs:enchantment/glider/load
     scoreboard objectives add hbrs.maxHealth dummy
     scoreboard players add @a hbrs.maxHealth 0
     execute as @a store result score @s hbrs.maxHealth run attribute @s minecraft:max_health get 1.0

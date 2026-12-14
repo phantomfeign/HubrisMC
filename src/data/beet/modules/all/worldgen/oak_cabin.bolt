@@ -1,6 +1,61 @@
 from beet import LootTable
 import beet:all/utils/worldgen as hbrsWG
 
+#worldgen
+ctx.data["hbrs:has_structure/oak_cabin"] = hbrsWG.WorldgenBiomeTag({
+    "values": [
+        "minecraft:forest",
+        "minecraft:flower_forest",
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "minecraft:meadow",
+        "minecraft:wooded_badlands",
+    ]
+})
+
+ctx.data["hbrs:oak_cabin_set"] = hbrsWG.WorldgenStructureSet({
+    "structures": [
+        { "structure": "hbrs:oak_cabin", "weight": 1 },
+    ],
+    "placement": {
+        "type": "minecraft:random_spread",
+        "spacing": 44,
+        "separation": 22,
+        "salt": 87245643,
+    },
+})
+
+ctx.data["hbrs:oak_cabin"] = hbrsWG.WorldgenStructure({
+    "type": "minecraft:jigsaw",
+    "biomes": "#hbrs:has_structure/oak_cabin",
+    "step": "surface_structures",
+    "spawn_overrides": {},
+    "terrain_adaptation": "beard_thin",
+    "start_pool": "hbrs:oak_cabin",
+    "size": 1,
+    "start_height": { "absolute": 0 },
+    "project_start_to_heightmap": "WORLD_SURFACE_WG",
+    "max_distance_from_center": 80,
+    "use_expansion_hack": False
+})
+
+ctx.data["hbrs:oak_cabin_pool"] = hbrsWG.WorldgenTemplatePool({
+    "name": "hbrs:oak_cabin",
+    "fallback": "minecraft:empty",
+    "elements": [
+        {
+            "weight": 1,
+            "element": {
+                "element_type": "minecraft:single_pool_element",
+                "location": "hbrs:oak_cabin",
+                "projection": "rigid",
+                "processors": "minecraft:empty"
+            }
+        }
+    ]
+})
+
+#book
 def recipe_page(title, body):
     return [
         "",
@@ -45,7 +100,7 @@ PAGES = [
     ),
     "Honest and hearty, this meal sticks to your ribs, gives strength to your arms, and keeps your hide tough as bronze against the gale."
 ]
-
+#loot table
 POOLS = [
     {
         "rolls": 1,
@@ -85,46 +140,4 @@ for entry_type, val, lo, hi in EXTRA_POOLS:
 ctx.data.loot_tables["hbrs:chests/oak_cabin_barrel"] = LootTable({
     "type": "minecraft:chest",
     "pools": POOLS
-})
-
-ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenStructure({
-    "type": "minecraft:jigsaw",
-    "biomes": "minecraft:pale_garden",
-    "step": "surface_structures",
-    "spawn_overrides": {},
-    "terrain_adaptation": "beard_thin",
-    "start_pool": "hbrs:pale_shrine",
-    "size": 1,
-    "start_height": {"absolute": 0},
-    "project_start_to_heightmap": "WORLD_SURFACE_WG",
-    "max_distance_from_center": 80,
-    "use_expansion_hack": False,
-})
-
-ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenStructureSet({
-    "structures": [
-        {"structure": "hbrs:pale_shrine", "weight": 1}
-    ],
-    "placement": {
-        "type": "minecraft:random_spread",
-        "spacing": 50,
-        "separation": 20,
-        "salt": 6942069,
-    },
-})
-
-ctx.data["hbrs:pale_shrine"] = hbrsWG.WorldgenTemplatePool({
-    "name": "hbrs:pale_shrine",
-    "fallback": "minecraft:empty",
-    "elements": [
-        {
-            "weight": 1,
-            "element": {
-                "element_type": "minecraft:single_pool_element",
-                "location": "hbrs:pale_shrine",
-                "projection": "rigid",
-                "processors": "minecraft:empty",
-            },
-        }
-    ],
 })

@@ -1,5 +1,5 @@
 from typing import ClassVar
-from beet import JsonFile, NamespaceFile
+from beet import JsonFile, NamespaceFile, TagFile
 
 class WorldgenStructure(JsonFile, NamespaceFile):
     scope: ClassVar[tuple[str, ...]] = ("worldgen", "structure")
@@ -11,4 +11,8 @@ class WorldgenStructureSet(JsonFile, NamespaceFile):
 
 class WorldgenTemplatePool(JsonFile, NamespaceFile):
     scope: ClassVar[tuple[str, ...]] = ("worldgen", "template_pool")
+    extension: ClassVar[str] = ".json"
+
+class WorldgenBiomeTag(TagFile, NamespaceFile):
+    scope: ClassVar[tuple[str, ...]] = ("tags", "worldgen", "biome")
     extension: ClassVar[str] = ".json"

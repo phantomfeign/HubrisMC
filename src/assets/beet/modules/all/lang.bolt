@@ -305,6 +305,7 @@ hbrs_ids = [
     "short_draw",
     "overload",
     "hefty",
+    "glider",
     "gravitas",
     "vinery",
     "verdure",
