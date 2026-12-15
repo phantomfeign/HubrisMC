@@ -16,3 +16,15 @@ class WorldgenTemplatePool(JsonFile, NamespaceFile):
 class WorldgenBiomeTag(TagFile, NamespaceFile):
     scope: ClassVar[tuple[str, ...]] = ("tags", "worldgen", "biome")
     extension: ClassVar[str] = ".json"
+
+class WorldgenConfiguredFeature(JsonFile, NamespaceFile):
+    scope: ClassVar[tuple[str, ...]] = ("worldgen", "configured_feature")
+    extension: ClassVar[str] = ".json"
+
+class WorldgenPlacedFeature(JsonFile, NamespaceFile):
+    scope: ClassVar[tuple[str, ...]] = ("worldgen", "placed_feature")
+    extension: ClassVar[str] = ".json"
+
+class WorldgenBiome(JsonFile, NamespaceFile):
+    scope: ClassVar[tuple[str, ...]] = ("worldgen", "biome")
+    extension: ClassVar[str] = ".json"
