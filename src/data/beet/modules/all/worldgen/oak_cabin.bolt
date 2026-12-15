@@ -13,33 +13,38 @@ ctx.data["hbrs:has_structure/oak_cabin"] = hbrsWG.WorldgenBiomeTag({
     ]
 })
 
-ctx.data["hbrs:oak_cabin_set"] = hbrsWG.WorldgenStructureSet({
-    "structures": [
-        { "structure": "hbrs:oak_cabin", "weight": 1 },
-    ],
-    "placement": {
-        "type": "minecraft:random_spread",
-        "spacing": 44,
-        "separation": 22,
-        "salt": 87245643,
-    },
+ctx.data["hbrs:oak_cabin"] = hbrsWG.WorldgenStructureSet({
+	"structures": [
+		{
+			"structure": "hbrs:oak_cabin",
+			"weight": 1
+		}
+	],
+	"placement": {
+		"type": "minecraft:random_spread",
+		"spacing": 44,
+		"separation": 22,
+		"salt": 87245643
+	}
 })
 
 ctx.data["hbrs:oak_cabin"] = hbrsWG.WorldgenStructure({
-    "type": "minecraft:jigsaw",
-    "biomes": "#hbrs:has_structure/oak_cabin",
-    "step": "surface_structures",
-    "spawn_overrides": {},
-    "terrain_adaptation": "beard_thin",
-    "start_pool": "hbrs:oak_cabin",
-    "size": 1,
-    "start_height": { "absolute": 0 },
-    "project_start_to_heightmap": "WORLD_SURFACE_WG",
-    "max_distance_from_center": 80,
-    "use_expansion_hack": False
+	"type": "minecraft:jigsaw",
+	"biomes": "#hbrs:has_structure/oak_cabin",
+	"step": "surface_structures",
+	"spawn_overrides": {},
+	"terrain_adaptation": "none",
+	"start_pool": "hbrs:oak_cabin",
+	"size": 1,
+	"start_height": {
+		"absolute": -6
+	},
+	"project_start_to_heightmap": "WORLD_SURFACE_WG",
+	"max_distance_from_center": 80,
+	"use_expansion_hack": false
 })
 
-ctx.data["hbrs:oak_cabin_pool"] = hbrsWG.WorldgenTemplatePool({
+ctx.data["hbrs:oak_cabin"] = hbrsWG.WorldgenTemplatePool({
     "name": "hbrs:oak_cabin",
     "fallback": "minecraft:empty",
     "elements": [
@@ -131,7 +136,8 @@ EXTRA_POOLS = [
     ("item", "minecraft:bowl", 3, 6),
     ("loot_table", "hbrs:food/carrot", 1, 4),
     ("loot_table", "hbrs:food/potato", 1, 4),
-    ("loot_table", "hbrs:food/brown_mushroom", 1, 4)
+    ("loot_table", "hbrs:food/brown_mushroom", 3, 7),
+    ("loot_table", "minecraft:water_bucket", 1, 1)
 ]
 
 for entry_type, val, lo, hi in EXTRA_POOLS:
