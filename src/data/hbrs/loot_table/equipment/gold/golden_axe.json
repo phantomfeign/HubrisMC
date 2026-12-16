@@ -18,14 +18,14 @@
 								"type": "minecraft:attack_damage",
 								"amount": 7,
 								"operation": "add_value",
-								"id": "bittersweet:golden_axe_damage",
+								"id": "hbrs:golden_axe_damage",
 								"slot": "mainhand"
 								},
 								{
 								"type": "minecraft:attack_speed",
 								"amount": -3.2,
 								"operation": "add_value",
-								"id": "bittersweet:golden_axe_speed",
+								"id": "hbrs:golden_axe_speed",
 								"slot": "mainhand"
 								}
 							],

@@ -5,7 +5,7 @@ ARMOR_TYPES = (
     ("helmet", "head"),
     ("chestplate", "chest"),
     ("leggings", "legs"),
-    ("boots", "feet"),
+    ("boots", "feet")
 )
 
 MINOR_ARMOR_TYPES = ("helmet", "boots")
@@ -15,14 +15,14 @@ CUSTOM_NAMES = {
     "diamond": "Diamond",
     "netherite": "Adamantine",
     "rose_gold": "Rose Gold",
-    "bronze": "Bronze",
+    "bronze": "Bronze"
 }
 
 NETHERITE_IMMUNITIES = {
     "helmet": "🧪⛨: Blindness",
     "chestplate": "🧪⛨: Weakness",
     "leggings": "🧪⛨: Poison",
-    "boots": "🧪⛨: Slowness",
+    "boots": "🧪⛨: Slowness"
 }
 
 CRAFTED_ARMOR_TIERS = {
@@ -30,14 +30,14 @@ CRAFTED_ARMOR_TIERS = {
     "copper": {"item": "copper_ingot", "sound": "copper", "major": 4, "minor": 3},
     "chainmail": {"item": "iron_chain", "sound": "chain", "major": 1, "minor": 1},
     "iron": {"item": "iron_ingot", "sound": "iron", "major": 5, "minor": 4},
-    "golden": {"item": "gold_ingot", "sound": "gold", "major": 4, "minor": 3},
+    "golden": {"item": "gold_ingot", "sound": "gold", "major": 4, "minor": 3}
 }
 
 SMITHED_ARMOR_TIERS = {
     "diamond": {"item": "diamond", "sound": "diamond", "major": 4, "minor": 4},
     "netherite": {"item": "netherite_ingot", "sound": "netherite", "major": 5, "minor": 5},
     "rose_gold": {"item": "axolotl_spawn_egg", "sound": "gold", "major": 4, "minor": 4},
-    "bronze": {"item": "horse_spawn_egg", "base": "copper", "sound": "copper", "major": 0, "minor": 0},
+    "bronze": {"item": "horse_spawn_egg", "base": "copper", "sound": "copper", "major": 0, "minor": 0}
 }
 
 
@@ -47,7 +47,7 @@ def lore_line(_text, _color="gray"):
     return {
         "text": _text,
         "color": _color,
-        "italic": false,
+        "italic": false
     }
 
 
@@ -57,14 +57,14 @@ def attr_modifier(_type, _id, _amount, _slot, _operation="add_value"):
         "id": _id,
         "amount": _amount,
         "operation": _operation,
-        "slot": _slot,
+        "slot": _slot
     }
 
 
 def equippable_component(_slot, _sound, _asset_id=None):
     _equippable = {
         "slot": _slot,
-        "equip_sound": f"minecraft:item.armor.equip_{_sound}",
+        "equip_sound": f"minecraft:item.armor.equip_{_sound}"
     }
     if _asset_id:
         _equippable["asset_id"] = _asset_id
@@ -74,7 +74,10 @@ def equippable_component(_slot, _sound, _asset_id=None):
 def get_armor_result_id(_base_tier, _armor_type):
     if _base_tier == "leather" and _armor_type == "leggings":
         return "minecraft:bundle"
-    _id_tier = "diamond" if _base_tier in CUSTOM_BASE_TIERS else _base_tier
+    if _base_tier in CUSTOM_BASE_TIERS:
+        _id_tier = "diamond"
+    else:
+        _id_tier = _base_tier
     return f"minecraft:{_id_tier}_{_armor_type}"
 
 
@@ -86,7 +89,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
         return {
             "minecraft:item_model": "minecraft:leather_leggings",
             "minecraft:item_name": {
-                "translate": "item.minecraft.leather_leggings",
+                "translate": "item.minecraft.leather_leggings"
             },
             "minecraft:damage": 0,
             "minecraft:max_damage": 75,
@@ -95,14 +98,14 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
                 "slot": _slot,
                 "damage_on_hurt": true,
                 "equip_sound": f"minecraft:item.armor.equip_{_config['sound']}",
-                "swappable": false,
+                "swappable": false
             },
             "minecraft:enchantable": {
-                "value": 15,
+                "value": 15
             },
             "minecraft:attribute_modifiers": [
-                attr_modifier("minecraft:armor", "r5", 2, _slot),
-            ],
+                attr_modifier("minecraft:armor", "r5", 2, _slot)
+            ]
         }
 
     _is_helmet = _armor_type == "helmet"
@@ -113,34 +116,41 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
         "minecraft:max_damage": TIER_LOOKUP[_base_tier]["durability"],
         "minecraft:tooltip_display": {"hidden_components": ["minecraft:attribute_modifiers"]},
         "minecraft:attribute_modifiers": _attributes,
-        "minecraft:lore": _lore,
+        "minecraft:lore": _lore
     }
 
     # custom item names
     if _base_tier in CUSTOM_NAMES:
         _components["minecraft:item_name"] = {
             "text": f"{CUSTOM_NAMES[_base_tier]} {_armor_type.capitalize()}",
-            "color": "aqua",
+            "color": "aqua"
         }
 
     # bronze trades armor points and health for flat attack damage
     if _base_tier == "bronze":
         _components["minecraft:item_model"] = f"hbrs:bronze_{_armor_type}"
+        if _is_helmet:
+            _bronze_asset = None
+        else:
+            _bronze_asset = "minecraft:bronze"
         _components["minecraft:equippable"] = equippable_component(
-            _slot, _config["sound"], None if _is_helmet else "minecraft:bronze"
+            _slot, _config["sound"], _bronze_asset
         )
         _attributes.extend([
             attr_modifier("minecraft:attack_damage", f"hbrs:bronze_{_armor_type}", 2, _slot),
-            attr_modifier("minecraft:max_health", f"hbrs:bronze_{_armor_type}", -2, _slot),
+            attr_modifier("minecraft:max_health", f"hbrs:bronze_{_armor_type}", -2, _slot)
         ])
         _lore.extend([
             lore_line("+2🗡", "red"),
-            lore_line("-1❤", "dark_red"),
+            lore_line("-1❤", "dark_red")
         ])
         return _components
 
     # standard armor protection and lore
-    _armor_points = _config["minor"] if _armor_type in MINOR_ARMOR_TYPES else _config["major"]
+    if _armor_type in MINOR_ARMOR_TYPES:
+        _armor_points = _config["minor"]
+    else:
+        _armor_points = _config["major"]
     _attributes.append(
         attr_modifier("minecraft:armor", f"hbrs:{_base_tier}_{_armor_type}", _armor_points, _slot)
     )
@@ -172,7 +182,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
                 f"hbrs:golden_{_armor_type}_burn_time",
                 -0.125,
                 _slot,
-                "add_multiplied_base",
+                "add_multiplied_base"
             )
         )
         _lore.append(lore_line("🔥⛨"))
@@ -191,7 +201,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
         )
         _lore.extend([
             lore_line("-5% Movespeed"),
-            lore_line(NETHERITE_IMMUNITIES[_armor_type]),
+            lore_line(NETHERITE_IMMUNITIES[_armor_type])
         ])
 
     return _components
@@ -209,13 +219,13 @@ def add_crafted_armor(_base_tier, _config, _armor_type, _slot):
         "category": "equipment",
         "pattern": EQUIPMENT_PATTERNS_LOOKUP[_armor_type]["pattern"],
         "key": {
-            "X": f"minecraft:{_config['item']}",
+            "X": f"minecraft:{_config['item']}"
         },
         "result": {
             "id": get_armor_result_id(_base_tier, _armor_type),
-            "components": build_armor_components(_base_tier, _armor_type, _slot, _config),
+            "components": build_armor_components(_base_tier, _armor_type, _slot, _config)
         },
-        "show_notification": true,
+        "show_notification": true
     })
 
 
@@ -228,8 +238,8 @@ def add_smithed_armor(_base_tier, _config, _armor_type, _slot):
         "template": "minecraft:netherite_upgrade_smithing_template",
         "result": {
             "id": get_armor_result_id(_base_tier, _armor_type),
-            "components": build_armor_components(_base_tier, _armor_type, _slot, _config),
-        },
+            "components": build_armor_components(_base_tier, _armor_type, _slot, _config)
+        }
     })
 
 

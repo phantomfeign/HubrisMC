@@ -111,7 +111,6 @@ function load:scoreboard:
         scoreboard players add @s (SCORE) 0
 
 function load:gamerule:
-    gamerule minecart_max_speed 60
     gamerule natural_health_regeneration false
     gamerule keep_inventory true
     gamerule advance_time true

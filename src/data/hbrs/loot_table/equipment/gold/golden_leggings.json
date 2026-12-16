@@ -16,7 +16,7 @@
 								"minecraft:attribute_modifiers": [
 									{
 										"type": "minecraft:armor",
-										"id": "bittersweet:gold_leggings",
+										"id": "hbrs:gold_leggings",
 										"amount": 3,
 										"operation": "add_value",
 										"slot": "legs"

@@ -16,7 +16,7 @@ recipe hbrs:horse_armor/copper {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:armor",
-					"id": "bittersweet:copper_horse_armor",
+					"id": "hbrs:copper_horse_armor",
 					"amount": 5,
 					"operation": "add_value",
 					"slot": "body"
@@ -55,7 +55,7 @@ recipe hbrs:horse_armor/iron {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:armor",
-					"id": "bittersweet:iron_horse_armor",
+					"id": "hbrs:iron_horse_armor",
 					"amount": 7,
 					"operation": "add_value",
 					"slot": "body"

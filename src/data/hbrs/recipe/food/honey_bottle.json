@@ -12,7 +12,7 @@
     "id": "minecraft:honey_bottle",
     "components": {
       "minecraft:custom_data": {
-        "bittersweet_honey": 1
+        "hbrs_honey": 1
       },
       "minecraft:lore": [
         {

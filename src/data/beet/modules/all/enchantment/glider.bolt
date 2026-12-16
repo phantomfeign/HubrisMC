@@ -1,6 +1,6 @@
-enchantment bswt:glider {
+enchantment hbrs:glider {
   "description": {
-    "translate": "enchantment.bswt.glider",
+    "translate": "enchantment.hbrs.glider",
     "fallback": "Glider"
   },
   "effects": {
@@ -58,48 +58,48 @@ enchantment bswt:glider {
 }
 
 function hbrs:enchantment/glider/load:
-    scoreboard objectives add bswt.id dummy
-    scoreboard objectives add bswt.next_id dummy
+    scoreboard objectives add hbrs.id dummy
+    scoreboard objectives add hbrs.next_id dummy
 
 function hbrs:enchantment/glider/tick:
     #clean up players who stopped holding right click
-    as @a[tag=bswt.gliding] unless predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{flags:{is_using_item:true}}} run function hbrs:enchantment/glider/stop_glide
+    as @a[tag=hbrs.gliding] unless predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{flags:{is_using_item:true}}} run function hbrs:enchantment/glider/stop_glide
 
     #clean up orphaned markers if a player disconnected mid-glide
-    as @e[type=minecraft:marker,tag=bswt.heading_anchor]:
-        scoreboard players operation #marker_id bswt.id = @s bswt.id
-        scoreboard players set #found bswt.id 0
-        as @a[tag=bswt.gliding] if score @s bswt.id = #marker_id bswt.id run scoreboard players set #found bswt.id 1
-        if score #found bswt.id matches 0 run kill @s
+    as @e[type=minecraft:marker,tag=hbrs.heading_anchor]:
+        scoreboard players operation #marker_id hbrs.id = @s hbrs.id
+        scoreboard players set #found hbrs.id 0
+        as @a[tag=hbrs.gliding] if score @s hbrs.id = #marker_id hbrs.id run scoreboard players set #found hbrs.id 1
+        if score #found hbrs.id matches 0 run kill @s
 
 function hbrs:enchantment/glider/lock_glide:
     # Ensure player has a unique multiplayer ID
-    unless score @s bswt.id matches 1..:
-        scoreboard players add #counter bswt.next_id 1
-        scoreboard players operation @s bswt.id = #counter bswt.next_id
+    unless score @s hbrs.id matches 1..:
+        scoreboard players add #counter hbrs.next_id 1
+        scoreboard players operation @s hbrs.id = #counter hbrs.next_id
 
     # On first tick of glide: lock attributes and spawn a heading anchor marker
-    unless entity @s[tag=bswt.gliding]:
-        attribute @s minecraft:movement_speed modifier add bswt:glide_lock -1.0 add_multiplied_total
-        attribute @s minecraft:air_drag_modifier modifier add bswt:glide_drag -0.4 add_multiplied_total
-        summon minecraft:marker ~ ~ ~ {Tags:["bswt.heading_anchor","bswt.new_anchor"]}
-        data modify entity @e[type=minecraft:marker,tag=bswt.new_anchor,limit=1] Rotation set from entity @s Rotation
-        scoreboard players operation @e[type=minecraft:marker,tag=bswt.new_anchor,limit=1] bswt.id = @s bswt.id
-        tag @e[type=minecraft:marker,tag=bswt.new_anchor,limit=1] remove bswt.new_anchor
-        tag @s add bswt.gliding
+    unless entity @s[tag=hbrs.gliding]:
+        attribute @s minecraft:movement_speed modifier add hbrs:glide_lock -1.0 add_multiplied_total
+        attribute @s minecraft:air_drag_modifier modifier add hbrs:glide_drag -0.4 add_multiplied_total
+        summon minecraft:marker ~ ~ ~ {Tags:["hbrs.heading_anchor","hbrs.new_anchor"]}
+        data modify entity @e[type=minecraft:marker,tag=hbrs.new_anchor,limit=1] Rotation set from entity @s Rotation
+        scoreboard players operation @e[type=minecraft:marker,tag=hbrs.new_anchor,limit=1] hbrs.id = @s hbrs.id
+        tag @e[type=minecraft:marker,tag=hbrs.new_anchor,limit=1] remove hbrs.new_anchor
+        tag @s add hbrs.gliding
 
     # Lock player & held glider orientation to the starting yaw (keeping vertical pitch free)
-    scoreboard players operation #cur bswt.id = @s bswt.id
-    as @e[type=minecraft:marker,tag=bswt.heading_anchor] if score @s bswt.id = #cur bswt.id:
-        data modify storage bswt:glide temp.yaw set from entity @s Rotation[0]
-    function hbrs:enchantment/glider/rotate_to_anchor with storage bswt:glide temp
+    scoreboard players operation #cur hbrs.id = @s hbrs.id
+    as @e[type=minecraft:marker,tag=hbrs.heading_anchor] if score @s hbrs.id = #cur hbrs.id:
+        data modify storage hbrs:glide temp.yaw set from entity @s Rotation[0]
+    function hbrs:enchantment/glider/rotate_to_anchor with storage hbrs:glide temp
 
 function hbrs:enchantment/glider/rotate_to_anchor:
     $rotate @s $(yaw) ~
 
 function hbrs:enchantment/glider/stop_glide:
-    attribute @s minecraft:movement_speed modifier remove bswt:glide_lock
-    attribute @s minecraft:air_drag_modifier modifier remove bswt:glide_drag
-    scoreboard players operation #cur bswt.id = @s bswt.id
-    as @e[type=minecraft:marker,tag=bswt.heading_anchor] if score @s bswt.id = #cur bswt.id run kill @s
-    tag @s remove bswt.gliding
+    attribute @s minecraft:movement_speed modifier remove hbrs:glide_lock
+    attribute @s minecraft:air_drag_modifier modifier remove hbrs:glide_drag
+    scoreboard players operation #cur hbrs.id = @s hbrs.id
+    as @e[type=minecraft:marker,tag=hbrs.heading_anchor] if score @s hbrs.id = #cur hbrs.id run kill @s
+    tag @s remove hbrs.gliding

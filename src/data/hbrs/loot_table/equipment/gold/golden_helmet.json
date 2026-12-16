@@ -16,7 +16,7 @@
 								"minecraft:attribute_modifiers": [
 									{
 										"type": "minecraft:armor",
-										"id": "bittersweet:gold_helmet",
+										"id": "hbrs:gold_helmet",
 										"amount": 3,
 										"operation": "add_value",
 										"slot": "head"

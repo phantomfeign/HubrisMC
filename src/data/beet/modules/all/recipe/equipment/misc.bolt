@@ -81,7 +81,7 @@ recipe hbrs:misc_equipment/turtle_helmet {
 			"minecraft:attribute_modifiers": [
 				{
 					"type": "minecraft:armor",
-					"id": "bittersweet:turtle_helmet",
+					"id": "hbrs:turtle_helmet",
 					"amount": 4,
 					"operation": "add_value",
 					"slot": "head"

@@ -1,0 +1,199 @@
+import beet:all/utils/worldgen as hbrsWG
+
+WILD_CROPS = {
+    "wheat": {
+        "block": "minecraft:wheat",
+        "max_age": 7,
+        "rarity_chance": 32,
+        "biomes": [
+            "minecraft:plains",
+            "minecraft:sunflower_plains"
+        ]
+    },
+    "carrots": {
+        "block": "minecraft:carrots",
+        "max_age": 7,
+        "rarity_chance": 40,
+        "biomes": [
+            "minecraft:forest",
+            "minecraft:flower_forest"
+        ]
+    },
+    "potatoes": {
+        "block": "minecraft:potatoes",
+        "max_age": 7,
+        "rarity_chance": 40,
+        "biomes": [
+            "minecraft:taiga",
+            "minecraft:old_growth_pine_taiga",
+            "minecraft:old_growth_spruce_taiga"
+        ]
+    },
+    "onions": {
+        "block": "minecraft:beetroots",
+        "max_age": 3,
+        "rarity_chance": 44,
+        "biomes": [
+            "minecraft:meadow",
+            "minecraft:birch_forest",
+            "minecraft:old_growth_birch_forest"
+        ]
+    }
+}
+
+
+def build_state_entries(block_id, max_age):
+    half_max_age = max_age // 2
+    entries = [
+        {
+            "weight": 1,
+            "data": {
+                "Name": block_id,
+                "Properties": {
+                    "age": str(max_age)
+                }
+            }
+        }
+    ]
+    for age in range(0, half_max_age + 1):
+        entries.append(
+            {
+                "weight": 1,
+                "data": {
+                    "Name": block_id,
+                    "Properties": {
+                        "age": str(age)
+                    }
+                }
+            }
+        )
+    return entries
+
+
+def build_configured_feature(block_id, max_age):
+    state_entries = build_state_entries(block_id, max_age)
+    return {
+        "type": "minecraft:block_column",
+        "config": {
+            "direction": "up",
+            "allowed_placement": {
+                "type": "minecraft:matching_block_tag",
+                "tag": "minecraft:air"
+            },
+            "prioritize_tip": false,
+            "layers": [
+                {
+                    "height": 1,
+                    "provider": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:farmland",
+                            "Properties": {
+                                "moisture": "0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "height": 1,
+                    "provider": {
+                        "type": "minecraft:weighted_state_provider",
+                        "entries": state_entries
+                    }
+                }
+            ]
+        }
+    }
+
+
+def build_placed_feature(feature_id, rarity_chance):
+    return {
+        "feature": feature_id,
+        "placement": [
+            {
+                "type": "minecraft:rarity_filter",
+                "chance": rarity_chance
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:heightmap",
+                "heightmap": "WORLD_SURFACE_WG"
+            },
+            {
+                "type": "minecraft:count",
+                "count": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": 2,
+                    "max_inclusive": 3
+                }
+            },
+            {
+                "type": "minecraft:random_offset",
+                "xz_spread": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": -2,
+                    "max_inclusive": 2
+                },
+                "y_spread": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": 0,
+                    "max_inclusive": 0
+                }
+            },
+            {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                    "type": "minecraft:matching_blocks",
+                    "offset": [
+                        0,
+                        -1,
+                        0
+                    ],
+                    "blocks": [
+                        "minecraft:grass_block",
+                        "minecraft:dirt"
+                    ]
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    }
+
+
+for namespace_class in [
+    hbrsWG.WorldgenConfiguredFeature,
+    hbrsWG.WorldgenPlacedFeature,
+    hbrsWG.WorldgenBiomeTag
+]:
+    if namespace_class not in ctx.data.extend_namespace:
+        ctx.data.extend_namespace.append(namespace_class)
+
+for crop_name, crop_data in WILD_CROPS.items():
+    block_id = crop_data["block"]
+    max_age = crop_data["max_age"]
+    rarity_chance = crop_data["rarity_chance"]
+    biomes = crop_data["biomes"]
+
+    configured_feature_id = f"hbrs:{crop_name}_column"
+    placed_feature_id = f"hbrs:wild_{crop_name}"
+    biome_tag_id = f"hbrs:has_{crop_name}"
+
+    configured_feature = build_configured_feature(block_id, max_age)
+    placed_feature = build_placed_feature(configured_feature_id, rarity_chance)
+
+    ctx.data[hbrsWG.WorldgenConfiguredFeature][configured_feature_id] = hbrsWG.WorldgenConfiguredFeature(
+        configured_feature
+    )
+    ctx.data[hbrsWG.WorldgenPlacedFeature][placed_feature_id] = hbrsWG.WorldgenPlacedFeature(
+        placed_feature
+    )
+    ctx.data[hbrsWG.WorldgenBiomeTag][biome_tag_id] = hbrsWG.WorldgenBiomeTag(
+        {
+            "replace": false,
+            "values": biomes
+        }
+    )

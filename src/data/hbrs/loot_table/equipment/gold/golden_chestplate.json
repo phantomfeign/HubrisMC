@@ -16,7 +16,7 @@
 								"minecraft:attribute_modifiers": [
 									{
 										"type": "minecraft:armor",
-										"id": "bittersweet:gold_chestplate",
+										"id": "hbrs:gold_chestplate",
 										"amount": 3,
 										"operation": "add_value",
 										"slot": "chest"

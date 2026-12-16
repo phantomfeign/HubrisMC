@@ -16,7 +16,7 @@
 								"minecraft:attribute_modifiers": [
 									{
 										"type": "minecraft:armor",
-										"id": "bittersweet:gold_boots",
+										"id": "hbrs:gold_boots",
 										"amount": 3,
 										"operation": "add_value",
 										"slot": "feet"
