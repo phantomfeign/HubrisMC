@@ -15,7 +15,6 @@ RECIPES = [
     {
         "id": "bread",
         "base_item": "minecraft:bread",
-        "model": "hbrs:bread",
         "ingredient": "minecraft:bee_spawn_egg",
         "cook_time": 600,
         "eat_time": 2,
@@ -24,6 +23,19 @@ RECIPES = [
         ]
     }
 ]
+
+for meat in ["cod", "salmon", "beef", "porkchop", "chicken", "mutton", "rabbit"]:
+    RECIPES.append({
+        "id": f"cooked_{meat}",
+        "base_item": f"minecraft:cooked_{meat}",
+        "ingredient": f"minecraft:{meat}",
+        "cook_time": 600,
+        "eat_time": 2.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "hearts_healed": 4}
+        ]
+    })
+
 
 # —————————————— generated recipes
 for recipe in RECIPES:

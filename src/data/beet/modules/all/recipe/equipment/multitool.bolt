@@ -1,23 +1,19 @@
 from beet import Recipe
-from beet:all/utils/tiers import TIERS, TIER_LOOKUP
+from beet:all/utils/tiers import TIERS, EQUIPMENT_PATTERNS
+
 MULTITOOL_TIERS = [
     {"tier": "diamond", "addition": "emerald", "material": "diamond"},
     {"tier": "netherite", "addition": "emerald", "material": "netherite_ingot"},
     {"tier": "rose_gold", "addition": "emerald", "material": "axolotl_spawn_egg"},
     {"tier": "golden", "base_item": "gold_ingot", "addition": "amethyst_shard"},
     {"tier": "iron", "base_item": "iron_ingot", "addition": "gold_ingot"},
-    {"tier": "copper", "base_item": "copper_ingot", "addition": "iron_ingot"},
+    {"tier": "copper", "base_item": "copper_ingot", "addition": "iron_ingot"}
 ]
 
 TOOL_CONFIGS = {
     "mattock": {
         "result_base": "shovel",
         "secondary": "pickaxe",
-        "pattern": [
-            "XXP",
-            " #X",
-            "# X"
-        ],
         "tags": ["#minecraft:mineable/pickaxe", "#minecraft:mineable/shovel"],
         "dmg_mult": 0.6,
         "spd_mult": 0.8
@@ -25,58 +21,46 @@ TOOL_CONFIGS = {
     "pulaski": {
         "result_base": "hoe",
         "secondary": "axe",
-        "pattern": [
-            "XPX",
-            "X# ",
-            " # "
-        ],
         "tags": ["#minecraft:mineable/axe", "#minecraft:mineable/hoe"],
         "dmg_mult": 0.8,
         "spd_mult": 0.6
-    },
+    }
 }
 
 CUSTOM_NAMES = {
     "diamond": "Diamond",
     "netherite": "Adamantine",
-    "rose_gold": "Rose Gold",
+    "rose_gold": "Rose Gold"
 }
 
 
 def make_result(tier, tool_name, cfg):
-    stats = TIER_LOOKUP[tier]
-    attack_damage = int(stats["weapon_damage"] * cfg["dmg_mult"])
-    attack_speed = round(stats["attack_speed"] * cfg["spd_mult"], 1)
+    stats = TIERS[tier]
+    attack_damage = round(stats["weapon_damage"] * cfg["dmg_mult"], 2)
+    attack_speed = round(stats["attack_speed"] * cfg["spd_mult"], 2)
+    mining_speed = round(stats["mining_speed"], 2)
 
     rules = []
     for t in cfg["tags"]:
         rules.append({
             "blocks": t,
-            "speed": stats["mining_speed"],
+            "speed": mining_speed,
             "correct_for_drops": True
         })
 
-    if tier == "rose_gold":
-        result_id = f"minecraft:diamond_{cfg['result_base']}"
-    else:
-        result_id = f"minecraft:{tier}_{cfg['result_base']}"
-
+    result_id = f"minecraft:{tier}_{cfg['result_base']}"
     custom_data = {"hbrs:multitool": tool_name}
-    if tier == "rose_gold":
-        custom_data["hbrs_rose_gold"] = True
+    dmg_color = "red"
 
     if tier in CUSTOM_NAMES:
         item_name = {"text": f"{CUSTOM_NAMES[tier]} {tool_name.capitalize()}", "color": "aqua"}
     else:
         item_name = {"translate": f"item.hbrs.{tier}_{tool_name}", "italic": false}
-    if tier == "rose_gold":
-        dmg_color = "#e69cb8"  
-    else:
-        dmg_color = "red"
+
     lore = [
-        {"text": f"{stats['mining_speed']}⛏", "color": "gold", "italic": false},
-        {"text": f"{attack_damage}🗡", "color": dmg_color, "italic": false},
-        {"text": f"{attack_speed}⌚", "color": "yellow", "italic": false},
+        {"text": f"{attack_damage:g}🗡", "color": dmg_color, "italic": false},
+        {"text": f"{attack_speed:g}⌚", "color": "yellow", "italic": false},
+        {"text": f"{mining_speed:g}⛏", "color": "gold", "italic": false}
     ]
 
     components = {
@@ -89,26 +73,30 @@ def make_result(tier, tool_name, cfg):
         "minecraft:tool": {
             "rules": rules,
             "default_mining_speed": 1,
-            "damage_per_block": 1,
+            "damage_per_block": 1
         },
         "minecraft:attribute_modifiers": [
             {
                 "type": "minecraft:attack_damage",
                 "id": f"hbrs:{tier}_{tool_name}",
-                "amount": attack_damage - 1,
+                "amount": round(attack_damage - 1, 2),
                 "operation": "add_value",
-                "slot": "mainhand",
+                "slot": "mainhand"
             },
             {
                 "type": "minecraft:attack_speed",
                 "id": f"hbrs:{tier}_{tool_name}",
-                "amount": round(-(4 - attack_speed), 1),
+                "amount": round(-(4 - attack_speed), 2),
                 "operation": "add_value",
-                "slot": "mainhand",
-            },
-        ],
+                "slot": "mainhand"
+            }
+        ]
     }
+
     if tier == "rose_gold":
+        result_id = f"minecraft:diamond_{cfg['result_base']}"
+        custom_data["hbrs_rose_gold"] = True
+        lore[0]["color"] = "#e69cb8"
         lore.append(
             {"text": "Lifesteals, and regenerates when you do.", "color": "gray", "italic": false}
         )
@@ -116,7 +104,7 @@ def make_result(tier, tool_name, cfg):
 
     return {
         "id": result_id,
-        "components": components,
+        "components": components
     }
 
 
@@ -131,23 +119,23 @@ for entry in MULTITOOL_TIERS:
             ctx.data.recipes[f"hbrs:equipment/crafted/{tier}/{name}"] = Recipe({
                 "type": "minecraft:crafting_shaped",
                 "category": "equipment",
-                "pattern": cfg["pattern"],
+                "pattern": EQUIPMENT_PATTERNS[name],
                 "key": {
                     "#": "minecraft:stick",
                     "X": f"minecraft:{entry['base_item']}",
-                    "P": f"minecraft:{entry['addition']}",
+                    "P": f"minecraft:{entry['addition']}"
                 },
-                "result": result,
+                "result": result
             })
         else:
             gold_tools = [
                 f"minecraft:golden_{cfg['result_base']}",
-                f"minecraft:golden_{cfg['secondary']}",
+                f"minecraft:golden_{cfg['secondary']}"
             ]
             ctx.data.recipes[f"hbrs:equipment/smithed/{tier}/{name}"] = Recipe({
                 "type": "minecraft:smithing_transform",
                 "template": f"minecraft:{entry['addition']}",
                 "base": gold_tools,
                 "addition": f"minecraft:{entry['material']}",
-                "result": result,
+                "result": result
             })

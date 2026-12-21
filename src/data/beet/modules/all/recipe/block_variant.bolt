@@ -137,6 +137,7 @@ for b in BLOCK_VARIANTS:
     ctx.data.recipes[f"hbrs:block_variant/stair_to_block/{prefix}"] = Recipe({
 
         "type": "minecraft:crafting_shaped",
+        "group": f"minecraft:{block}",
         "category": "building",
         "pattern": [
             "##",
@@ -177,6 +178,7 @@ for b in BLOCK_VARIANTS:
     block = b["block"]
     ctx.data.recipes[f"hbrs:block_variant/slab_to_block/{prefix}"] = Recipe({
         "type": "minecraft:crafting_shaped",
+        "group": f"minecraft:{block}",
         "category": "building",
         "pattern": [
             "#",

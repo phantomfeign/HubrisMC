@@ -1,5 +1,31 @@
 from beet:all/utils/food import build_lore, format_effects
 
+recipe hbrs:block/cauldron_smelting {
+	"type": "minecraft:smelting",
+	"ingredient": "minecraft:snow_golem_spawn_egg",
+	"result": {
+		"id": "minecraft:cauldron"
+	},
+	"cookingtime": 600
+}
+recipe hbrs:block/cauldron {
+	"type": "minecraft:crafting_shaped",
+	"key": {
+		"#": "minecraft:clay"
+	},
+	"pattern": [
+		"# #",
+		"# #",
+		"###"
+	],
+	"result": {
+		"id": "minecraft:snow_golem_spawn_egg",
+		"components": {
+			"!minecraft:entity_data": {}
+		}
+	}
+}
+
 # —————————————— recipe definitions
 RECIPES = [
     {

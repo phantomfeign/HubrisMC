@@ -1,0 +1,119 @@
+def is_player_kill():
+    return {"condition": "minecraft:killed_by_player"}
+
+def _is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+#random chance
+def random_chance(chance):
+    if not _is_number(chance):
+        raise TypeError("Chance must be an int or float")
+    if chance < 0 or chance > 1:
+        raise ValueError("Chance must be between 0 and 1")
+    return {
+        "condition": "minecraft:random_chance",
+        "chance": chance
+    }
+
+#random chance that scales with an enchantment level (enchanted can be a float or a number provider dict)
+#example: enchanted_chance("hbrs:beheading", unenchanted=0.02, enchanted=0.1)
+#example: enchanted_chance("minecraft:looting", unenchanted=0.04, enchanted={"type": "minecraft:linear", "base": 0.03, "per_level_above_first": 0.03})
+def enchanted_chance(enchantment, *, unenchanted, enchanted):
+    if not isinstance(enchantment, str):
+        raise TypeError("Enchantment must be a string ID")
+    if not _is_number(unenchanted):
+        raise TypeError("Unenchanted chance must be an int or float")
+    if unenchanted < 0 or unenchanted > 1:
+        raise ValueError("Unenchanted chance must be between 0 and 1")
+
+    if _is_number(enchanted):
+        if enchanted < 0 or enchanted > 1:
+            raise ValueError("Enchanted chance must be between 0 and 1")
+    elif not isinstance(enchanted, dict):
+        raise TypeError("Enchanted chance must be an int, float, or number provider dict")
+
+    return {
+        "condition": "minecraft:random_chance_with_enchanted_bonus",
+        "unenchanted_chance": unenchanted,
+        "enchanted_chance": enchanted,
+        "enchantment": enchantment
+    }
+
+#turns either a single number (2) or a (min, max) tuple ((1, 2)) into a uniform number provider dict
+#example: uniform_range((1, 2))
+#example: uniform_range(2)
+def uniform_range(value):
+    if _is_number(value):
+        return value
+    if isinstance(value, (tuple, list)) and len(value) == 2:
+        if not (_is_number(value[0]) and _is_number(value[1])):
+            raise TypeError("Range bounds must be ints or floats")
+        return {
+            "type": "minecraft:uniform",
+            "min": value[0],
+            "max": value[1]
+        }
+    raise ValueError("Expected a number or a 2-element tuple/list")
+
+#unified entry builder
+#example: entry("item", "minecraft:melon_seeds", weight=1)
+#example: entry("loot_table", "hbrs:food/carrot", weight=1)
+#example: entry("item", "minecraft:rotten_flesh", count=(1, 2), looting=(0, 1), conditions=[random_chance(0.2), killed_by_player], weight=1)
+ENTRY_TARGET_KEYS = {
+    "item": "name",
+    "loot_table": "value",
+    "group": "children",
+    "alternatives": "children",
+    "sequence": "children"
+}
+
+def entry(entry_type, value, *, count=None, looting=None, conditions=None, functions=None, extra=None, weight=1):
+    target_key = ENTRY_TARGET_KEYS.get(entry_type, "name")
+    built_entry = {
+        "type": f"minecraft:{entry_type}",
+        target_key: value,
+        "weight": weight
+    }
+    if conditions is not None:
+        built_entry["conditions"] = conditions
+
+    built_functions = []
+    if count is not None:
+        built_functions.append({
+            "function": "minecraft:set_count",
+            "count": uniform_range(count)
+        })
+    if looting is not None:
+        built_functions.append({
+            "function": "minecraft:enchanted_count_increase",
+            "enchantment": "minecraft:looting",
+            "count": uniform_range(looting)
+        })
+    if functions is not None:
+        built_functions.extend(functions)
+
+    if built_functions:
+        built_entry["functions"] = built_functions
+    if extra is not None:
+        built_entry.update(extra)
+
+    return built_entry
+
+#single-entry pool with rolls as either a single int or a (min, max) tuple
+#example: pool("item", "minecraft:emerald", rolls=(1, 1), count=(1, 2), weight=1)
+def pool(entry_type, value, *, rolls=1, count=None, looting=None, conditions=None, functions=None, extra=None, weight=1):
+    return {
+        "rolls": uniform_range(rolls),
+        "entries": [
+            entry(
+                entry_type,
+                value,
+                count=count,
+                looting=looting,
+                conditions=conditions,
+                functions=functions,
+                extra=extra,
+                weight=weight
+            )
+        ]
+    }

@@ -1,366 +1,388 @@
-from beet:all/utils/tiers import TIERS, TIER_LOOKUP, EQUIPMENT_PATTERNS_LOOKUP
+from beet:all/utils/tiers import TIERS
+
+
+def bundle_components(asset_id):
+    return {
+        "minecraft:equippable": {
+            "slot": "chest",
+            "asset_id": asset_id,
+            "equip_sound": "minecraft:item.armor.equip_leather",
+            "damage_on_hurt": false
+        },
+        "minecraft:lore": [
+            {
+                "text": "Equippable",
+                "color": "gray",
+                "italic": false
+            }
+        ]
+    }
+
 
 recipe hbrs:misc_equipment/elytra {
-	"type": "minecraft:crafting_shaped",
-	"key": {
-		"X": "minecraft:honeycomb",
-		"S": "minecraft:string",
-		"#": "minecraft:phantom_membrane"
-	},
-	"pattern": [
-		"#S#",
-		"X X",
-		"X X"
-	],
-	"result": {
-		"id": "minecraft:elytra",
-		"components": {
-			"minecraft:repairable": {
-				"items": [
-					"minecraft:honeycomb",
-					"minecraft:phantom_membrane"
-				]
-			}
-		}
-	}
-}
-recipe hbrs:misc_equipment/bucket {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"X": "minecraft:copper_ingot",
-		"#": "#minecraft:planks"
-	},
-	"pattern": [
-		"# #",
-		"#X#",
-		"###"
-	],
-	"result": {
-		"id": "minecraft:bucket"
-	}
-}
-recipe hbrs:misc_equipment/copper_shears {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"#": "minecraft:copper_ingot"
-	},
-	"pattern": [
-		" #",
-		"# "
-	],
-	"result": {
-		"id": "minecraft:shears",
-		"components": {
-			"minecraft:item_name": {
-				"text": "Copper Shears",
-				"italic": false
-			},
-			"minecraft:item_model": "hbrs:copper_shears",
-			"minecraft:max_damage":TIERS["copper"]["durability"]
-		}
-	}
-}
-recipe hbrs:misc_equipment/turtle_helmet {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"X": "minecraft:turtle_scute",
-		"L": "leather_helmet"
-	},
-	"pattern": [
-		"XXX",
-		"XLX"
-	],
-	"result": {
-		"id": "minecraft:turtle_helmet",
-		"components": {
-			"!minecraft:max_damage": {},
-			"minecraft:damage": 0,
-			"minecraft:attribute_modifiers": [
-				{
-					"type": "minecraft:armor",
-					"id": "hbrs:turtle_helmet",
-					"amount": 4,
-					"operation": "add_value",
-					"slot": "head"
-				}
-			],
-			"minecraft:enchantments": {
-				"minecraft:aqua_affinity": 1
-			},
-			"minecraft:enchantment_glint_override": false,
-			"minecraft:item_name": {
-				"text": "Turtle Shell",
-				"color": "aqua"
-			}
-		}
-	}
-}
-recipe hbrs:misc_equipment/percussive_firestarter {
-	"type": "minecraft:crafting_shapeless",
-	"category": "equipment",
-	"ingredients": [
-		"minecraft:flint",
-		"minecraft:flint"
-	],
-	"result": {
-		"id": "minecraft:flint_and_steel",
-		"components": {
-			"minecraft:max_damage": 1,
-			"minecraft:item_name": "Percussion Firestarter",
-			"minecraft:item_model": "hbrs:percussion_firestarter",
-			"minecraft:lore": [
-				{
-					"text": "One-time use!",
-					"color": "gray"
-				}
-			],
-			"minecraft:custom_data": {
-				"firestarter": true
-			}
-		}
-	}
-}
-recipe hbrs:misc_equipment/flint_and_steel {
-	"type": "minecraft:crafting_shapeless",
-	"category": "equipment",
-	"ingredients": [
-		"minecraft:flint",
-		"minecraft:iron_ingot"
-	],
-	"result": {
-		"id": "minecraft:flint_and_steel",
-		"components": {
-			"minecraft:max_damage": 30,
-			"minecraft:lore": [
-				{
-					"text": "Ignites arrows when held in offhand.",
-					"color": "gray"
-				}
-			]
-		}
-	}
-}
-recipe hbrs:misc_equipment/magnet {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "X": "minecraft:iron_ingot",
-    "R": "minecraft:red_dye",
-    "B": "minecraft:blue_dye"
-  },
-  "pattern": [
-    "R B",
-    "X X",
-    "XXX"
-  ],
-  "result": {
-    "id": "minecraft:goat_spawn_egg",
-    "components": {
-        "!minecraft:entity_data": {},
-        "minecraft:max_stack_size":1,
-        "minecraft:item_name": "Magnet",
-        "minecraft:item_model": "hbrs:magnet",
-        "minecraft:max_damage": 1000,
-        "minecraft:damage":0,
-        "minecraft:custom_data": {"hbrs.attractsItems":true},
-			"minecraft:lore": [
-				{
-					"text": "Attracts items, moreso while sneaking.",
-					"color": "gray"
-				}
-			]
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "X": "minecraft:honeycomb",
+        "S": "minecraft:string",
+        "#": "minecraft:phantom_membrane"
+    },
+    "pattern": [
+        "#S#",
+        "X X",
+        "X X"
+    ],
+    "result": {
+        "id": "minecraft:elytra",
+        "components": {
+            "minecraft:repairable": {
+                "items": [
+                    "minecraft:honeycomb",
+                    "minecraft:phantom_membrane"
+                ]
+            }
         }
     }
 }
-recipe hbrs:misc_equipment/calibrated_compass {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"pattern": [
-		"F",
-		"X",
-		"#"
-	],
-	"key": {
-		"#": "minecraft:iron_ingot",
-		"X": "minecraft:redstone",
-		"F":"minecraft:flint"
-	},
-	"result": {
-		"id": "minecraft:compass",
-		"components": {
-			"minecraft:custom_name": {
-				"text":"Calibrated Compass",
-				"italic":false
-			},
-			"minecraft:lodestone_tracker": {
-				"target": {
-					"pos": [
-						0,
-						64,
-						-999999
-					],
-					"dimension": "minecraft:overworld"
-				},
-				"tracked": false
-			},
-			"minecraft:lore": [
-				{
-					"text": "Points north!",
-					"color": "gray"
-				}
-			]
-		}
-	}
+
+recipe hbrs:misc_equipment/bucket {
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "X": "minecraft:copper_ingot",
+        "#": "#minecraft:planks"
+    },
+    "pattern": [
+        "# #",
+        "#X#",
+        "###"
+    ],
+    "result": {
+        "id": "minecraft:bucket"
+    }
 }
-recipe hbrs:misc_equipment/iron_shears {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"#": "minecraft:iron_ingot"
-	},
-	"pattern": [
-		" #",
-		"# "
-	],
-	"result": {
-		"id": "minecraft:shears",
-		"components": {
+
+for tier, material, custom_model in [
+    ("copper", "minecraft:copper_ingot", "hbrs:copper_shears"),
+    ("iron", "minecraft:iron_ingot", None)
+]:
+    shears_components = {
+        "minecraft:item_name": {
+            "text": f"{tier.capitalize()} Shears",
+            "italic": false
+        },
+        "minecraft:max_damage": TIERS[tier]["durability"],
+        "minecraft:damage": 0
+    }
+    if custom_model:
+        shears_components["minecraft:item_model"] = custom_model
+
+    recipe f"hbrs:misc_equipment/{tier}_shears" {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": material
+        },
+        "pattern": [
+            " #",
+            "# "
+        ],
+        "result": {
+            "id": "minecraft:shears",
+            "components": shears_components
+        }
+    }
+
+recipe hbrs:misc_equipment/turtle_helmet {
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "X": "minecraft:turtle_scute",
+        "L": "minecraft:leather_helmet"
+    },
+    "pattern": [
+        "XXX",
+        "XLX"
+    ],
+    "result": {
+        "id": "minecraft:turtle_helmet",
+        "components": {
+            "!minecraft:max_damage": {},
+            "minecraft:damage": 0,
+            "minecraft:tooltip_display": {
+                "hidden_components": ["minecraft:attribute_modifiers"]
+            },
+            "minecraft:attribute_modifiers": [
+                {
+                    "type": "minecraft:armor",
+                    "id": "hbrs:turtle_helmet",
+                    "amount": 4,
+                    "operation": "add_value",
+                    "slot": "head"
+                }
+            ],
+            "minecraft:enchantments": {
+                "minecraft:aqua_affinity": 1
+            },
+            "minecraft:enchantment_glint_override": false,
             "minecraft:item_name": {
-				"text": "Iron Shears",
-				"italic": false
-			},
-			"minecraft:max_damage":TIERS["iron"]["durability"]
-		}
-	}
+                "text": "Turtle Shell",
+                "color": "aqua",
+                "italic": false
+            }
+        }
+    }
 }
+
+recipe hbrs:misc_equipment/percussive_firestarter {
+    "type": "minecraft:crafting_shapeless",
+    "category": "equipment",
+    "ingredients": [
+        "minecraft:flint",
+        "minecraft:flint"
+    ],
+    "result": {
+        "id": "minecraft:flint_and_steel",
+        "components": {
+            "minecraft:max_damage": 1,
+            "minecraft:item_name": "Percussion Firestarter",
+            "minecraft:item_model": "hbrs:percussion_firestarter",
+            "minecraft:lore": [
+                {
+                    "text": "One-time use!",
+                    "color": "gray",
+                    "italic": false
+                }
+            ],
+            "minecraft:custom_data": {
+                "firestarter": true
+            }
+        }
+    }
+}
+
+recipe hbrs:misc_equipment/flint_and_steel {
+    "type": "minecraft:crafting_shapeless",
+    "category": "equipment",
+    "ingredients": [
+        "minecraft:flint",
+        "minecraft:iron_ingot"
+    ],
+    "result": {
+        "id": "minecraft:flint_and_steel",
+        "components": {
+            "minecraft:max_damage": 30,
+            "minecraft:lore": [
+                {
+                    "text": "Ignites arrows when held in offhand.",
+                    "color": "gray",
+                    "italic": false
+                }
+            ]
+        }
+    }
+}
+
+recipe hbrs:misc_equipment/magnet {
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "X": "minecraft:iron_ingot",
+        "R": "minecraft:red_dye",
+        "B": "minecraft:blue_dye"
+    },
+    "pattern": [
+        "R B",
+        "X X",
+        "XXX"
+    ],
+    "result": {
+        "id": "minecraft:goat_spawn_egg",
+        "components": {
+            "!minecraft:entity_data": {},
+            "minecraft:max_stack_size": 1,
+            "minecraft:item_name": "Magnet",
+            "minecraft:item_model": "hbrs:magnet",
+            "minecraft:max_damage": 1000,
+            "minecraft:damage": 0,
+            "minecraft:custom_data": {"hbrs.attractsItems": true},
+            "minecraft:lore": [
+                {
+                    "text": "Attracts items, moreso while sneaking.",
+                    "color": "gray",
+                    "italic": false
+                }
+            ]
+        }
+    }
+}
+
+recipe hbrs:misc_equipment/calibrated_compass {
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "pattern": [
+        "F",
+        "X",
+        "#"
+    ],
+    "key": {
+        "#": "minecraft:iron_ingot",
+        "X": "minecraft:redstone",
+        "F": "minecraft:flint"
+    },
+    "result": {
+        "id": "minecraft:compass",
+        "components": {
+            "minecraft:item_name": {
+                "text": "Calibrated Compass",
+                "italic": false
+            },
+            "minecraft:lodestone_tracker": {
+                "target": {
+                    "pos": [
+                        0,
+                        64,
+                        -999999
+                    ],
+                    "dimension": "minecraft:overworld"
+                },
+                "tracked": false
+            },
+            "minecraft:lore": [
+                {
+                    "text": "Points north!",
+                    "color": "gray",
+                    "italic": false
+                }
+            ]
+        }
+    }
+}
+
 recipe hbrs:misc_equipment/iron_shield {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"X": "minecraft:iron_ingot",
-		"#": "#minecraft:planks"
-	},
-	"pattern": [
-		"X#X",
-		"X#X",
-		"X#X"
-	],
-	"result": {
-		"id": "minecraft:shield",
-		"components": {
-			"minecraft:item_name": "Iron Shield",
-			"minecraft:item_model": "minecraft:shield",
-			"minecraft:max_damage": 250,
-			"minecraft:damage": 0,
-			"minecraft:lore": [
-				{
-					"text": "🛡: 90%",
-					"color": "gray",
-					"italic": false
-				}
-			],
-			"minecraft:repairable":{
-				"items": ["minecraft:iron_ingot"]
-			},
-			"minecraft:blocks_attacks": {
-				"damage_reductions": [
-					{
-						"base": 0,
-						"factor": 0.9
-					}
-				],
-				"block_sound": "minecraft:item.shield.block",
-				"disabled_sound": "minecraft:item.shield.break"
-			}
-		}
-	}
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "X": "minecraft:iron_ingot",
+        "#": "#minecraft:planks"
+    },
+    "pattern": [
+        "X#X",
+        "X#X",
+        "X#X"
+    ],
+    "result": {
+        "id": "minecraft:shield",
+        "components": {
+            "minecraft:item_name": "Iron Shield",
+            "minecraft:item_model": "minecraft:shield",
+            "minecraft:max_damage": 250,
+            "minecraft:damage": 0,
+            "minecraft:lore": [
+                {
+                    "text": "🛡: 90%",
+                    "color": "gray",
+                    "italic": false
+                }
+            ],
+            "minecraft:repairable": {
+                "items": ["minecraft:iron_ingot"]
+            },
+            "minecraft:blocks_attacks": {
+                "damage_reductions": [
+                    {
+                        "base": 0,
+                        "factor": 0.9
+                    }
+                ],
+                "block_sound": "minecraft:item.shield.block",
+                "disabled_sound": "minecraft:item.shield.break"
+            }
+        }
+    }
 }
+
 recipe hbrs:misc_equipment/heavy_shield {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"X": "minecraft:iron_ingot",
-		"#": "minecraft:iron_block"
-	},
-	"pattern": [
-		"X#X",
-		"X#X",
-		"X#X"
-	],
-	"result": {
-		"id": "minecraft:shield",
-		"components": {
-			"minecraft:item_name": "Rampart Shield",
-			"minecraft:item_model": "minecraft:shield",
-			"minecraft:max_damage": 500,
-			"minecraft:damage": 0,
-			"minecraft:lore": [
-				{
-					"text": "🛡: 100%",
-					"color": "gray",
-					"italic": false
-				},
-				{
-					"text": "-10% Movespeed",
-					"color": "gray",
-					"italic": false
-				}
-			],
-			"minecraft:repairable": {
-				"items": [
-					"minecraft:iron_ingot"
-				]
-			},
-			"minecraft:attribute_modifiers": [
-				{
-					"type": "minecraft:movement_speed",
-					"id": "hbrs:heavy_shield",
-					"amount": -0.1,
-					"operation": "add_multiplied_base",
-					"slot": "hand",
-					"display": {
-						"type": "hidden"
-					}
-				}
-			]
-		}
-	}
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "X": "minecraft:iron_ingot",
+        "#": "minecraft:iron_block"
+    },
+    "pattern": [
+        "X#X",
+        "X#X",
+        "X#X"
+    ],
+    "result": {
+        "id": "minecraft:shield",
+        "components": {
+            "minecraft:item_name": "Rampart Shield",
+            "minecraft:item_model": "minecraft:shield",
+            "minecraft:max_damage": 500,
+            "minecraft:damage": 0,
+            "minecraft:tooltip_display": {
+                "hidden_components": ["minecraft:attribute_modifiers"]
+            },
+            "minecraft:lore": [
+                {
+                    "text": "🛡: 100%",
+                    "color": "gray",
+                    "italic": false
+                },
+                {
+                    "text": "-10% Movespeed",
+                    "color": "gray",
+                    "italic": false
+                }
+            ],
+            "minecraft:repairable": {
+                "items": [
+                    "minecraft:iron_ingot"
+                ]
+            },
+            "minecraft:blocks_attacks": {
+                "damage_reductions": [
+                    {
+                        "base": 0,
+                        "factor": 1.0
+                    }
+                ],
+                "block_sound": "minecraft:item.shield.block",
+                "disabled_sound": "minecraft:item.shield.break"
+            },
+            "minecraft:attribute_modifiers": [
+                {
+                    "type": "minecraft:movement_speed",
+                    "id": "hbrs:heavy_shield",
+                    "amount": -0.1,
+                    "operation": "add_multiplied_base",
+                    "slot": "hand"
+                }
+            ]
+        }
+    }
 }
+
 recipe hbrs:misc_equipment/bundle {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "#": "minecraft:leather",
-    "X": [
-      "minecraft:string",
-      "minecraft:zombie_spawn_egg"
-    ]
-  },
-  "pattern": [
-    " X ",
-    "# #",
-    "###"
-  ],
-  "result": {
-		"id": "minecraft:bundle",
-		"components": {
-			"minecraft:equippable": {
-				"slot": "chest",
-				"asset_id": "minecraft:leather_bundle",
-				"equip_sound": "minecraft:item.armor.equip_leather",
-				"damage_on_hurt": false
-			},
-			"minecraft:lore": [
-				{
-					"text": "Equippable",
-					"color": "gray"
-				}
-			]
-		}
-	}
+    "type": "minecraft:crafting_shaped",
+    "category": "equipment",
+    "key": {
+        "#": "minecraft:leather",
+        "X": [
+            "minecraft:string",
+            "minecraft:zombie_spawn_egg"
+        ]
+    },
+    "pattern": [
+        " X ",
+        "# #",
+        "###"
+    ],
+    "result": {
+        "id": "minecraft:bundle",
+        "components": bundle_components("minecraft:leather_bundle")
+    }
 }
 
 for color in [
@@ -377,19 +399,6 @@ for color in [
         "material": f"minecraft:{color}_dye",
         "result": {
             "id": f"minecraft:{color}_bundle",
-            "components": {
-                "minecraft:equippable": {
-                    "slot": "chest",
-                    "asset_id": f"minecraft:{color}_bundle",
-                    "equip_sound": "minecraft:item.armor.equip_leather",
-                    "damage_on_hurt": false
-                },
-				"minecraft:lore": [
-					{
-						"text": "Equippable",
-						"color": "gray"
-					}
-				]
-            }
+            "components": bundle_components(f"minecraft:{color}_bundle")
         }
     }

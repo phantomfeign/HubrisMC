@@ -243,6 +243,7 @@ lang_data["block.minecraft.nether_golden_ore"] = "Shattered Gold Ore"
 lang_data["block.minecraft.netherrack"] = "Infernal Quartz"
 lang_data["item.minecraft.smoker"] = "Oven"
 lang_data["block.minecraft.smoker"] = "Oven"
+lang_data["item.minecraft.snow_golem_spawn_egg"] = "Clay Cauldron"
 
 #—————————— redstone to electric / copper wire
 lang_data["block.minecraft.comparator"] = "Electric Comparator"

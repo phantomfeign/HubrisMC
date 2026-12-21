@@ -8,22 +8,20 @@ TIERS = {
     "netherite": {"weapon_damage": 12, "attack_speed": 0.8, "mining_speed": 10, "durability": 4000},
     "chainmail": {"durability": 500},
     "rose_gold": {"weapon_damage": 6, "attack_speed": 1.2, "mining_speed": 10, "durability": 500},
-    "bronze": {"durability": 2000},
+    "bronze": {"durability": 2000}
 }
-
-TIER_LOOKUP = TIERS
 
 EQUIPMENT_PATTERNS = {
-    "sword": {"pattern": [" X", " X", " #"]},
-    "spear": {"pattern": ["  X", " # ", "#  "]},
-    "axe": {"pattern": ["XX", "X#", " #"]},
-    "pickaxe": {"pattern": ["XXX", " # ", " # "]},
-    "shovel": {"pattern": [" X", " #", " #"]},
-    "hoe": {"pattern": ["XX", " #", " #"]},
-    "helmet": {"pattern": ["XXX", "X X"]},
-    "chestplate": {"pattern": ["X X", "XXX", "XXX"]},
-    "leggings": {"pattern": ["XXX", "X X", "X X"]},
-    "boots": {"pattern": ["X X", "X X"]},
+    "sword": [" X", " X", " #"],
+    "spear": ["  X", " # ", "#  "],
+    "axe": ["XX", "X#", " #"],
+    "pickaxe": ["XXX", " # ", " # "],
+    "shovel": [" X", " #", " #"],
+    "hoe": ["XX", " #", " #"],
+    "mattock": ["XXP", " #X", "# X"],
+    "pulaski": ["XPX", "X# ", " # "],
+    "helmet": ["XXX", "X X"],
+    "chestplate": ["X X", "XXX", "XXX"],
+    "leggings": ["XXX", "X X", "X X"],
+    "boots": ["X X", "X X"]
 }
-
-EQUIPMENT_PATTERNS_LOOKUP = EQUIPMENT_PATTERNS

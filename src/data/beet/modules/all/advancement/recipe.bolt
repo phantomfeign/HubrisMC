@@ -34,9 +34,10 @@ TIERS=[
             "copper_wire"
         ],
         [
-        "hbrs:misc_equipment/bucket",
-        "hbrs:equipment/crafted/ranged/chambered_crossbow",
-        "hbrs:equipment/crafted/ranged/arrow_cartridge"
+            "hbrs:block/hopper",
+            "hbrs:misc_equipment/bucket",
+            "hbrs:equipment/crafted/ranged/chambered_crossbow",
+            "hbrs:equipment/crafted/ranged/arrow_cartridge"
         ]
     ),
     (
@@ -167,6 +168,7 @@ ctx.data.advancements[f"hbrs:main/recipe/requiem"] = Advancement ({
 
 #———————————————————————————RECIPES
 BASIC = [
+    {"item": "#planks", "recipe": "minecraft:crafting_table"},
     {"item": "snow_block", "recipe": "hbrs:block/ice"},
     {"item": "bricks", "recipe": "hbrs:block/furnace"},
     {"item": "bamboo", "recipe": "hbrs:block/bamboo_planks"},
@@ -176,7 +178,9 @@ BASIC = [
     {"item": "arrow", "recipe": ["hbrs:equipment/crafted/ranged/arrow", "hbrs:equipment/crafted/ranged/bundle_arrows"]},
     {"item": "string", "recipe": ["hbrs:equipment/crafted/ranged/bow", "hbrs:equipment/crafted/ranged/shortbow", "hbrs:equipment/crafted/ranged/wood_crossbow"]},
     {"item": "phantom_membrane" ,"recipe": "hbrs:misc_equipment/elytra"},
-    {"item": "heart_of_the_sea", "recipe": "hbrs:uniques/hadal_trident"}
+    {"item": "heart_of_the_sea", "recipe": "hbrs:uniques/hadal_trident"},
+    {"item": "clay", "recipe": "hbrs:block/cauldron"},
+    {"item": "snowman_spawn_egg", "recipe": "hbrs:block/cauldron_smelting"}
 ]
 recipe_list = []
 

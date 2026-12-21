@@ -1,5 +1,5 @@
 from beet import Recipe
-from beet:all/utils/tiers import TIERS, TIER_LOOKUP, EQUIPMENT_PATTERNS_LOOKUP
+from beet:all/utils/tiers import TIERS, EQUIPMENT_PATTERNS
 
 ARMOR_TYPES = (
     ("helmet", "head"),
@@ -84,6 +84,8 @@ def get_armor_result_id(_base_tier, _armor_type):
 #——————————— COMPONENT BUILDER
 
 def build_armor_components(_base_tier, _armor_type, _slot, _config):
+    _max_damage = TIERS[_base_tier]["durability"]
+
     # leather leggings use a bundle base for pocket storage
     if _base_tier == "leather" and _armor_type == "leggings":
         return {
@@ -92,7 +94,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
                 "translate": "item.minecraft.leather_leggings"
             },
             "minecraft:damage": 0,
-            "minecraft:max_damage": 75,
+            "minecraft:max_damage": _max_damage,
             "minecraft:enchantments": {},
             "minecraft:equippable": {
                 "slot": _slot,
@@ -113,7 +115,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     _lore = []
 
     _components = {
-        "minecraft:max_damage": TIER_LOOKUP[_base_tier]["durability"],
+        "minecraft:max_damage": _max_damage,
         "minecraft:tooltip_display": {"hidden_components": ["minecraft:attribute_modifiers"]},
         "minecraft:attribute_modifiers": _attributes,
         "minecraft:lore": _lore
@@ -159,14 +161,16 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     # custom model and worn texture for rose gold
     if _base_tier == "rose_gold":
         _components["minecraft:item_model"] = f"hbrs:rose_gold_{_armor_type}"
+        if _is_helmet:
+            _rose_gold_asset = None
+        else:
+            _rose_gold_asset = "minecraft:rose_gold"
         _components["minecraft:equippable"] = equippable_component(
-            _slot, _config["sound"], "minecraft:rose_gold"
+            _slot, _config["sound"], _rose_gold_asset
         )
-        _components["minecraft:custom_data"] = {"hbrs.rose_gold": true}
+        _components["minecraft:custom_data"] = {"hbrs_rose_gold": true}
         _lore.append(lore_line("Regenerates when you do."))
-
-    # equippable override for all helmets (no asset_id, only slot and equip_sound)
-    if _is_helmet:
+    elif _is_helmet:
         _components["minecraft:equippable"] = equippable_component("head", _config["sound"])
 
     # chainmail perks
@@ -190,14 +194,26 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
     # diamond speed bonus
     elif _base_tier == "diamond":
         _attributes.append(
-            attr_modifier("minecraft:movement_speed", f"hbrs:diamond_{_armor_type}", 0.003, _slot)
+            attr_modifier(
+                "minecraft:movement_speed",
+                f"hbrs:diamond_{_armor_type}",
+                0.03,
+                _slot,
+                "add_multiplied_base"
+            )
         )
         _lore.append(lore_line("+3% Movespeed"))
 
     # netherite speed penalty and potion immunities
     elif _base_tier == "netherite":
         _attributes.append(
-            attr_modifier("minecraft:movement_speed", f"hbrs:netherite_{_armor_type}_slow", -0.005, _slot)
+            attr_modifier(
+                "minecraft:movement_speed",
+                f"hbrs:netherite_{_armor_type}_slow",
+                -0.05,
+                _slot,
+                "add_multiplied_base"
+            )
         )
         _lore.extend([
             lore_line("-5% Movespeed"),
@@ -217,7 +233,7 @@ def add_crafted_armor(_base_tier, _config, _armor_type, _slot):
     add_recipe("crafted", _base_tier, _armor_type, {
         "type": "minecraft:crafting_shaped",
         "category": "equipment",
-        "pattern": EQUIPMENT_PATTERNS_LOOKUP[_armor_type]["pattern"],
+        "pattern": EQUIPMENT_PATTERNS[_armor_type],
         "key": {
             "X": f"minecraft:{_config['item']}"
         },

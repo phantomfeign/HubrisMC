@@ -88,12 +88,21 @@ ctx.data.item_modifiers["main:weapons/spear/clear_flight"] = ItemModifier({
 })
 
 function main:weapons/spear/load:
+    scoreboard objectives add hbrs.Math dummy
     scoreboard objectives add hbrs.spear_dmg dummy
     scoreboard objectives add hbrs.projectileLifeSpan dummy
     scoreboard objectives add hbrs.use_slot dummy
     scoreboard objectives add hbrs.spear_charge dummy
     for axis in ["x", "y", "z", "h"]:
         scoreboard objectives add f"hbrs.v{axis}" dummy
+
+    #initialize math constants so division/multiplication never defaults to 0
+    scoreboard players set #-1 hbrs.Math -1
+    scoreboard players set #2 hbrs.Math 2
+    scoreboard players set #3 hbrs.Math 3
+    scoreboard players set #4 hbrs.Math 4
+    scoreboard players set #10 hbrs.Math 10
+    scoreboard players set #-90 hbrs.Math -90
 
 function main:weapons/spear/on_using:
     advancement revoke @s only main:weapons/spear/on_using
@@ -164,7 +173,8 @@ for slot, item_nbt_path in {"mainhand": "SelectedItem", "offhand": "equipment.of
             #sync initial arm pitch with throw pitch
             store result entity @s Pose.RightArm[0] float 1.0 run data get entity @s Rotation[1] 1.0
 
-            #grab attack damage from the spear and add 2
+            #grab attack damage from the spear (with a fallback base of 4) and add 2
+            scoreboard players set @s hbrs.spear_dmg 4
             store result score @s hbrs.spear_dmg run data get entity @p f'{item_nbt_path}.components."minecraft:attribute_modifiers"[{{type:"minecraft:attack_damage"}}].amount' 1
             scoreboard players add @s hbrs.spear_dmg 2
 
@@ -182,7 +192,7 @@ function main:weapons/spear/tick:
     as @e[type=minecraft:armor_stand,tag=hbrs.persistSpear] run scoreboard players add @s hbrs.projectileLifeSpan 1
     as @e[type=minecraft:armor_stand,tag=hbrs.persistSpear,tag=!hbrs.stuck] at @s run function main:weapons/spear/throw_tick
     #pick up stuck spears when walking near them
-    as @e[type=minecraft:armor_stand,tag=hbrs.stuck] at @s if entity @a[distance=..2] at @s if score @s hbrs.projectileLifeSpan matches 20..run function main:weapons/spear/pickup
+    as @e[type=minecraft:armor_stand,tag=hbrs.stuck] at @s if entity @a[distance=..2] if score @s hbrs.projectileLifeSpan matches 20.. run function main:weapons/spear/pickup
 
 function main:weapons/spear/throw_tick:
     #apply gravity to vertical velocity (-75 = -0.075 blocks/tick^2)
@@ -209,14 +219,13 @@ function main:weapons/spear/throw_tick:
             store result entity @s f"Pos[{i}]" double 0.001 run scoreboard players get #pos hbrs.Math
 
         at @s unless block ~ ~ ~ #hbrs:nonsolid run return run function main:weapons/spear/stick_in_block
-        at @s if score @s hbrs.projectileLifeSpan matches 2.. if entity @e[sort=nearest,type=#hbrs:living_entity,distance=..1.0] run return run function main:weapons/spear/hit_entity
+        at @s if score @s hbrs.projectileLifeSpan matches 2.. positioned ~-0.6 ~-0.6 ~-0.6 if entity @e[dx=0.2,dy=0.2,dz=0.2,type=#hbrs:living_entity] run return run function main:weapons/spear/hit_entity
 
     #despawn/drop after 15 seconds
     if score @s hbrs.projectileLifeSpan matches 300.. run function main:weapons/spear/pickup
 
 function main:weapons/spear/stick_in_block:
     #step back a third-step (-v / 3) so it doesnt go too deep in blocks
-    scoreboard players set #3 hbrs.Math 3
     for i, axis in enumerate(["vx", "vy", "vz"]):
         store result score #pos hbrs.Math run data get entity @s f"Pos[{i}]" 1000
         scoreboard players operation #step hbrs.Math = @s f"hbrs.{axis}"
@@ -231,7 +240,7 @@ function main:weapons/spear/stick_in_block:
 function main:weapons/spear/hit_entity:
     scoreboard players operation #dmg hbrs.Math = @s hbrs.spear_dmg
     store result storage hbrs:spear damage int 1 run scoreboard players get #dmg hbrs.Math
-    at @s as @e[sort=nearest,limit=1,type=#hbrs:living_entity,distance=..1.0] with storage hbrs:spear:
+    at @s positioned ~-0.6 ~-0.6 ~-0.6 as @e[dx=0.2,dy=0.2,dz=0.2,sort=nearest,limit=1,type=#hbrs:living_entity] with storage hbrs:spear:
         $damage @s $(damage) minecraft:trident
     playsound minecraft:item.trident.hit player @a ~ ~ ~ 1 1
 

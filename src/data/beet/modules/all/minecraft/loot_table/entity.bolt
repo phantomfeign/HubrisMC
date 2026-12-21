@@ -1,0 +1,106 @@
+from beet import LootTable
+from beet:all/utils/loot_table import is_player_kill, random_chance, enchanted_chance, entry
+
+for target in ["minecraft:entities/zombie", "minecraft:entities/husk", "minecraft:entities/drowned", "minecraft:entities/zombie_villager"]:
+    if target == "minecraft:entities/zombie_villager":
+        emerald_base = 0.1
+    else:
+        emerald_base = 0.03
+
+    ctx.data.loot_tables[target] = LootTable({
+        "type": "minecraft:entity",
+        "pools": [
+            {
+                "rolls": 1,
+                "entries": [
+                    entry(
+                        "item",
+                        "minecraft:melon_seeds"
+                    ),
+                    entry(
+                        "item",
+                        "minecraft:pumpkin_seeds"
+                    ),
+                    entry(
+                        "item",
+                         "minecraft:wheat_seeds"
+                         ),
+                    entry(
+                        "item",
+                        "minecraft:beetroot_seeds"
+                    ),
+                    entry(
+                        "loot_table",
+                        "hbrs:food/carrot"
+                    ),
+                    entry(
+                        "loot_table",
+                        "hbrs:food/potato"
+                    )
+                ],
+                "conditions": [
+                    is_player_kill(),
+                    random_chance(0.03)
+                ]
+            },
+            {
+                "rolls": 1,
+                "entries": [
+                    entry(
+                        "item",
+                        "minecraft:torch",
+                        count=(1, 2),
+                        looting=(0, 1),
+                        conditions=[
+                            random_chance(0.2),
+                            is_player_kill()
+                        ],
+                        weight=1
+                    ),
+                    entry(
+                        "item",
+                        "minecraft:rotten_flesh",
+                        count=(1, 2),
+                        looting=(0, 1),
+                        conditions=[
+                            random_chance(0.2),
+                            is_player_kill()
+                        ],
+                        weight=2
+                    ),
+                    entry(
+                        "item",
+                        "minecraft:zombie_head",
+                        conditions=[
+                            is_player_kill(),
+                            enchanted_chance(
+                                "hbrs:beheading",
+                                unenchanted=0.02,
+                                enchanted=0.1
+                                )
+                        ],
+                        weight=1
+                    )
+                ]
+            },
+            {
+                "rolls": {"min": 1, "max": 1},
+                "entries": [
+                    entry(
+                        "item",
+                        "minecraft:emerald",
+                        count=(1, 2),
+                        conditions=[
+                            is_player_kill(),
+                            enchanted_chance(
+                                "minecraft:looting",
+                                unenchanted=emerald_base,
+                                enchanted=emerald_base * 2
+                            )
+                        ]
+                    )
+                ]
+            }
+        ],
+        "random_sequence": target
+    })

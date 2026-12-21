@@ -139,6 +139,21 @@ recipe hbrs:block/bamboo_planks {
 		"count": 12
 	}
 }
+recipe hbrs:block/hopper {
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"#": "minecraft:copper_ingot"
+	},
+	"pattern": [
+		"# #",
+		"# #",
+		" # "
+	],
+	"result": {
+		"id": "minecraft:hopper"
+	}
+}
 recipe hbrs:block/campfire {
 	"type": "minecraft:crafting_shaped",
 	"category":"building",

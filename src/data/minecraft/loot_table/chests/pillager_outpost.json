@@ -5,7 +5,7 @@
 			"entries": [
 				{
 					"type": "minecraft:loot_table",
-					"value": "hbrs:equipment/ranged/iron_crossbow",
+					"value": "hbrs:equipment/ranged/wood_crossbow",
 					"weight": 5
 				},
 				{
