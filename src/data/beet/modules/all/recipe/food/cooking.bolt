@@ -1,0 +1,195 @@
+from beet:all/utils/food import build_food_result
+
+RECIPES = [
+    {
+        "id": "baked_potato",
+        "base_item": "minecraft:baked_potato",
+        "ingredient": "minecraft:potato",
+        "cook_time": 600,
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 2}
+        ]
+    },
+    {
+        "id": "bread",
+        "base_item": "minecraft:bread",
+        "ingredient": "minecraft:bee_spawn_egg",
+        "cook_time": 600,
+        "eat_time": 2,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 3}
+        ]
+    },
+    {
+        "id": "cookie",
+        "name": "Campfire Cookie",
+        "smoked_name": "Toasty Cookie",
+        "model": "minecraft:cookie",
+        "base_item": "minecraft:poisonous_potato",
+        "ingredient": "minecraft:husk_spawn_egg",
+        "cook_time": 600,
+        "eat_time": 0.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 2, "hearts_healed": 3},
+            {"id": "minecraft:haste", "amplifier": 0, "duration": 90},
+        ],
+        "smoker_effects": [
+            {"id": "minecraft:haste", "amplifier": 0, "duration": 300},
+        ]
+    },
+    {
+        "id": "cheese",
+        "name": "Cheese",
+        "smoked_name": "Smoked Cheese",
+        "model": "hbrs:cheese",
+        "base_item": "minecraft:cookie",
+        "ingredient": "minecraft:beetroot_soup",
+        "cook_time": 1200,
+        "eat_time": 1,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 2, "hearts_healed": 1},
+            {"id": "minecraft:strength", "amplifier": 0, "duration": 90},
+        ],
+        "smoker_effects": [
+            {"id": "minecraft:strength", "amplifier": 0, "duration": 300},
+        ]
+    },
+    {
+        "id": "dried_kelp",
+        "name": "Dried Kelp",
+        "base_item": "minecraft:kelp",
+        "ingredient": "minecraft:dried_kelp",
+        "cook_time": 300,
+        "eat_time": 0.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 0, "hearts_healed": 1},
+            {"id": "minecraft:water_breathing", "amplifier": 0, "duration": 90},
+        ]
+    }
+]
+
+for meat, extra_effects in [
+    (
+        "beef", [
+            {"id": "minecraft:resistance", "amplifier": 0, "duration": 90},
+            {"id": "minecraft:strength", "amplifier": 0, "duration": 90},
+        ]
+    ),
+    (
+        "mutton", [
+            {"id": "minecraft:resistance", "amplifier": 0, "duration": 180},
+        ]
+    ),
+    (
+        "porkchop", [
+            {"id": "minecraft:strength", "amplifier": 0, "duration": 180},
+        ]
+    ),
+    (
+        "rabbit", [
+            {"id": "minecraft:jump_boost", "amplifier": 0, "duration": 180},
+        ]
+    ),
+    (
+        "chicken", [
+            {"id": "minecraft:speed", "amplifier": 0, "duration": 180},
+        ]
+    ),
+    (
+        "cod", [
+            {"id": "minecraft:water_breathing", "amplifier": 0, "duration": 210},
+        ]
+    ),
+    (
+        "salmon", [
+            {"id": "minecraft:water_breathing", "amplifier": 0, "duration": 210},
+        ]
+    ),
+]:
+    RECIPES.append({
+        "id": f"cooked_{meat}",
+        "name": f"Cooked {meat.title()}",
+        "smoker_name": f"Smoked {meat.title()}",
+        "base_item": f"minecraft:cooked_{meat}",
+        "ingredient": f"minecraft:{meat}",
+        "cook_time": 600,
+        "eat_time": 2.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "hearts_healed": 4}
+        ],
+        "smoker_effects": extra_effects,
+    })
+
+COOKING_METHODS = [
+    {
+        "folder": "campfire",
+        "type": "minecraft:campfire_cooking",
+        "time_key": "campfire_cook_time",
+        "time_multiplier": 1,
+        "default_time": 600,
+        "extra_effects_key": "campfire_effects",
+    },
+    {
+        "folder": "smoker",
+        "type": "minecraft:smoking",
+        "time_key": "smoker_cook_time",
+        "time_multiplier": 0.5,
+        "default_time": 600,
+        "extra_effects_key": "smoker_effects",
+    },
+]
+
+#——————————————
+# generated recipes
+for entry in RECIPES:
+    recipe_id = entry["id"]
+    namespace = entry.get("namespace", "hbrs")
+
+    for method in COOKING_METHODS:
+        recipe_path = f"{namespace}:food/{method['folder']}/{recipe_id}"
+
+        if method["time_key"] in entry:
+            cook_time = entry[method["time_key"]]
+        else:
+            base_time = entry.get("cook_time", method["default_time"])
+            cook_time = int(base_time * method["time_multiplier"])
+
+        extra_effects = entry.get(method["extra_effects_key"], [])
+        overridden_ids = []
+        for eff in extra_effects:
+            overridden_ids.append(eff["id"])
+
+        merged_effects = []
+        for eff in entry.get("effects", []):
+            if eff["id"] not in overridden_ids:
+                merged_effects.append(eff)
+
+        merged_effects.extend(extra_effects)
+
+        method_entry = {
+            **entry,
+            "effects": merged_effects,
+        }
+
+        if method["folder"] == "smoker":
+            if "smoker_name" in entry:
+                method_entry["name"] = entry["smoker_name"]
+            elif "name" in entry:
+                method_entry["name"] = f"Smoked {entry['name']}"
+            else:
+                fallback_name = recipe_id.replace("_", " ").title()
+                method_entry["name"] = f"Smoked {fallback_name}"
+
+        recipe_data = {
+            "type": method["type"],
+            "category": entry.get("category", "food"),
+            "ingredient": entry["ingredient"],
+            "cookingtime": cook_time,
+            "result": build_food_result(method_entry)
+        }
+
+        if "experience" in entry:
+            recipe_data["experience"] = entry["experience"]
+
+        recipe recipe_path recipe_data

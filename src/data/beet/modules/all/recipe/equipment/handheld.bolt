@@ -270,7 +270,7 @@ def add_smithed_recipe(_base_tier, _addition, _item_type):
     )
 
 
-# ——————————— RECIPE GEN
+#——————————— RECIPE GEN
 
 CRAFTED_TIERS = {
     "wooden": "flint",

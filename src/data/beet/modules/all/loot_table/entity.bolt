@@ -48,17 +48,6 @@ for target in ["minecraft:entities/zombie", "minecraft:entities/husk", "minecraf
                 "entries": [
                     entry(
                         "item",
-                        "minecraft:torch",
-                        count=(1, 2),
-                        looting=(0, 1),
-                        conditions=[
-                            random_chance(0.2),
-                            is_player_kill()
-                        ],
-                        weight=1
-                    ),
-                    entry(
-                        "item",
                         "minecraft:rotten_flesh",
                         count=(1, 2),
                         looting=(0, 1),
@@ -66,7 +55,18 @@ for target in ["minecraft:entities/zombie", "minecraft:entities/husk", "minecraf
                             random_chance(0.2),
                             is_player_kill()
                         ],
-                        weight=2
+                        weight=5
+                    ),
+                    entry(
+                        "item",
+                        "minecraft:torch",
+                        count=(2, 3),
+                        looting=(0, 1),
+                        conditions=[
+                            random_chance(0.2),
+                            is_player_kill()
+                        ],
+                        weight=3
                     ),
                     entry(
                         "item",

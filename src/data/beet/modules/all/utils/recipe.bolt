@@ -1,0 +1,51 @@
+from beet import Recipe
+
+def mc(item):
+    if ":" in item:
+        return item
+    return f"minecraft:{item}"
+
+def shaped(ID, *, pattern, key, result, count=1, components=None, category="misc", group=None):
+    RESULT = {"id": mc(result)}
+    if count > 1:
+        RESULT["count"] = count
+    if components:
+        RESULT["components"] = components
+
+    KEY = {}
+    for symbol, item in key.items():
+        KEY[symbol] = mc(item)
+
+    data = {
+        "type": "minecraft:crafting_shaped",
+        "category": category,
+        "pattern": pattern,
+        "key": KEY,
+        "result": RESULT,
+    }
+    if group:
+        data["group"] = group
+
+    ctx.data.recipes[ID] = Recipe(data)
+
+def shapeless(ID, *, ingredients, result, count=1, components=None, category="misc", group=None):
+    RESULT = {"id": mc(result)}
+    if count > 1:
+        RESULT["count"] = count
+    if components:
+        RESULT["components"] = components
+
+    INGREDIENTS = []
+    for item in ingredients:
+        INGREDIENTS.append(mc(item))
+
+    data = {
+        "type": "minecraft:crafting_shapeless",
+        "category": category,
+        "ingredients": INGREDIENTS,
+        "result": RESULT,
+    }
+    if group:
+        data["group"] = group
+
+    ctx.data.recipes[ID] = Recipe(data)

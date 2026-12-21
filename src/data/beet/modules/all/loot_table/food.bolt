@@ -1,6 +1,6 @@
 from beet:all/utils/food import build_lore, format_effects
 
-# —————————————— food loot table definitions
+#—————————————— food loot table definitions
 FOODS = [
     {
         "id": "apple",
@@ -12,7 +12,7 @@ FOODS = [
     },
 ]
 
-# —————————————— generated loot tables
+#—————————————— generated loot tables
 for food in FOODS:
     food_id = food["id"]
     components = {

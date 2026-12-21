@@ -12,6 +12,7 @@ ENERGY_TEXT = {
     "minecraft:strength": "a powerful energy and ",
     "minecraft:resistance": "a sturdy energy and ",
     "minecraft:jump_boost": "a bounding energy and "
+    "minecraft:water_breathing": "a flowing energy and "
 }
 
 REGEN_TEXT = (

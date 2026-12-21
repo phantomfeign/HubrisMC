@@ -1,6 +1,6 @@
 from beet:all/utils/food import build_food_result
 
-# —————————————— recipe definitions
+#—————————————— recipe definitions
 RECIPES = [
     {
         "id": "gnocchi",
@@ -34,6 +34,26 @@ RECIPES = [
         "effects": [
             {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 4},
             {"id": "minecraft:speed", "amplifier": 0, "duration": 150}
+        ]
+    },
+    {
+        "id": "minecraft:poisonous_potato",
+        "name": "Loaded Baked Potato",
+        "model": "hbrs:loaded_baked_potato",
+        "pattern": [
+        "C",
+        "B"
+        ],
+        "key": {
+            "B": "minecraft:baked_potato",
+            "C": "minecraft:cookie"
+        },
+        "count": 1,
+        "eat_time": 1.5,
+        "effects": [
+            {"id": "minecraft:regeneration", "amplifier": 1, "hearts_healed": 3},
+            {"id": "minecraft:strength", "amplifier": 0, "duration": 100}
+            {"id": "minecraft:resistance", "amplifier": 0, "duration": 100}
         ]
     },
     {
@@ -95,7 +115,7 @@ RECIPES = [
     }
 ]
 
-# —————————————— generated recipes
+#—————————————— generated recipes
 for recipe_cfg in RECIPES:
     recipe_id = recipe_cfg["id"]
     recipe_path = f"hbrs:food/crafted/{recipe_id}"

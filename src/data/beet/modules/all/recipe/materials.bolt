@@ -1,304 +1,206 @@
-recipe hbrs:material/eidolic_star_to_shard {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    [
-      "minecraft:nether_star"
-    ]
-  ],
-  "result": {
-    "id": "minecraft:pig_spawn_egg",
-    "components": {
-      "!minecraft:entity_data": {},
-      "minecraft:enchantment_glint_override":true,
-      "minecraft:item_name": {
-        "text": "Eidolic Shard",
-        "color": "aqua"
-      }
-    },
-    "count": 5
-  }
-}
-recipe hbrs:material/eidolic_shards_to_star {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "X": "minecraft:pig_spawn_egg"
-  },
-  "pattern": [
-    " X ",
-    "XXX",
-    " X "
-  ],
-  "result": {
-    "id": "minecraft:nether_star"
-  }
-}
-recipe hbrs:material/amethyst_shard_to_crystal {
-	"type": "minecraft:crafting_shaped",
-	"category": "misc",
-	"key": {
-		"#": "minecraft:parrot_spawn_egg"
-	},
-	"pattern": [
-		"###",
-		"###",
-		"###"
-	],
-	"result": {
-		"id": "minecraft:amethyst_shard"
-	}
-}
+from beet:all/utils/recipe import shaped, shapeless
 
-recipe hbrs:material/bamboo_from_block {
-	"type": "minecraft:crafting_shapeless",
-	"category":"building",
-	"ingredients": [
-		"minecraft:bamboo_block"
-	],
-	"result": {
-		"id": "minecraft:bamboo",
-		"count": 9
-	}
-}
-recipe hbrs:material/clay_from_block {
-  "type": "minecraft:crafting_shapeless",
-  "category": "building",
-  "ingredients": [
-      "minecraft:clay" 
-  ],
-  "result": {
-    "id": "minecraft:clay_ball",
-    "count": 4
-  }
-}
-recipe hbrs:material/blaze_rod {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "B":"minecraft:blaze_powder"
-  },
-  "pattern": [
-    "B",
-    "B"
-  ],
-  "result": {
-    "count": 1,
-    "id": "minecraft:blaze_rod",
-    "components": {
-      "minecraft:enchantments": {
-          "minecraft:fire_aspect":1 
-      },
-      "minecraft:enchantment_glint_override": false
-    }
-  }
-}
-recipe hbrs:material/echo_shard {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    "VAV",
-    "ADA",
-    "VAV"
-  ],
-  "key": {
-    "V": "minecraft:sculk_vein",
-    "A": "minecraft:breeze_spawn_egg",
-    "D": "minecraft:diamond"
-  },
-  "result": {
-    "id": "minecraft:echo_shard",
-    "count": 1
-  }
-}
-recipe hbrs:material/breeze_rod {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "B":"minecraft:wind_charge"
-  },
-  "pattern": [
-    "B",
-    "B"
-  ],
-  "result": {
-    "count": 1,
-    "id": "minecraft:breeze_rod"
-  }
-}
-
-recipe hbrs:material/bronze_ingot {
-    "type": "crafting_shaped",
-    "category": "misc",
-    "key":{
-        "#":"minecraft:donkey_spawn_egg",
-        "X":"minecraft:copper_ingot"
+shapeless(
+    "hbrs:material/eidolic_star_to_shard",
+    ingredients=["nether_star"],
+    result="pig_spawn_egg",
+    count=5,
+    components={
+        "!minecraft:entity_data": {},
+        "minecraft:enchantment_glint_override": True,
+        "minecraft:item_name": {"text": "Eidolic Shard", "color": "aqua"},
     },
-    "pattern":[
+)
+shaped(
+    "hbrs:material/eidolic_shards_to_star",
+    pattern=[
+        " X ",
+        "XXX",
+        " X ",
+    ],
+    key={"X": "pig_spawn_egg"},
+    result="nether_star",
+)
+shaped(
+    "hbrs:material/amethyst_shard_to_crystal",
+    pattern=[
+        "###",
+        "###",
+        "###",
+    ],
+    key={"#": "parrot_spawn_egg"},
+    result="amethyst_shard",
+)
+shapeless(
+    "hbrs:material/bamboo_from_block",
+    category="building",
+    ingredients=["bamboo_block"],
+    result="bamboo",
+    count=9,
+)
+shapeless(
+    "hbrs:material/clay_from_block",
+    category="building",
+    ingredients=["clay"],
+    result="clay_ball",
+    count=4,
+)
+shaped(
+    "hbrs:material/blaze_rod",
+    pattern=[
+        "B",
+        "B",
+    ],
+    key={"B": "blaze_powder"},
+    result="blaze_rod",
+    components={
+        "minecraft:enchantments": {"minecraft:fire_aspect": 1},
+        "minecraft:enchantment_glint_override": False,
+    },
+)
+shaped(
+    "hbrs:material/echo_shard",
+    pattern=[
+        "VAV",
+        "ADA",
+        "VAV",
+    ],
+    key={
+        "V": "sculk_vein",
+        "A": "breeze_spawn_egg",
+        "D": "diamond",
+    },
+    result="echo_shard",
+)
+shaped(
+    "hbrs:material/breeze_rod",
+    pattern=[
+        "B",
+        "B",
+    ],
+    key={"B": "wind_charge"},
+    result="breeze_rod",
+)
+shaped(
+    "hbrs:material/bronze_ingot",
+    pattern=[
         "###",
         "#X#",
-        "###"
+        "###",
     ],
-    "result": {
-        "id": "minecraft:horse_spawn_egg",
-        "components":{
-            "!entity_data": {}
-        }
-    }
-}
-recipe hbrs:material/upgrade_smithing_template {
-	"type": "minecraft:crafting_shaped",
-	"key": {
-		"X": "minecraft:lapis_lazuli",
-		"#": "minecraft:lapis_block",
-		"G": "minecraft:gold_ingot"
-	},
-	"pattern": [
-		"XGX",
-		"XGX",
-		"X#X"
-	],
-	"result": {
-		"id": "minecraft:netherite_upgrade_smithing_template",
-    } 
-  }
-
-recipe hbrs:material/brown_dye {
-	"type": "minecraft:crafting_shapeless",
-	"group": "brown_dye",
-	"ingredients": [
-		"minecraft:blue_dye",
-		"minecraft:yellow_dye",
-		"minecraft:red_dye",
-		"minecraft:red_dye"
-	],
-	"result": {
-		"count": 4,
-		"id": "minecraft:brown_dye"
-	}
-}
-
-recipe hbrs:material/copper_wiring {
-	"type": "minecraft:crafting_shaped",
-    "group": "building",
-	"key": {
-		"#": "minecraft:copper_nugget"
-	},
-	"pattern": [
-    "#",
-    "#"
-	],
-	"result": {
-		"id": "minecraft:redstone",
-    "count": 2
-	}
-}
-
-recipe hbrs:material/prismatic_core {
-	"type": "minecraft:crafting_shaped",
-	"category": "misc",
-	"pattern": [
-		"LGA",
-		"III",
-		"AGL"
-	],
-	"key": {
-		"I": "minecraft:iron_ingot",
-		"G": "minecraft:gold_ingot",
-		"L": "minecraft:lapis_lazuli",
-		"A": "minecraft:amethyst_shard"
-	},
-	"result": {
-		"id": "minecraft:breeze_spawn_egg",
-		"components": {
-			"!minecraft:entity_data": {}
-		}
-	}
-}
-recipe hbrs:material/gold_ingot_from_nuggets {
-	"type": "minecraft:crafting_shaped",
-	"group": "gold_ingot",
-	"category": "misc",
-	"pattern": [
-		"XX",
-		"XX"
-	],
-	"key": {
-		"X": "minecraft:gold_nugget",
-	},
-	"result": {
-		"id": "minecraft:gold_ingot"
-	}
-}
-recipe hbrs:material/gold_ingot_from_block {
-	"type": "minecraft:crafting_shapeless",
-	"group": "gold_ingot",
-	"category": "misc",
-	"ingredients": [
-		"minecraft:gold_block"
-	],
-	"result": {
-		"id": "minecraft:gold_ingot",
-		"count": 9
-	}
-}
-recipe hbrs:material/rose_gold_ingot {
-	"type": "minecraft:crafting_shapeless",
-	"group": "netherite_ingot",
-	"ingredients": [
-		"minecraft:copper_ingot",
-		"minecraft:copper_ingot",
-		"minecraft:copper_ingot",
-		"minecraft:amethyst_shard",
-		"minecraft:copper_ingot",
-		"minecraft:amethyst_shard",
-		"minecraft:gold_ingot",
-		"minecraft:gold_ingot",
-		"minecraft:gold_ingot"
-	],
-	"result": {
-		"id": "minecraft:axolotl_spawn_egg"
-	}
-}
-recipe hbrs:material/netherite_ingot {
-	"type": "minecraft:crafting_shapeless",
-	"group": "netherite_ingot",
-	"ingredients": [
-		"minecraft:netherite_scrap",
-		"minecraft:netherite_scrap",
-		"minecraft:netherite_scrap",
-		"minecraft:gold_ingot",
-		"minecraft:iron_ingot",
-		"minecraft:gold_ingot",
-		"minecraft:netherite_scrap",
-		"minecraft:netherite_scrap",
-		"minecraft:netherite_scrap"
-	],
-	"result": {
-		"id": "minecraft:netherite_ingot",
-		"count": 2
-	}
-}
-recipe hbrs:misc_crafting/verdum_crystal {
-	"type": "minecraft:crafting_shaped",
-	"key": {
-		"L":"minecraft:jungle_leaves",
-		"#": "minecraft:moss_block",
-		"X": "minecraft:pig_spawn_egg",
-		"A": "minecraft:amethyst_shard",
-		"E": "minecraft:emerald",
-		"H": "minecraft:honeycomb"
-	},
-	"pattern": [
-		"HEH",
-		"LXL",
-		"#A#"
-	],
-	"result": {
-		"count": 3,
-		"id": "minecraft:bogged_spawn_egg",
-		"componenets": [
-			"!minecraft:entity_data"
-		]
-	}
-}
+    key={
+        "#": "donkey_spawn_egg",
+        "X": "copper_ingot",
+    },
+    result="horse_spawn_egg",
+    components={"!minecraft:entity_data": {}},
+)
+shaped(
+    "hbrs:material/upgrade_smithing_template",
+    pattern=[
+        "XGX",
+        "XGX",
+        "X#X",
+    ],
+    key={
+        "X": "lapis_lazuli",
+        "#": "lapis_block",
+        "G": "gold_ingot",
+    },
+    result="netherite_upgrade_smithing_template",
+)
+shapeless(
+    "hbrs:material/brown_dye",
+    group="brown_dye",
+    ingredients=[
+        "blue_dye",
+        "yellow_dye",
+        ("red_dye", 2),
+    ],
+    result="brown_dye",
+    count=4,
+)
+shaped(
+    "hbrs:material/copper_wiring",
+    group="building",
+    pattern=[
+        "#",
+        "#",
+    ],
+    key={"#": "copper_nugget"},
+    result="redstone",
+    count=2,
+)
+shaped(
+    "hbrs:material/prismatic_core",
+    pattern=[
+        "LGA",
+        "III",
+        "AGL",
+    ],
+    key={
+        "I": "iron_ingot",
+        "G": "gold_ingot",
+        "L": "lapis_lazuli",
+        "A": "amethyst_shard",
+    },
+    result="breeze_spawn_egg",
+    components={"!minecraft:entity_data": {}},
+)
+shaped(
+    "hbrs:material/gold_ingot_from_nuggets",
+    group="gold_ingot",
+    pattern=[
+        "XX",
+        "XX",
+    ],
+    key={"X": "gold_nugget"},
+    result="gold_ingot",
+)
+shapeless(
+    "hbrs:material/gold_ingot_from_block",
+    group="gold_ingot",
+    ingredients=["gold_block"],
+    result="gold_ingot",
+    count=9,
+)
+shapeless(
+    "hbrs:material/rose_gold_ingot",
+    group="netherite_ingot",
+    ingredients=[
+        ("copper_ingot", 4),
+        ("amethyst_shard", 2),
+        ("gold_ingot", 3),
+    ],
+    result="axolotl_spawn_egg",
+)
+shapeless(
+    "hbrs:material/netherite_ingot",
+    group="netherite_ingot",
+    ingredients=[
+        ("netherite_scrap", 6),
+        ("gold_ingot", 2),
+        "iron_ingot",
+    ],
+    result="netherite_ingot",
+    count=2,
+)
+shaped(
+    "hbrs:misc_crafting/verdum_crystal",
+    pattern=[
+        "HEH",
+        "LXL",
+        "#A#",
+    ],
+    key={
+        "L": "jungle_leaves",
+        "#": "moss_block",
+        "X": "pig_spawn_egg",
+        "A": "amethyst_shard",
+        "E": "emerald",
+        "H": "honeycomb",
+    },
+    result="bogged_spawn_egg",
+    count=3,
+    components={"!minecraft:entity_data": {}},
+)

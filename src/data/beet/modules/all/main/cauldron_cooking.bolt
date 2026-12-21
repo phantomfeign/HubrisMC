@@ -26,7 +26,7 @@ recipe hbrs:block/cauldron {
 	}
 }
 
-# —————————————— recipe definitions
+#—————————————— recipe definitions
 RECIPES = [
     {
         "id": "mushroom_soup",
@@ -113,7 +113,7 @@ for recipe in RECIPES:
         slug = ingredient_slug(ingredient)
         UNIQUE_INGREDIENTS[f"{slug}_{count}"] = (ingredient, count)
 
-# —————————————— load & tick
+#—————————————— load & tick
 function main:cauldron_cooking/load:
     scoreboard objectives add hbrs.cauldron_servings dummy
     scoreboard objectives add hbrs.cauldron_water dummy
@@ -142,7 +142,7 @@ function main:cauldron_cooking/tick:
             kill @e[type=text_display,tag=hbrs.cauldron_soup_label,distance=..1.5]
             kill @s
 
-# —————————————— cauldron predicate and collect advancement
+#—————————————— cauldron predicate and collect advancement
 predicate main:cauldron_cooking/in_eligible_cauldron {
     "condition": "minecraft:all_of",
     "terms": [
@@ -210,7 +210,7 @@ advancement main:cauldron_cooking/collect_soup {
     "rewards": {"function": "main:cauldron_cooking/collect"}
 }
 
-# —————————————— generated shared ingredient predicates and item modifiers
+#—————————————— generated shared ingredient predicates and item modifiers
 for key, pair in UNIQUE_INGREDIENTS.items():
     ingredient, count = pair
     if isinstance(ingredient, tuple):
@@ -237,7 +237,7 @@ for key, pair in UNIQUE_INGREDIENTS.items():
         "add": true
     }
 
-# —————————————— generate result & complete
+#—————————————— generate result & complete
 for recipe in RECIPES:
     recipe_id = recipe["id"]
     recipe_name = recipe["name"]
@@ -307,7 +307,7 @@ for recipe in RECIPES:
         }
         scoreboard players set @e[type=interaction,tag=hbrs.cauldron_soup,sort=nearest,limit=1,dx=0,dy=0,dz=0] hbrs.cauldron_servings 3
 
-# —————————————— bowl collection
+#—————————————— bowl collection
 function main:cauldron_cooking/collect:
     advancement revoke @s only main:cauldron_cooking/collect_soup
     unless items entity @s weapon.* minecraft:bowl run return fail
