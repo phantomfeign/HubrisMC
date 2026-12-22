@@ -170,3 +170,14 @@ function utility:tp_spawnpoint:
       effect give @s minecraft:blindness 1 2 true
       $particle minecraft:end_rod $(X) $(Y) $(Z) 0 1 0 0.1 10
       $execute in $(Dimension) run playsound minecraft:entity.illusioner.mirror_move player @a $(X) $(Y) $(Z) 1 1
+
+function utility:delete_self:
+    #kill with no loot
+    effect give @s invisibility infinite
+    data merge entity @s {NoAI:1b,Silent:1b,DeathLootTable:"hbrs:empty"}
+    tp @s ~ -100 ~
+    as @s[type=!minecraft:slime] run kill @s
+    as @s[type=minecraft:slime]: 
+        tp @s ~ -1000 ~
+        kill @s
+

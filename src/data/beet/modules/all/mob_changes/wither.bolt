@@ -1,4 +1,4 @@
-advancement temp:mob/make_wither {
+advancement hbrs:mob/make_wither {
     "parent":"temp:root",
 	"criteria": {
 		"summon_wither": {
@@ -21,7 +21,7 @@ advancement temp:mob/make_wither {
 }
 
 function hbrs:mob/wither/forbid:
-    advancement revoke @s only temp:mob/make_wither
+    advancement revoke @s only hbrs:mob/make_wither
     unless dimension minecraft:the_nether run schedule function hbrs:mob/wither/run 11s
 
 function hbrs:mob/wither/call:

@@ -5,7 +5,7 @@ function hbrs:mob/ghast/kill:
     advancement revoke @s only hbrs:mob/ghast/kill
     give @s minecraft:ghast_tear
 
-advancement temp:mob/ghast/kill{
+advancement hbrs:mob/ghast/kill{
   "parent":"temp:root",
 	"criteria": {
 		"kill_ghast": {

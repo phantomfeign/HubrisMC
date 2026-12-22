@@ -1,0 +1,2 @@
+function hbrs:mob/parrot/spawn:
+    effect give @s minecraft:regeneration infinite

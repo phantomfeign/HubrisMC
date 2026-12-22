@@ -7,7 +7,7 @@ function hbrs:mob/zombie/spawn:
     attribute @s minecraft:max_health base set 20
     data merge entity @s {Health:20.0f}
 
-advancement temp:mob/zombie/hit_player {
+advancement hbrs:mob/zombie/hit_player {
   "parent":"temp:root",
   "criteria": {
     "requirement": {
@@ -29,7 +29,7 @@ advancement temp:mob/zombie/hit_player {
 }
 
 function hbrs:mob/zombie/hit_player:
-    advancement revoke @s only temp:mob/zombie/hit_player
+    advancement revoke @s only hbrs:mob/zombie/hit_player
     on attacker if entity @s[type=#minecraft:zombies]:
       effect give @s minecraft:slowness 5 1 true
       scoreboard players set @s hbrs.ZombieChaseTimer 0

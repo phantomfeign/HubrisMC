@@ -5,7 +5,7 @@ function hbrs:mob/spider/spawn:
     attribute @s minecraft:fall_damage_multiplier base set 0
     attribute @s minecraft:jump_strength base set 0.5
 
-advancement temp:mob/spider/hit_player{
+advancement hbrs:mob/spider/hit_player{
   "parent":"temp:root",
   "criteria": {
     "requirement": {
@@ -27,7 +27,7 @@ advancement temp:mob/spider/hit_player{
 }
 
 function hbrs:mob/spider/hit_player:
-    advancement revoke @s only temp:mob/spider/hit_player
+    advancement revoke @s only hbrs:mob/spider/hit_player
 
     if block ~ ~ ~ minecraft:cobweb run return fail
     if block ~ ~ ~ minecraft:cobweb run return fail

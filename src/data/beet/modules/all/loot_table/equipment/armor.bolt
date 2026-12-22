@@ -1,0 +1,49 @@
+from beet import LootTable
+from beet:all/utils/loot_table import entry, random_chance
+from beet:all/recipe/equipment/armor import ARMOR_TYPES, CRAFTED_ARMOR_TIERS, SMITHED_ARMOR_TIERS, get_armor_result_id, build_armor_components
+
+ALL_ARMOR_CONFIGS = {}
+ALL_ARMOR_CONFIGS.update(CRAFTED_ARMOR_TIERS)
+ALL_ARMOR_CONFIGS.update(SMITHED_ARMOR_TIERS)
+
+ARMOR_TIER_POOLS = [
+    ("endgame/bronze", [("bronze", 1)]),
+    ("endgame/diamond", [("diamond", 1)]),
+    ("endgame/netherite", [("netherite", 1)]),
+    ("rose_gold", [("rose_gold", 3)]),
+    ("iron", [("iron", 3)]),
+    ("chainmail", [("chainmail", 3)]),
+    ("copper", [("copper", 3)])
+]
+
+for tier_name, material_pool in ARMOR_TIER_POOLS:
+    for armor_type, slot in ARMOR_TYPES:
+        entries = []
+        for material_tier, weight in material_pool:
+            armor_config = ALL_ARMOR_CONFIGS[material_tier]
+            set_components_fn = {
+                "function": "minecraft:set_components",
+                "components": build_armor_components(material_tier, armor_type, slot, armor_config)
+            }
+            entries.append(
+                entry(
+                    "item",
+                    get_armor_result_id(material_tier, armor_type),
+                    functions=[set_components_fn],
+                    weight=weight
+                )
+            )
+
+        ctx.data.loot_tables[f"hbrs:equipment/mob/{tier_name}/armor/{slot}"] = LootTable(
+            {
+                "pools": [
+                    {
+                        "rolls": 1,
+                        "conditions": [
+                            random_chance(0.3)
+                        ],
+                        "entries": entries
+                    }
+                ]
+            }
+        )
