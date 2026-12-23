@@ -1,0 +1,225 @@
+from beet import Advancement
+
+ctx.data.advancements["hbrs:aristeia/root"] = Advancement({
+    "display": {
+        "icon": {
+            "id": "minecraft:nether_star",
+            "components": {
+                "minecraft:enchantment_glint_override": true
+            }
+        },
+        "title": "Aristeia",
+        "description": "Slay a foe with an enchanted weapon.",
+        "background": "minecraft:block/black_wool",
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "enchanted_kill": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "player": {
+                    "equipment": {
+                        "mainhand": {
+                            "predicates": {
+                                "minecraft:enchantments": [{}]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+})
+
+SAME_ITEM_SYNERGIES = {
+    "bloodthirsty_laceration": {
+        "title": "Suppertime",
+        "description": "Laceration quenches the thirst for blood, negating the damage penalty.",
+        "icon": "minecraft:mutton",
+        "frame": "goal",
+        "parent": "root",
+        "pair": ["hbrs:bloodthirsty", "minecraft:sharpness"]
+    },
+    "density_gravitas": {
+        "title": "Aftershock",
+        "description": "Higher gravity makes slams affect an area.",
+        "icon": "minecraft:mace",
+        "frame": "goal",
+        "parent": "root",
+        "pair": ["minecraft:density", "hbrs:gravitas"]
+    },
+    "toxic_cloud_molten": {
+        "title": "Chemical Warfare",
+        "description": "Ignited arrows detonate toxic gas.",
+        "icon": "minecraft:tnt",
+        "frame": "goal",
+        "parent": "root",
+        "pair": ["hbrs:toxic_cloud", "minecraft:fire_aspect"]
+    },
+    "shadowbolt_multishot": {
+        "title": "Shadow Volley",
+        "description": "Shadowbolt + Multishot creates a spread of weaker bolts.",
+        "icon": "minecraft:crossbow",
+        "frame": "goal",
+        "parent": "root",
+        "pair": ["hbrs:shadowbolt", "minecraft:multishot"]
+    },
+    "thorns_bracing": {
+        "title": "Thorn-Proof",
+        "description": "Bracing may shield you from self-damage.",
+        "icon": "minecraft:netherite_chestplate",
+        "frame": "goal",
+        "parent": "root",
+        "pair": ["minecraft:thorns", "hbrs:bracing"]
+    }
+}
+
+for filename, data in SAME_ITEM_SYNERGIES.items():
+    enchantment_predicates = []
+    for ench in data["pair"]:
+        enchantment_predicates.append({"enchantments": ench})
+
+    ctx.data.advancements[f"hbrs:aristeia/{filename}"] = Advancement({
+        "display": {
+            "icon": {
+                "id": data["icon"],
+                "components": {}
+            },
+            "title": data["title"],
+            "description": data["description"],
+            "frame": data["frame"],
+            "show_toast": true,
+            "announce_to_chat": false,
+            "hidden": data.get("hidden", true)
+        },
+        "parent": f"hbrs:aristeia/{data['parent']}",
+        "criteria": {
+            "synergy": {
+                "trigger": "minecraft:inventory_changed",
+                "conditions": {
+                    "items": [
+                        {
+                            "predicates": {
+                                "minecraft:enchantments": enchantment_predicates
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    })
+
+ctx.data.advancements["hbrs:aristeia/cleaving_bludgeoning"] = Advancement({
+    "display": {
+        "icon": {
+            "id": "minecraft:iron_axe",
+            "components": {}
+        },
+        "title": "Weakpoint",
+        "description": "Strike a Bludgeoned foe with Cleaving to bypass their armor.",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "parent": "hbrs:aristeia/root",
+    "criteria": {
+        "cleave_bludgeoned": {
+            "trigger": "minecraft:player_hurt_entity",
+            "conditions": {
+                "entity": {
+                    "nbt": '{Tags:["hbrs.bludgeoned"]}'
+                },
+                "player": {
+                    "equipment": {
+                        "mainhand": {
+                            "predicates": {
+                                "minecraft:enchantments": [
+                                    {"enchantments": "hbrs:cleaving"}
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+})
+
+ctx.data.advancements["hbrs:aristeia/exposure_smite"] = Advancement({
+    "display": {
+        "icon": {
+            "id": "minecraft:glowstone_dust",
+            "components": {}
+        },
+        "title": "Radiance",
+        "description": "Strike a Glowing foe with Smite to inflict strong Weakness.",
+        "frame": "goal",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "parent": "hbrs:aristeia/root",
+    "criteria": {
+        "smite_glowing": {
+            "trigger": "minecraft:player_hurt_entity",
+            "conditions": {
+                "entity": {
+                    "effects": {
+                        "minecraft:glowing": {}
+                    }
+                },
+                "player": {
+                    "equipment": {
+                        "mainhand": {
+                            "predicates": {
+                                "minecraft:enchantments": [
+                                    {"enchantments": "minecraft:smite"}
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+})
+
+ALL_SYNERGY_NAMES = list(SAME_ITEM_SYNERGIES.keys()) + [
+    "cleaving_bludgeoning",
+    "exposure_smite"
+]
+
+all_synergies_criteria = {}
+for name in ALL_SYNERGY_NAMES:
+    advancement_check = {}
+    advancement_check[f"hbrs:aristeia/{name}"] = true
+    all_synergies_criteria[name] = {
+        "trigger": "minecraft:tick",
+        "conditions": {
+            "player": {
+                "minecraft:type_specific/player": {
+                    "advancements": advancement_check
+                }
+            }
+        }
+    }
+
+ctx.data.advancements["hbrs:aristeia/all_synergies"] = Advancement({
+    "display": {
+        "icon": {
+            "id": "minecraft:enchanted_book"
+        },
+        "title": "Arcane Mastery",
+        "description": "Discover every enchantment synergy.",
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "parent": "hbrs:aristeia/root",
+    "criteria": all_synergies_criteria
+})

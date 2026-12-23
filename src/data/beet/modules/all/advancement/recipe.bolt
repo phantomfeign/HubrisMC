@@ -180,7 +180,7 @@ BASIC = [
     {"item": "phantom_membrane" ,"recipe": "hbrs:misc_equipment/elytra"},
     {"item": "heart_of_the_sea", "recipe": "hbrs:uniques/hadal_trident"},
     {"item": "clay", "recipe": "hbrs:block/cauldron"},
-    {"item": "snowman_spawn_egg", "recipe": "hbrs:block/cauldron_smelting"}
+    {"item": "snow_golem_spawn_egg", "recipe": "hbrs:block/cauldron_smelting"}
 ]
 recipe_list = []
 

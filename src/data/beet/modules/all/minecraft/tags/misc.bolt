@@ -1,0 +1,21 @@
+block_tag convertable_to_mud {
+  "values": [
+    "#minecraft:grass_blocks",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:rooted_dirt",
+    "minecraft:podzol",
+    "minecraft:mycelium"
+  ]
+}
+block_tag moss_replaceable {
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "minecraft:gravel",
+    "#minecraft:cave_vines",
+    "#minecraft:dirt",
+    "#minecraft:mud",
+    "#minecraft:moss_blocks",
+    "#minecraft:grass_blocks"
+  ]
+}

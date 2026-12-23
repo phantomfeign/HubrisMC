@@ -30,11 +30,11 @@ function load:scoreboard:
     scoreboard objectives add hbrs.combatTicks dummy
     scoreboard objectives add hbrs.idleTicks dummy
     
-    scoreboard objectives add Day dummy
-    scoreboard objectives add Time dummy
-    scoreboard objectives add SleepAttempt dummy
-    scoreboard objectives add SleepStreak dummy
-    scoreboard objectives add BloodMoonActive dummy
+    scoreboard objectives add hbrs.Time dummy
+    scoreboard objectives add hbrs.sleepAttempt dummy
+    scoreboard objectives add hbrs.sleepStreak dummy
+    scoreboard players set #sleep hbrs.sleepStreak 0
+    scoreboard objectives add hbrs.bloodMoonActive dummy
 
     scoreboard objectives add hbrs.healthRecoveryTime dummy
     scoreboard objectives add hbrs.healthRecoverySeconds dummy
@@ -44,7 +44,7 @@ function load:scoreboard:
     scoreboard objectives add hbrs.bossAbilityTimer dummy
 
     scoreboard objectives add hbrs.Math dummy
-    for num in [-90,-1,1,3,4,10,20,70,90,98,100,150,200,1000]:
+    for num in [-90,-1,1,3,4,6,10,20,70,90,98,100,150,200,1000]:
         scoreboard players set f"#{num}" hbrs.Math (num)
     
     scoreboard objectives add hbrs.goldRepair dummy
@@ -60,7 +60,7 @@ function load:scoreboard:
     scoreboard objectives add hbrs.ZombieChaseTimer dummy
     scoreboard objectives add hbrs.endermanPullTimer dummy
     scoreboard objectives add hbrs.spawnerTimer dummy
-    scoreboard objectives add bludgeonedTimer dummy
+    scoreboard objectives add hbrs.bludgeonedTimer dummy
 #———————————————————WEAPONS
 #CRYSTALLINE CANDLE
     scoreboard objectives add hbrs.crystallineCandle dummy

@@ -11,7 +11,7 @@ ENERGY_TEXT = {
     "minecraft:speed": "a surging energy and ",
     "minecraft:strength": "a powerful energy and ",
     "minecraft:resistance": "a sturdy energy and ",
-    "minecraft:jump_boost": "a bounding energy and "
+    "minecraft:jump_boost": "a bounding energy and ",
     "minecraft:water_breathing": "a flowing energy and "
 }
 

@@ -46,7 +46,6 @@
 			"entries": [
 				{
 					"type": "minecraft:item",
-					"functions": [],
 					"name": "minecraft:wheat_seeds"
 				}
 			],
@@ -60,23 +59,29 @@
 					"name": "minecraft:wheat_seeds"
 				}
 			],
-			"functions": [],
 			"conditions": [
 				{
-					"condition": "minecraft:random_chance_with_enchanted_bonus",
-					"unenchanted_chance": 0,
-					"enchanted_chance": {
-						"type": "minecraft:linear",
-						"base": 0.2,
-						"per_level_above_first": 0.2
-					},
-					"enchantment": "minecraft:fortune"
+					"condition": "minecraft:block_state_property",
+					"block": "minecraft:wheat",
+					"properties": {
+						"age": "7"
+					}
 				},
 				{
 					"condition": "minecraft:match_tool",
 					"predicate": {
 						"items": "#minecraft:hoes"
 					}
+				},
+				{
+					"condition": "minecraft:table_bonus",
+					"enchantment": "minecraft:fortune",
+					"chances": [
+						0.0,
+						0.2,
+						0.4,
+						0.6
+					]
 				}
 			]
 		}

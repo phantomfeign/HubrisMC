@@ -17,7 +17,7 @@ recipe hbrs:equipment/crafted/verdum/mattock {
 			"minecraft:item_name": {
 				"text": "Verdum Mattock",
 				"color": "green",
-                "italic": false
+                "italic": true
 			},
 			"minecraft:item_model": "hbrs:verdum_mattock",
 			"minecraft:max_damage": 320,
@@ -26,7 +26,7 @@ recipe hbrs:equipment/crafted/verdum/mattock {
                     "minecraft:bogged_spawn_egg"    
 				]
 			},
-			"minecraft:enchantment_glint_override":false,
+			"minecraft:enchantment_glint_override":true,
 			"minecraft:enchantments": {
 				"hbrs:verdure": 1
 			},
@@ -58,7 +58,7 @@ recipe hbrs:equipment/crafted/verdum/mattock {
 				{
 					"text": "8⛏",
 					"color": "gold",
-					"italic": false
+					"italic": true
 				}
 			]
 		}
@@ -83,7 +83,7 @@ recipe hbrs:equipment/crafted/verdum/pulaski {
 			"minecraft:item_name": {
 				"text": "Verdum Pulaski",
 				"color": "green",
-                "italic": false
+                "italic": true
 			},
 			"minecraft:item_model": "hbrs:verdum_pulaski",
 			"minecraft:max_damage": 320,
@@ -93,7 +93,7 @@ recipe hbrs:equipment/crafted/verdum/pulaski {
                     "minecraft:bogged_spawn_egg"    
 				]
 			},
-			"minecraft:enchantment_glint_override":false,
+			"minecraft:enchantment_glint_override":true,
 			"minecraft:enchantments": {
 				"hbrs:verdure": 1
 			},
@@ -125,7 +125,7 @@ recipe hbrs:equipment/crafted/verdum/pulaski {
 				{
 					"text": "8⛏",
 					"color": "gold",
-					"italic": false
+					"italic": true
 				}
 			]
 		}
@@ -186,17 +186,17 @@ recipe hbrs:equipment/crafted/verdum/piercer {
 				{
 					"text": "7🗡",
 					"color": "red",
-					"italic": false
+					"italic": true
 				},
 				{
 					"text": "1.6⌚",
 					"color": "yellow",
-					"italic": false
+					"italic": true
 				},
 				{
 					"text": "+0.5→",
 					"color": "green",
-					"italic": false
+					"italic": true
 				}
 			],
 			"minecraft:piercing_weapon": {
@@ -255,7 +255,7 @@ recipe hbrs:equipment/crafted/verdum/quarterstaff {
 				]
 			},
 			"!minecraft:consumable": {},
-			"minecraft:enchantment_glint_override":false,
+			"minecraft:enchantment_glint_override":true,
 			"minecraft:enchantments": {
 				"hbrs:vinery": 1,
 				"hbrs:verdure": 1
@@ -303,27 +303,27 @@ recipe hbrs:equipment/crafted/verdum/quarterstaff {
 				{
 					"text": "Blocked attacks add charges to Vinery.",
 					"color": "gray",
-					"italic": false
+					"italic": true
 				},
 				{
 					"text": "5🗡",
 					"color": "red",
-					"italic": false
+					"italic": true
 				},
 				{
 					"text": "1.6⌚",
 					"color": "yellow",
-					"italic": false
+					"italic": true
 				},
 				{
 					"text": "+0.5→",
 					"color": "green",
-					"italic": false
+					"italic": true
 				},
 				{
 					"text": "🛡: 50%",
 					"color": "gray",
-					"italic": false
+					"italic": true
 				}
 			]
 		}

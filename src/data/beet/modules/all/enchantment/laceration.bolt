@@ -9,7 +9,7 @@ enchantment sharpness {
 				"affected": "victim",
 				"effect": {
 					"type": "minecraft:run_function",
-					"function": "hbrs:enchantmentlaceration/apply"
+					"function": "hbrs:enchantment/laceration/apply"
 				}
 			}
 		]
@@ -33,12 +33,11 @@ enchantment sharpness {
 }
 function hbrs:enchantment/laceration/apply:
     tag @s add hbrs.lacerated
-    execute unless score @s hbrs.lacerationStacks matches 1.. run scoreboard players add @s hbrs.lacerationStacks 1
     scoreboard players add @s hbrs.lacerationStacks 1
 
 function hbrs:enchantment/laceration/tick:
     execute store result storage hbrs.laceration Severity int 1 run scoreboard players get @s hbrs.lacerationStacks
-    function enchantment:laceration/damage with storage hbrs.laceration
+    function hbrs:enchantment/laceration/damage with storage hbrs.laceration
     scoreboard players remove @s hbrs.lacerationStacks 1
     if score @s hbrs.lacerationStacks matches ..0:
         scoreboard players reset @s hbrs.lacerationStacks

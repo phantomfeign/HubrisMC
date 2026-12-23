@@ -1,14 +1,78 @@
 TIERS = {
-    "wooden": {"weapon_damage": 4, "attack_speed": 1.6, "mining_speed": 2, "durability": 100},
-    "leather": {"weapon_damage": 4, "attack_speed": 1.6, "mining_speed": 4, "durability": 100},
-    "copper": {"weapon_damage": 5, "attack_speed": 1.6, "mining_speed": 5, "durability": 250},
-    "iron": {"weapon_damage": 6, "attack_speed": 1.6, "mining_speed": 6, "durability": 500},
-    "golden": {"weapon_damage": 6, "attack_speed": 2, "mining_speed": 10, "durability": 250},
-    "diamond": {"weapon_damage": 7, "attack_speed": 2, "mining_speed": 11, "durability": 2000},
-    "netherite": {"weapon_damage": 12, "attack_speed": 0.8, "mining_speed": 10, "durability": 4000},
-    "chainmail": {"durability": 500},
-    "rose_gold": {"weapon_damage": 6, "attack_speed": 1.2, "mining_speed": 10, "durability": 500},
-    "bronze": {"durability": 2000}
+    "wooden": {
+        "weapon_damage": 4,
+        "attack_speed": 1.6,
+        "mining_speed": 2,
+        "durability": 100,
+        "repair_item": "#minecraft:planks",
+        "name_color": "white"
+    },
+    "leather": {
+        "weapon_damage": 4,
+        "attack_speed": 1.6,
+        "mining_speed": 4,
+        "durability": 100,
+        "repair_item": "minecraft:leather",
+        "name_color": "white"
+    },
+    "copper": {
+        "weapon_damage": 5,
+        "attack_speed": 1.6,
+        "mining_speed": 5,
+        "durability": 250,
+        "repair_item": "minecraft:copper_ingot",
+        "name_color": "white"
+    },
+    "iron": {
+        "weapon_damage": 6,
+        "attack_speed": 1.6,
+        "mining_speed": 6,
+        "durability": 500,
+        "repair_item": "minecraft:iron_ingot",
+        "name_color": "white"
+    },
+    "golden": {
+        "weapon_damage": 6,
+        "attack_speed": 2,
+        "mining_speed": 10,
+        "durability": 250,
+        "repair_item": "minecraft:gold_ingot",
+        "name_color": "white"
+    },
+    "diamond": {
+        "weapon_damage": 7,
+        "attack_speed": 2,
+        "mining_speed": 11,
+        "durability": 2000,
+        "repair_item": "minecraft:diamond",
+        "name_color": "white"
+    },
+    "netherite": {
+        "weapon_damage": 12,
+        "attack_speed": 0.8,
+        "mining_speed": 10,
+        "durability": 4000,
+        "repair_item": "minecraft:netherite_ingot",
+        "name_color": "aqua"
+    },
+    "chainmail": {
+        "durability": 500,
+        "repair_item": "minecraft:iron_ingot",
+        "name_color": "white"
+    },
+    "rose_gold": {
+        "weapon_damage": 6,
+        "attack_speed": 1.2,
+        "mining_speed": 10,
+        "durability": 500,
+        "repair_item": "minecraft:axolotl_spawn_egg",
+        "name_color": "aqua"
+    },
+    "bronze": {
+        "durability": 2000,
+        "repair_item": "minecraft:horse_spawn_egg",
+        "name_color": "aqua"
+    }
 }
 
 EQUIPMENT_PATTERNS = {
@@ -23,5 +87,10 @@ EQUIPMENT_PATTERNS = {
     "helmet": ["XXX", "X X"],
     "chestplate": ["X X", "XXX", "XXX"],
     "leggings": ["XXX", "X X", "X X"],
-    "boots": ["X X", "X X"]
+    "boots": ["X X", "X X"],
+    "gauntlet": ["XXX", "XXX", "X X"],
+    "sickle": [" X ", "  X", "#X "],
+    "halberd": ["XXX", "X# ", "#  "],
+    "greatsword": ["  X", "XX ", "#X "],
+    "rapier": ["  X", " X ", "#  "]
 }

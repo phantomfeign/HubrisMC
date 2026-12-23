@@ -27,11 +27,11 @@
 			],
 			"entries": [
 				{
-					"type": "minecraft:item",
-					"name": "minecraft:bone_meal"
+					"type": "minecraft:loot_table",
+					"value": "main:composter/compost"
 				}
 			],
-			"rolls": 8
+			"rolls": 1
 		}
 	],
 	"random_sequence": "minecraft:blocks/composter"

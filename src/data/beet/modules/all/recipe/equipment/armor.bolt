@@ -100,7 +100,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
                 "slot": _slot,
                 "damage_on_hurt": true,
                 "equip_sound": f"minecraft:item.armor.equip_{_config['sound']}",
-                "swappable": false
+                "swappable": true
             },
             "minecraft:enchantable": {
                 "value": 15
@@ -175,7 +175,7 @@ def build_armor_components(_base_tier, _armor_type, _slot, _config):
 
     # chainmail perks
     if _base_tier == "chainmail":
-        _components["minecraft:enchantment_glint_override"] = false
+        _components["minecraft:enchantment_glint_override"] = true
         _components["minecraft:enchantments"] = {"minecraft:protection": 1}
 
     # golden set bonus lore

@@ -98,7 +98,7 @@ def make_result(tier, tool_name, cfg):
         custom_data["hbrs_rose_gold"] = True
         lore[0]["color"] = "#e69cb8"
         lore.append(
-            {"text": "Lifesteals, and regenerates when you do.", "color": "gray", "italic": false}
+            {"text": "Lifesteals, and regenerates when you do.", "color": "gray", "italic": true}
         )
         components["minecraft:damage_type"] = "hbrs:rose_gold"
 

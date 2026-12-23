@@ -137,7 +137,7 @@ EXTRA_POOLS = [
     ("loot_table", "hbrs:food/carrot", 1, 4),
     ("loot_table", "hbrs:food/potato", 1, 4),
     ("loot_table", "hbrs:food/brown_mushroom", 3, 7),
-    ("loot_table", "minecraft:water_bucket", 1, 1)
+    ("item", "minecraft:water_bucket", 1, 1)
 ]
 
 for entry_type, val, lo, hi in EXTRA_POOLS:

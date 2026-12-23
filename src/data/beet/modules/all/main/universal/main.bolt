@@ -68,6 +68,7 @@ entity_type_tag hbrs:spawn_check {
         "minecraft:guardian",
         "minecraft:warden",
         "minecraft:wither",
+        "minecraft:wolf",
         "minecraft:villager",
         "minecraft:wandering_trader",
         "minecraft:area_effect_cloud"
@@ -105,8 +106,8 @@ function hbrs:mob/all/filter:
     #make a copy
     for i in range(1,4):
         chance = (2**(i-1)) * 10
-        if entity @s[tag=!hbrs.extraSpawn] if score #sleep SleepStreak matches (i) if predicate f"hbrs:chance/{chance}" run function hbrs:mob/all/copy_self
-    if entity @s[tag=!hbrs.extraSpawn] if score #sleep SleepStreak matches 4.. run function hbrs:mob/all/copy_self
+        if entity @s[tag=!hbrs.extraSpawn] if score #sleep hbrs.sleepStreak matches (i) if predicate f"hbrs:chance/{chance}" run function hbrs:mob/all/copy_self
+    if entity @s[tag=!hbrs.extraSpawn] if score #sleep hbrs.sleepStreak matches 4.. run function hbrs:mob/all/copy_self
     
 
 
@@ -129,7 +130,7 @@ function hbrs:mob/all/route:
     tag @s add hbrs.spawnChecked
     #prevent trial goons from being modified
     as @s[tag=hbrs.trialChamberSpawn] run return run effect give @s minecraft:glowing 2 0 true
-    MOBS = [
+    for mob in [
         "horse",
         "zombie",
         "husk",
@@ -152,17 +153,6 @@ function hbrs:mob/all/route:
         "warden","wither",
         "wandering_trader",
         "area_effect_cloud"
-    ]
-    for i in MOBS:
-        if entity @s[type=f"minecraft:{i}"] run function f"hbrs:mob/{i}/spawn"
-
-function utility:delete_self:
-    #kill with no loot
-    effect give @s invisibility infinite
-    data merge entity @s {NoAI:1b,Silent:1b,DeathLootTable:"hbrs:empty"}
-    tp @s ~ -100 ~
-    as @s[type=!minecraft:slime] run kill @s
-    as @s[type=minecraft:slime]: 
-        tp @s ~ -1000 ~
-        kill @s
-
+    ]:
+        if entity @s[type=f"minecraft:{mob}"] run function f"hbrs:mob/{mob}/spawn"
+    if entity @s[type=#hbrs:equippable/any] run function hbrs:mob/all/equipment/try_equip

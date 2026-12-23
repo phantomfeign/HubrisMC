@@ -23,7 +23,6 @@
 				}
 			],
 			"rolls": 1,
-			"functions": [],
 			"conditions": [
 				{
 					"condition": "minecraft:block_state_property",
@@ -44,31 +43,26 @@
 			],
 			"conditions": [
 				{
-					"condition": "minecraft:all_of",
-					"terms": [
-						{
-							"condition": "minecraft:random_chance_with_enchanted_bonus",
-							"unenchanted_chance": 0,
-							"enchanted_chance": {
-								"type": "minecraft:linear",
-								"base": 0.2,
-								"per_level_above_first": 0.2
-							},
-							"enchantment": "minecraft:fortune"
-						},
-						{
-							"condition": "minecraft:match_tool",
-							"predicate": {
-								"items": "#minecraft:hoes"
-							}
-						},
-						{
-							"condition": "minecraft:block_state_property",
-							"block": "minecraft:carrots",
-							"properties": {
-								"age": "7"
-							}
-						}
+					"condition": "minecraft:block_state_property",
+					"block": "minecraft:carrots",
+					"properties": {
+						"age": "7"
+					}
+				},
+				{
+					"condition": "minecraft:match_tool",
+					"predicate": {
+						"items": "#minecraft:hoes"
+					}
+				},
+				{
+					"condition": "minecraft:table_bonus",
+					"enchantment": "minecraft:fortune",
+					"chances": [
+						0.0,
+						0.2,
+						0.4,
+						0.6
 					]
 				}
 			]

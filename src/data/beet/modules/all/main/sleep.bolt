@@ -14,32 +14,32 @@ function main:sleep/advance_time:
             tp @s ~ ~0.1 ~
             spawnpoint @s ~ ~ ~
         tag @a remove hbrs.sleeping
-        if score #sleep SleepStreak matches 4.. run return fail
-        scoreboard players add #sleep SleepStreak 1
+        if score #sleep hbrs.sleepStreak matches 4.. run return fail
+        scoreboard players add #sleep hbrs.sleepStreak 1
         time set day
-    scoreboard players set #sleep SleepAttempt 0
+    scoreboard players set #sleep hbrs.sleepAttempt 0
 
 function main:sleep/night_start:
     as @e[type=minecraft:wandering_trader] run function hbrs:mob/wandering_trader/depart
-    if score #sleep SleepStreak matches 5 run function main:sleep/blood_moon/start
+    if score #sleep hbrs.sleepStreak matches 5 run function main:sleep/blood_moon/start
 
 function main:sleep/day_start:
-    if score #sleep SleepStreak matches 2..: 
+    if score #sleep hbrs.sleepStreak matches 2..: 
         tellraw @a {"text":"The hordes weaken.","color":"#ffea4b"}
-        scoreboard players remove #sleep SleepStreak 1
+        scoreboard players remove #sleep hbrs.sleepStreak 1
     if score #sleep BloodMoonActive matches 1: 
-        scoreboard players set #sleep SleepStreak 0
+        scoreboard players set #sleep hbrs.sleepStreak 0
         scoreboard players set #sleep BloodMoonActive 0
         unless score @s hbrs.maxHealth matches 20.. run scoreboard players set @s hbrs.maxHealth 18
-    if score #sleep SleepStreak matches ..-1 run scoreboard players set #sleep SleepStreak 0
+    if score #sleep hbrs.sleepStreak matches ..-1 run scoreboard players set #sleep hbrs.sleepStreak 0
     as @a unless score @s MaxHealth matches 20.. run function hbrs:main/health/change/increase
 
 function main:sleep/messages:
-    if score #sleep SleepStreak matches 0 run tellraw @a {"text":"You feel well rested.","color":"#f6f6ff"}
-    if score #sleep SleepStreak matches 1 run tellraw @a {"text":"You feel.. rested..","color":"#c6b4cb"}
-    if score #sleep SleepStreak matches 2 run tellraw @a {"text":"You feel tired.","color":"#aa96b0"}
-    if score #sleep SleepStreak matches 3 run tellraw @a {"text":"You feel sick.","color":"#8f7da2"}
-    if score #sleep SleepStreak matches 4.. run tellraw @a {"text":"You cannot sleep now. You are having Night Terrors.","color":"#57588a"}
+    if score #sleep hbrs.sleepStreak matches 0 run tellraw @a {"text":"You feel well rested.","color":"#f6f6ff"}
+    if score #sleep hbrs.sleepStreak matches 1 run tellraw @a {"text":"You feel.. rested..","color":"#c6b4cb"}
+    if score #sleep hbrs.sleepStreak matches 2 run tellraw @a {"text":"You feel tired.","color":"#aa96b0"}
+    if score #sleep hbrs.sleepStreak matches 3 run tellraw @a {"text":"You feel sick.","color":"#8f7da2"}
+    if score #sleep hbrs.sleepStreak matches 4.. run tellraw @a {"text":"You cannot sleep now. You are having Night Terrors.","color":"#57588a"}
 
 function main:sleep/blood_moon/start:
     tellraw @a {"text":"A terrible night is upon us..","color":"#57588a"}

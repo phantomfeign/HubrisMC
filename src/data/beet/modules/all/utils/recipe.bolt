@@ -1,9 +1,31 @@
 from beet import Recipe
+from beet:all/utils/tiers import TIERS
 
 def mc(item):
+    if isinstance(item, list):
+        items = []
+        for entry in item:
+            items.append(mc(entry))
+        return items
     if ":" in item:
         return item
     return f"minecraft:{item}"
+
+def attr(attr_type, modifier_id, amount, operation="add_value", slot="mainhand"):
+    return {
+        "type": attr_type,
+        "id": modifier_id,
+        "amount": amount,
+        "operation": operation,
+        "slot": slot
+    }
+
+def lore(text, color="gray", italic=false):
+    return {
+        "text": text,
+        "color": color,
+        "italic": italic
+    }
 
 def shaped(ID, *, pattern, key, result, count=1, components=None, category="misc", group=None):
     RESULT = {"id": mc(result)}
@@ -21,12 +43,13 @@ def shaped(ID, *, pattern, key, result, count=1, components=None, category="misc
         "category": category,
         "pattern": pattern,
         "key": KEY,
-        "result": RESULT,
+        "result": RESULT
     }
     if group:
         data["group"] = group
 
     ctx.data.recipes[ID] = Recipe(data)
+    return data
 
 def shapeless(ID, *, ingredients, result, count=1, components=None, category="misc", group=None):
     RESULT = {"id": mc(result)}
@@ -36,16 +59,172 @@ def shapeless(ID, *, ingredients, result, count=1, components=None, category="mi
         RESULT["components"] = components
 
     INGREDIENTS = []
-    for item in ingredients:
-        INGREDIENTS.append(mc(item))
+    for entry in ingredients:
+        if isinstance(entry, tuple):
+            item_name, item_count = entry
+            normalized_item = mc(item_name)
+            for _ in range(item_count):
+                INGREDIENTS.append(normalized_item)
+        else:
+            INGREDIENTS.append(mc(entry))
 
     data = {
         "type": "minecraft:crafting_shapeless",
         "category": category,
         "ingredients": INGREDIENTS,
-        "result": RESULT,
+        "result": RESULT
     }
     if group:
         data["group"] = group
 
     ctx.data.recipes[ID] = Recipe(data)
+    return data
+
+def smithed(ID, *, base, addition, result, template="minecraft:netherite_upgrade_smithing_template", count=1, components=None):
+    RESULT = {"id": mc(result)}
+    if count > 1:
+        RESULT["count"] = count
+    if components:
+        RESULT["components"] = components
+
+    data = {
+        "type": "minecraft:smithing_transform",
+        "template": mc(template),
+        "base": mc(base),
+        "addition": mc(addition),
+        "result": RESULT
+    }
+
+    ctx.data.recipes[ID] = Recipe(data)
+    return data
+
+def build_tierclusive_components(
+    tier_key,
+    item_id,
+    model_id,
+    display_name,
+    lore_lines,
+    attributes,
+    extra_components=None
+):
+    tier_data = TIERS[tier_key]
+    components = {
+        "minecraft:max_damage": tier_data["durability"],
+        "minecraft:item_model": model_id,
+        "minecraft:item_name": {
+            "text": display_name,
+            "color": tier_data["name_color"],
+            "italic": false
+        },
+        "minecraft:repairable": {
+            "items": tier_data["repair_item"]
+        },
+        "minecraft:attribute_modifiers": attributes,
+        "minecraft:tooltip_display": {
+            "hidden_components": [
+                "minecraft:attribute_modifiers"
+            ]
+        },
+        "minecraft:lore": lore_lines
+    }
+
+    if item_id.endswith("_spawn_egg"):
+        components["minecraft:max_stack_size"] = 1
+        components["minecraft:damage"] = 0
+        components["!minecraft:entity_data"] = {}
+        components.setdefault("minecraft:custom_data", {})["hbrs.spawn_egg_equipment"] = true
+
+    if extra_components:
+        for comp_key, comp_val in extra_components.items():
+            if comp_key == "minecraft:custom_data" and "minecraft:custom_data" in components:
+                components["minecraft:custom_data"].update(comp_val)
+            else:
+                components[comp_key] = comp_val
+
+    return components
+
+def make_unique(
+    recipe_id,
+    pattern,
+    key,
+    result_id,
+    item_name,
+    item_model=None,
+    max_damage=None,
+    unbreakable=true,
+    attack_damage=None,
+    damage_prefix="",
+    attack_speed=None,
+    block_interaction_range=None,
+    extra_lore=None,
+    extra_components=None
+):
+    attribute_modifiers = []
+    lore_lines = []
+
+    if block_interaction_range is not None:
+        attribute_modifiers.append(
+            attr("minecraft:block_interaction_range", f"{recipe_id}.block_interaction_range", block_interaction_range)
+        )
+
+    if attack_speed is not None:
+        attribute_modifiers.append(
+            attr("minecraft:attack_speed", f"{recipe_id}.attack_speed", attack_speed)
+        )
+
+    if attack_damage is not None:
+        attribute_modifiers.append(
+            attr("minecraft:attack_damage", f"{recipe_id}.attack_damage", attack_damage)
+        )
+        total_damage = attack_damage + 1
+        lore_lines.append(lore(f"{total_damage:g}{damage_prefix}🗡", "red"))
+
+    if attack_speed is not None:
+        total_speed = 4 + attack_speed
+        lore_lines.append(lore(f"{total_speed:g}⌚", "yellow"))
+
+    if extra_lore is not None:
+        for line in extra_lore:
+            lore_lines.append(line)
+
+    components = {
+        "minecraft:item_name": {
+            "text": item_name,
+            "color": "light_purple",
+            "italic": false
+        },
+        "minecraft:tooltip_display": {
+            "hidden_components": [
+                "minecraft:attribute_modifiers"
+            ]
+        },
+        "minecraft:lore": lore_lines
+    }
+
+    if item_model is not None:
+        components["minecraft:item_model"] = item_model
+
+    if max_damage is not None:
+        components["minecraft:max_damage"] = max_damage
+
+    if unbreakable:
+        components["minecraft:unbreakable"] = {}
+
+    if attribute_modifiers:
+        components["minecraft:attribute_modifiers"] = attribute_modifiers
+
+    if extra_components is not None:
+        for comp_key, comp_val in extra_components.items():
+            if comp_key == "minecraft:custom_data" and "minecraft:custom_data" in components:
+                components["minecraft:custom_data"].update(comp_val)
+            else:
+                components[comp_key] = comp_val
+
+    return shaped(
+        recipe_id,
+        pattern=pattern,
+        key=key,
+        result=result_id,
+        components=components,
+        category="equipment"
+    )

@@ -54,9 +54,39 @@ entity_type_tag hbrs:hostiles {
         "minecraft:witch",
         "minecraft:zombie_villager",
         "minecraft:silverfish",
-        "minecraft:phantom"
+        "minecraft:phantom",
+        "minecraft:blaze",
+        "minecraft:breeze",
+        "minecraft:camel_husk",
+        "minecraft:creaking",
+        "minecraft:elder_guardian",
+        "minecraft:ender_dragon",
+        "minecraft:endermite",
+        "minecraft:evoker",
+        "minecraft:ghast",
+        "minecraft:giant",
+        "minecraft:guardian",
+        "minecraft:hoglin",
+        "minecraft:illusioner",
+        "minecraft:magma_cube",
+        "minecraft:piglin",
+        "minecraft:piglin_brute",
+        "minecraft:pillager",
+        "minecraft:ravager",
+        "minecraft:shulker",
+        "minecraft:sulfur_cube",
+        "minecraft:vex",
+        "minecraft:vindicator",
+        "minecraft:warden",
+        "minecraft:wither",
+        "minecraft:wither_skeleton",
+        "minecraft:zoglin",
+        "minecraft:zombie_horse",
+        "minecraft:zombie_nautilus",
+        "minecraft:zombified_piglin"
     ]
 }
+
 entity_type_tag hbrs:passive_mobs {
     "values": [
         "minecraft:allay",

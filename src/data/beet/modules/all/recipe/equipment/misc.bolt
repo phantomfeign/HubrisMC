@@ -7,13 +7,13 @@ def bundle_components(asset_id):
             "slot": "chest",
             "asset_id": asset_id,
             "equip_sound": "minecraft:item.armor.equip_leather",
-            "damage_on_hurt": false
+            "damage_on_hurt": true
         },
         "minecraft:lore": [
             {
                 "text": "Equippable",
                 "color": "gray",
-                "italic": false
+                "italic": true
             }
         ]
     }
@@ -69,7 +69,7 @@ for tier, material, custom_model in [
     shears_components = {
         "minecraft:item_name": {
             "text": f"{tier.capitalize()} Shears",
-            "italic": false
+            "italic": true
         },
         "minecraft:max_damage": TIERS[tier]["durability"],
         "minecraft:damage": 0
@@ -124,11 +124,11 @@ recipe hbrs:misc_equipment/turtle_helmet {
             "minecraft:enchantments": {
                 "minecraft:aqua_affinity": 1
             },
-            "minecraft:enchantment_glint_override": false,
+            "minecraft:enchantment_glint_override": true,
             "minecraft:item_name": {
                 "text": "Turtle Shell",
                 "color": "aqua",
-                "italic": false
+                "italic": true
             }
         }
     }
@@ -151,7 +151,7 @@ recipe hbrs:misc_equipment/percussive_firestarter {
                 {
                     "text": "One-time use!",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 }
             ],
             "minecraft:custom_data": {
@@ -176,7 +176,7 @@ recipe hbrs:misc_equipment/flint_and_steel {
                 {
                     "text": "Ignites arrows when held in offhand.",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 }
             ]
         }
@@ -210,7 +210,7 @@ recipe hbrs:misc_equipment/magnet {
                 {
                     "text": "Attracts items, moreso while sneaking.",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 }
             ]
         }
@@ -235,7 +235,7 @@ recipe hbrs:misc_equipment/calibrated_compass {
         "components": {
             "minecraft:item_name": {
                 "text": "Calibrated Compass",
-                "italic": false
+                "italic": true
             },
             "minecraft:lodestone_tracker": {
                 "target": {
@@ -246,13 +246,13 @@ recipe hbrs:misc_equipment/calibrated_compass {
                     ],
                     "dimension": "minecraft:overworld"
                 },
-                "tracked": false
+                "tracked": true
             },
             "minecraft:lore": [
                 {
                     "text": "Points north!",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 }
             ]
         }
@@ -282,7 +282,7 @@ recipe hbrs:misc_equipment/iron_shield {
                 {
                     "text": "🛡: 90%",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 }
             ],
             "minecraft:repairable": {
@@ -328,12 +328,12 @@ recipe hbrs:misc_equipment/heavy_shield {
                 {
                     "text": "🛡: 100%",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 },
                 {
                     "text": "-10% Movespeed",
                     "color": "gray",
-                    "italic": false
+                    "italic": true
                 }
             ],
             "minecraft:repairable": {

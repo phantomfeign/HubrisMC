@@ -1,293 +1,300 @@
-recipe hbrs:equipment/crafted/ranged/arrow {
-	"type": "minecraft:crafting_shaped",
-	"category":"equipment",
-	"group": "arrow",
-	"key":{
-		"X":"minecraft:flint",
-		"#":"minecraft:stick",
-		"F":"minecraft:feather"
-	},
-	"pattern":[
-		"X",
-		"#",
-		"F"
-	],
-	"result": {
-		"id": "minecraft:arrow",
-		"count": 4
-	}
-}
-recipe hbrs:equipment/crafted/ranged/bundle_arrows {
-	"type": "minecraft:crafting_shaped",
-	"category": "misc",
-	"key": {
-		"#": "minecraft:arrow"
-	},
-	"pattern": [
-		"###",
-		"###",
-		"###"
-	],
-	"result": {
-		"id": "minecraft:skeleton_spawn_egg",
-		"components": {
-			"!minecraft:entity_data": {}
-		}
-	}
-}
-recipe hbrs:equipment/crafted/ranged/bow {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "#": "minecraft:stick",
-    "~": [
-            "minecraft:string",
-            "minecraft:zombie_spawn_egg"
-        ]
-  },
-  "pattern": [
-    " #~",
-    "# ~",
-    " #~"
-  ],
-  "result": {
-    "id": "minecraft:bow",
-        "components": {
-        "minecraft:max_damage": 250,
-	      "minecraft:item_name": {
-				"text": "Longbow",
-				"color": "white",
-				"italic": false          
-				},
-      "minecraft:repairable":{
-        "items": [
-          "stick"
-        ]
-      },
-			"enchantments":{
-				"hbrs:bow_mechanics": 1
-			},
-			"enchantment_glint_override": false
+from beet import Recipe
+
+RANGED = {
+    "hbrs:equipment/crafted/ranged/arrow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "arrow",
+        "key": {
+            "X": "minecraft:flint",
+            "#": "minecraft:stick",
+            "F": "minecraft:feather"
+        },
+        "pattern": [
+            "X",
+            "#",
+            "F"
+        ],
+        "result": {
+            "id": "minecraft:arrow",
+            "count": 4
+        }
+    },
+    "hbrs:equipment/crafted/ranged/bundle_arrows": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+            "#": "minecraft:arrow"
+        },
+        "pattern": [
+            "###",
+            "###",
+            "###"
+        ],
+        "result": {
+            "id": "minecraft:skeleton_spawn_egg",
+            "components": {
+                "!minecraft:entity_data": {}
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/bow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": "minecraft:stick",
+            "~": [
+                "minecraft:string",
+                "minecraft:zombie_spawn_egg"
+            ]
+        },
+        "pattern": [
+            " #~",
+            "# ~",
+            " #~"
+        ],
+        "result": {
+            "id": "minecraft:bow",
+            "components": {
+                "minecraft:max_damage": 250,
+                "minecraft:item_name": {
+                    "text": "Longbow",
+                    "color": "white",
+                    "italic": true
+                },
+                "minecraft:repairable": {
+                    "items": [
+                        "stick"
+                    ]
+                },
+                "enchantments": {
+                    "hbrs:bow_mechanics": 1
+                },
+                "enchantment_glint_override": true
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/shortbow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": "minecraft:stick",
+            "~": [
+                "minecraft:string",
+                "minecraft:zombie_spawn_egg"
+            ]
+        },
+        "pattern": [
+            "##",
+            "#~"
+        ],
+        "result": {
+            "id": "minecraft:bow",
+            "components": {
+                "minecraft:max_damage": 250,
+                "minecraft:item_name": {
+                    "text": "Shortbow",
+                    "color": "white",
+                    "italic": false
+                },
+                "minecraft:item_model": "hbrs:shortbow",
+                "minecraft:repairable": {
+                    "items": [
+                        "stick"
+                    ]
+                },
+                "enchantments": {
+                    "hbrs:bow_mechanics": 1,
+                    "hbrs:short_draw": 1
+                },
+                "enchantment_glint_override": true
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/wooden_crossbow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": "minecraft:stick",
+            "~": [
+                "minecraft:string",
+                "minecraft:zombie_spawn_egg"
+            ]
+        },
+        "pattern": [
+            "###",
+            "~~~",
+            " # "
+        ],
+        "result": {
+            "id": "minecraft:crossbow",
+            "components": {
+                "minecraft:max_damage": 250,
+                "minecraft:item_name": {
+                    "text": "Wooden Crossbow",
+                    "color": "white",
+                    "italic": false
+                },
+                "minecraft:repairable": {
+                    "items": [
+                        "stick"
+                    ]
+                },
+                "minecraft:enchantments": {
+                    "hbrs:bow_mechanics": 1
+                },
+                "enchantment_glint_override": true
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/iron_crossbow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": "minecraft:stick",
+            "X": "minecraft:iron_ingot",
+            "~": [
+                "minecraft:string",
+                "minecraft:zombie_spawn_egg"
+            ]
+        },
+        "pattern": [
+            "XXX",
+            "~~~",
+            " # "
+        ],
+        "result": {
+            "id": "minecraft:crossbow",
+            "components": {
+                "minecraft:max_damage": 500,
+                "minecraft:item_name": {
+                    "text": "Iron Crossbow",
+                    "color": "white",
+                    "italic": false
+                },
+                "minecraft:item_model": "hbrs:iron_crossbow",
+                "minecraft:repairable": {
+                    "items": [
+                        "iron_ingot"
+                    ]
+                },
+                "enchantments": {
+                    "minecraft:power": 1,
+                    "hbrs:bow_mechanics": 1
+                },
+                "enchantment_glint_override": true
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/gilded_crossbow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": "minecraft:stick",
+            "X": "minecraft:gold_ingot",
+            "~": [
+                "minecraft:string",
+                "minecraft:zombie_spawn_egg"
+            ]
+        },
+        "pattern": [
+            "XXX",
+            "~~~",
+            " # "
+        ],
+        "result": {
+            "id": "minecraft:crossbow",
+            "components": {
+                "minecraft:max_damage": 500,
+                "minecraft:item_name": {
+                    "text": "Gilded Crossbow",
+                    "color": "white",
+                    "italic": false
+                },
+                "minecraft:item_model": "hbrs:gilded_crossbow",
+                "minecraft:repairable": {
+                    "items": [
+                        "gold_ingot"
+                    ]
+                },
+                "enchantments": {
+                    "minecraft:quick_charge": 1,
+                    "hbrs:bow_mechanics": 1
+                },
+                "enchantment_glint_override": true
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/chambered_crossbow": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+            "#": "minecraft:iron_ingot",
+            "X": "minecraft:copper_ingot",
+            "~": [
+                "minecraft:string",
+                "minecraft:zombie_spawn_egg"
+            ],
+            "R": "minecraft:repeater"
+        },
+        "pattern": [
+            "XXX",
+            "~R~",
+            " # "
+        ],
+        "result": {
+            "id": "minecraft:crossbow",
+            "components": {
+                "minecraft:max_damage": 500,
+                "minecraft:item_name": {
+                    "text": "Chambered Crossbow",
+                    "color": "white",
+                    "italic": false
+                },
+                "minecraft:item_model": "hbrs:chambered_crossbow",
+                "minecraft:repairable": {
+                    "items": [
+                        "copper_ingot",
+                        "iron_ingot"
+                    ]
+                },
+                "enchantments": {
+                    "hbrs:overload": 1,
+                    "hbrs:hefty": 1,
+                    "hbrs:bow_mechanics": 1
+                },
+                "enchantment_glint_override": true
+            }
+        }
+    },
+    "hbrs:equipment/crafted/ranged/arrow_cartridge": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "hbrs.arrow_cartridge",
+        "key": {
+            "X": "minecraft:copper_ingot",
+            "B": "minecraft:skeleton_spawn_egg",
+            "A": "minecraft:arrow"
+        },
+        "pattern": [
+            "BXB",
+            "AXA"
+        ],
+        "result": {
+            "id": "minecraft:stray_spawn_egg",
+            "components": {
+                "!minecraft:entity_data": {},
+                "minecraft:lore": [
+                    {
+                        "text": "Fully loads a Chambered Crossbow.",
+                        "color": "gray"
+                    }
+                ]
+            },
+            "count": 4
         }
     }
 }
-recipe hbrs:equipment/crafted/ranged/shortbow {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "#": "minecraft:stick",
-    "~": [
-            "minecraft:string",
-            "minecraft:zombie_spawn_egg"
-        ]
-  },
-  "pattern": [
-    "##",
-    "#~",
-  ],
-  "result": {
-    "id": "minecraft:bow",
-        "components": {
-        "minecraft:max_damage": 250,
-	      "minecraft:item_name": {
-				"text": "Shortbow",
-				"color": "white",
-				"italic": false          
-				},
-	  "minecraft:item_model":"hbrs:shortbow",
-      "minecraft:repairable":{
-        "items": [
-          "stick"
-        ]
-      },
-			"enchantments":{
-				"hbrs:bow_mechanics": 1,
-				"hbrs:short_draw": 1
-			},
-			"enchantment_glint_override": false
-        }
-    }
-}
-recipe hbrs:equipment/crafted/ranged/wood_crossbow {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "#": "minecraft:stick",
-    "~": [
-            "minecraft:string",
-            "minecraft:zombie_spawn_egg"
-        ]
-  },
-  "pattern": [
-    "###",
-    "~~~",
-    " # "
-  ],
-  "result": {
-    "id": "minecraft:crossbow",
-        "components": {
-        "minecraft:max_damage": 250,
-	      "minecraft:item_name": {
-				"text": "Wooden Crossbow",
-				"color": "white",
-				"italic": false          
-				},
-		"minecraft:repairable":{
-			"items": [
-			"stick"
-			]
-		},
-		"minecraft:enchantments":{
-			"hbrs:bow_mechanics": 1
-		},
-		"enchantment_glint_override": false
-        }
-    }
-}
-recipe hbrs:equipment/crafted/ranged/iron_crossbow {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "#": "minecraft:stick",
-    "X": "minecraft:iron_ingot",
-    "~": [
-            "minecraft:string",
-            "minecraft:zombie_spawn_egg"
-        ]
-  },
-  "pattern": [
-    "XXX",
-    "~~~",
-    " # "
-  ],
-  "result": {
-    "id": "minecraft:crossbow",
-        "components": {
-        "minecraft:max_damage": 500,
-	      "minecraft:item_name": {
-				"text": "Iron Crossbow",
-				"color": "white",
-				"italic": false          
-				},
-		"minecraft:item_model":"hbrs:iron_crossbow",
-		"minecraft:repairable":{
-			"items": [
-				"iron_ingot"
-			]
-		},
-			"enchantments":{
-        "minecraft:power":1,
-				"hbrs:bow_mechanics": 1
-			},
-			"enchantment_glint_override": false
-        }
-    }
-}
-recipe hbrs:equipment/crafted/ranged/gilded_crossbow {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "#": "minecraft:stick",
-    "X": "minecraft:gold_ingot",
-    "~": [
-            "minecraft:string",
-            "minecraft:zombie_spawn_egg"
-        ]
-  },
-  "pattern": [
-    "XXX",
-    "~~~",
-    " # "
-  ],
-  "result": {
-    "id": "minecraft:crossbow",
-        "components": {
-        "minecraft:max_damage": 500,
-	      "minecraft:item_name": {
-				"text": "Gilded Crossbow",
-				"color": "white",
-				"italic": false          
-				},
-		"minecraft:item_model":"hbrs:gilded_crossbow",
-		"minecraft:repairable":{
-			"items": [
-			"gold_ingot"
-			]
-		},
-		"minecraft:enchantments":{
-        	"minecraft:quick_charge":1,
-				"hbrs:bow_mechanics": 1
-			},
-			"enchantment_glint_override": false
-        }
-    }
-}
-recipe hbrs:equipment/crafted/ranged/chambered_crossbow {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-	"key": {
-		"#": "minecraft:iron_ingot",
-		"X": "minecraft:copper_ingot",
-		"~": [
-			"minecraft:string",
-			"minecraft:zombie_spawn_egg"
-		],
-		"R": "minecraft:repeater"
-	},
-	"pattern": [
-		"XXX",
-		"~R~",
-		" # "
-	],
-	"result": {
-		"id": "minecraft:crossbow",
-		"components": {
-			"minecraft:max_damage": 500,
-			"minecraft:item_name": {
-				"text": "Chambered Crossbow",
-				"color": "white",
-				"italic": false
-			},
-			"minecraft:item_model": "hbrs:chambered_crossbow",
-			"minecraft:repairable":{
-				"items": [
-				"copper_ingot",
-				"iron_ingot"
-				]
-			},
-			"enchantments": {
-				"hbrs:overload":1,
-                "hbrs:hefty":1,
-				"hbrs:bow_mechanics": 1
-			},
-			"enchantment_glint_override": false
-		}
-	}
-}
-recipe hbrs:equipment/crafted/ranged/arrow_cartridge {
-	"type": "minecraft:crafting_shaped",
-	"category": "equipment",
-    "group": "hbrs.arrow_cartridge",
-	"key": {
-		"X": "minecraft:copper_ingot",
-		"B": "minecraft:skeleton_spawn_egg",
-		"A": "minecraft:arrow"
-	},
-	"pattern": [
-		"BXB",
-		"AXA"
-	],
-	"result": {
-		"id": "minecraft:stray_spawn_egg",
-		"components": {
-			"!minecraft:entity_data": {},
-			"minecraft:lore": [
-				{
-					"text": "Fully loads a Chambered Crossbow.",
-					"color": "gray"
-				}
-			]
-		},
-		"count": 4
-	}
-}
+
+for recipe_id, recipe_data in RANGED.items():
+    ctx.data.recipes[recipe_id] = Recipe(recipe_data)

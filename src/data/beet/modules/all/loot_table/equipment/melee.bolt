@@ -1,0 +1,93 @@
+from beet import LootTable
+from beet:all/utils/loot_table import entry
+from beet:all/recipe/equipment/handheld import get_result_id, build_components
+from beet:all/recipe/equipment/tiersclusives import TIERSCLUSIVES
+
+STANDARD = [
+    ("endgame/bronze", [], [], 6),
+    ("endgame/diamond", [("diamond", 3)], ["sword", "axe"], 6),
+    ("endgame/netherite", [("netherite", 3)], ["sword", "axe"], 6),
+    ("rose_gold", [("rose_gold", 3)], ["sword", "axe"], 6),
+    ("iron", [("iron", 3)], ["sword", "axe"], 6),
+    ("chainmail", [("iron", 2), ("copper", 2)], ["sword"], 6),
+    ("copper", [("copper", 3)], ["sword", "axe"], 6)
+]
+
+# Map recipe tier names to mob loot folder names when they differ
+TIER_TO_LOOT_FOLDER = {
+    "bronze": "endgame/bronze",
+    "diamond": "endgame/diamond",
+    "netherite": "endgame/netherite"
+}
+
+EXCLUDED_TIERSCLUSIVES = [
+    "gauntlet"
+    ]
+    
+TIERSCLUSIVE_WEIGHT = 2
+
+# Group TIERSCLUSIVES automatically by loot table tier
+tiersclusives_by_tier = {}
+for recipe_id, recipe_data in TIERSCLUSIVES.items():
+    # recipe_id format: "hbrs:equipment/<category>/<tier>/<weapon>"
+    parts = recipe_id.split("/")
+    raw_tier = parts[2]
+    weapon_name = parts[3]
+
+    if weapon_name in EXCLUDED_TIERSCLUSIVES:
+        continue
+
+    loot_tier = TIER_TO_LOOT_FOLDER.get(raw_tier, raw_tier)
+    tiersclusives_by_tier.setdefault(loot_tier, []).append((recipe_data["result"], TIERSCLUSIVE_WEIGHT))
+
+for tier_name, material_pool, weapon_types, empty_weight in STANDARD:
+    melee_entries = []
+
+    for material_tier, weight in material_pool:
+        for weapon_type in weapon_types:
+            set_components_fn = {
+                "function": "minecraft:set_components",
+                "components": build_components(material_tier, weapon_type)
+            }
+            melee_entries.append(
+                entry(
+                    "item",
+                    get_result_id(material_tier, weapon_type),
+                    functions=[set_components_fn],
+                    weight=weight
+                )
+            )
+
+    for recipe_result, weight in tiersclusives_by_tier.get(tier_name, []):
+        recipe_components = recipe_result.get("components")
+        item_functions = []
+        if recipe_components:
+            item_functions.append({
+                "function": "minecraft:set_components",
+                "components": recipe_components
+            })
+        melee_entries.append(
+            entry(
+                "item",
+                recipe_result["id"],
+                functions=item_functions,
+                weight=weight
+            )
+        )
+
+    if empty_weight > 0:
+        melee_entries.append({
+            "type": "minecraft:empty",
+            "weight": empty_weight
+        })
+
+    ctx.data.loot_tables[f"hbrs:equipment/mob/{tier_name}/melee"] = LootTable(
+        {
+            "pools": [
+                {
+                    "rolls": 1,
+                    "entries": melee_entries
+                }
+            ]
+        }
+    )

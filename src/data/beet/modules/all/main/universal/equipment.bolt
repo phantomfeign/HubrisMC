@@ -1,0 +1,109 @@
+entity_type_tag hbrs:equippable/armor {
+    "values": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:drowned",
+        "minecraft:skeleton",
+        "minecraft:parched",
+        "minecraft:stray",
+        "minecraft:bogged"
+    ]
+}
+
+entity_type_tag hbrs:equippable/melee {
+    "values": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:drowned"
+    ]
+}
+
+entity_type_tag hbrs:equippable/ranged {
+    "values": [
+        "minecraft:skeleton",
+        "minecraft:parched",
+        "minecraft:stray",
+        "minecraft:bogged"
+    ]
+}
+
+entity_type_tag hbrs:equippable/any {
+    "values": [
+        "#hbrs:equippable/ranged",
+        "#hbrs:equippable/melee",
+        "#hbrs:equippable/armor"
+    ]
+}
+ENDGAME_MATERIALS = [
+    ("bronze", "hbrs:progression/craft_bronze"),
+    ("diamond", "hbrs:progression/obtain_diamond"),
+    ("netherite", "hbrs:progression/obtain_netherite")
+]
+
+STANDARD_TIERS = [
+    ("rose_gold", "hbrs:progression/obtain_rose_gold"),
+    ("iron", "hbrs:progression/obtain_iron"),
+    ("chainmail", "hbrs:progression/obtain_chainmail"),
+    ("copper", "hbrs:progression/obtain_copper")
+]
+
+for tier_name, advancement_id in STANDARD_TIERS:
+    function f"hbrs:mob/all/equipment/apply_tier/{tier_name}":
+        for slot in ["head", "chest", "legs", "feet"]:
+            as @e[tag=hbrs.equipping,type=#hbrs:equippable/armor] run loot replace entity @s f"armor.{slot}" loot f"hbrs:equipment/mob/{tier_name}/armor/{slot}"
+            if score #sleep hbrs.bloodMoonActive matches 1 as @e[tag=hbrs.equipping,type=#hbrs:equippable/armor] unless items entity @s f"armor.{slot}" * run loot replace entity @s f"armor.{slot}" loot f"hbrs:equipment/mob/{tier_name}/armor/{slot}"
+
+        as @e[tag=hbrs.equipping,type=#hbrs:equippable/melee] run loot replace entity @s weapon.mainhand loot f"hbrs:equipment/mob/{tier_name}/melee"
+        if score #sleep hbrs.bloodMoonActive matches 1 as @e[tag=hbrs.equipping,type=#hbrs:equippable/melee] unless items entity @s weapon.mainhand * run loot replace entity @s weapon.mainhand loot f"hbrs:equipment/mob/{tier_name}/melee"
+
+        as @e[tag=hbrs.equipping,type=#hbrs:equippable/ranged] run loot replace entity @s weapon.mainhand loot f"hbrs:equipment/mob/{tier_name}/ranged"
+        if score #sleep hbrs.bloodMoonActive matches 1 as @e[tag=hbrs.equipping,type=#hbrs:equippable/ranged] unless items entity @s weapon.mainhand * run loot replace entity @s weapon.mainhand loot f"hbrs:equipment/mob/{tier_name}/ranged"
+
+ROLL_TARGETS = [
+    ("armor/head", "armor.head", "armor/head"),
+    ("armor/chest", "armor.chest", "armor/chest"),
+    ("armor/legs", "armor.legs", "armor/legs"),
+    ("armor/feet", "armor.feet", "armor/feet"),
+    ("melee", "weapon.mainhand", "melee")
+]
+
+for func_suffix, entity_slot, loot_suffix in ROLL_TARGETS:
+    function f"hbrs:mob/all/equipment/roll_endgame/{func_suffix}":
+        for material_name, advancement_id in ENDGAME_MATERIALS:
+            if entity @s[advancements={f"{advancement_id}"=true}] run summon minecraft:marker ~ ~ ~ {"Tags": ["hbrs.equip.pick", f"hbrs.equip.{material_name}"]}
+        tag @e[type=minecraft:marker,tag=hbrs.equip.pick,sort=random,limit=1] add hbrs.equip.chosen
+        as @e[type=minecraft:marker,tag=hbrs.equip.chosen]:
+            for material_name, advancement_id in ENDGAME_MATERIALS:
+                if entity @s[tag=f"hbrs.equip.{material_name}"] run loot replace entity @e[tag=hbrs.equipping,limit=1] f"{entity_slot}" loot f"hbrs:equipment/mob/endgame/{material_name}/{loot_suffix}"
+        kill @e[type=minecraft:marker,tag=hbrs.equip.pick]
+
+function hbrs:mob/all/equipment/apply_endgame:
+    for slot in ["head", "chest", "legs", "feet"]:
+        if entity @e[tag=hbrs.equipping,type=#hbrs:equippable/armor] run function f"hbrs:mob/all/equipment/roll_endgame/armor/{slot}"
+        if score #sleep hbrs.bloodMoonActive matches 1 if entity @e[tag=hbrs.equipping,type=#hbrs:equippable/armor] unless items entity @e[tag=hbrs.equipping,limit=1] f"armor.{slot}" * run function f"hbrs:mob/all/equipment/roll_endgame/armor/{slot}"
+
+    if entity @e[tag=hbrs.equipping,type=#hbrs:equippable/melee] run function hbrs:mob/all/equipment/roll_endgame/melee
+    if score #sleep hbrs.bloodMoonActive matches 1 if entity @e[tag=hbrs.equipping,type=#hbrs:equippable/melee] unless items entity @e[tag=hbrs.equipping,limit=1] weapon.mainhand * run function hbrs:mob/all/equipment/roll_endgame/melee
+
+    as @e[tag=hbrs.equipping,type=#hbrs:equippable/ranged] run loot replace entity @s weapon.mainhand loot hbrs:equipment/mob/endgame/ranged
+    if score #sleep hbrs.bloodMoonActive matches 1 as @e[tag=hbrs.equipping,type=#hbrs:equippable/ranged] unless items entity @s weapon.mainhand * run loot replace entity @s weapon.mainhand loot hbrs:equipment/mob/endgame/ranged
+
+function hbrs:mob/all/equipment/select_tier:
+    for material_name, advancement_id in ENDGAME_MATERIALS:
+        if entity @s[advancements={f"{advancement_id}"=true}] run return run function hbrs:mob/all/equipment/apply_endgame
+    for tier_name, advancement_id in STANDARD_TIERS:
+        if entity @s[advancements={f"{advancement_id}"=true}] run return run function f"hbrs:mob/all/equipment/apply_tier/{tier_name}"
+
+function hbrs:mob/all/equipment/equip:
+    tag @s add hbrs.equipping
+    at @s as @a[limit=1,sort=nearest,distance=..64,gamemode=!spectator,gamemode=!creative] run function hbrs:mob/all/equipment/select_tier
+    tag @s remove hbrs.equipping
+
+function hbrs:mob/all/equipment/try_equip:
+    for streak in range(5):
+        if streak == 4:
+            streak_match = "4.."
+        else:
+            streak_match = f"{streak}"
+        chance = round(0.15 * (1.6 ** streak), 2) * 100
+        if score #sleep hbrs.sleepStreak matches f"{streak_match}" if predicate f"hbrs:chance/{chance:g}" run return run function hbrs:mob/all/equipment/equip

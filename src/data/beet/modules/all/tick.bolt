@@ -24,10 +24,10 @@ function ticking_functions:tick_1t/universal:
 
     as @e[type=#hbrs:living_entity,predicate=hbrs:mob_effect/is_on_fire] run function hbrs:mob_effect/fire/apply
 
-    as @e[type=#hbrs:hostiles, tag=hbrs.jumpWeakness] run function hbrs:mob_effect/jump_weakness/tick
-    as @e[type=#hbrs:hostiles, tag=hbrs.cantAttack] run function hbrs:mob_effect/cant_attack/tick
-    as @e[type=#hbrs:hostiles, tag=hbrs.noAI] run function hbrs:mob_effect/noai/tick
-    as @e[type=#hbrs:hostiles, tag=hbrs.spearing] run function hbrs:mob_effect/spearing/tick
+    as @e[tag=hbrs.jumpWeakness] run function hbrs:mob_effect/jump_weakness/tick
+    as @e[tag=hbrs.cantAttack] run function hbrs:mob_effect/cant_attack/tick
+    as @e[tag=hbrs.noAI] run function hbrs:mob_effect/noai/tick
+    as @e[tag=hbrs.spearing] run function hbrs:mob_effect/spearing/tick
 
     as @e[type=block_display,tag=hbrs.vinerySpore] run function hbrs:enchantment/vinery/petal/tick
     
@@ -58,8 +58,8 @@ function ticking_functions:tick_1t/players:
     tag @s add hbrs.sleeping
     positioned ~ ~0.200001 ~ if entity @s[dx=0] run tag @s remove hbrs.sleeping
     if entity @s[tag=hbrs.sleeping]:
-        unless score #sleep SleepAttempt matches 1 run schedule function main:sleep/advance_time 40t replace
-        scoreboard players set #sleep SleepAttempt 1
+        unless score #sleep hbrs.sleepAttempt matches 1 run schedule function main:sleep/advance_time 40t replace
+        scoreboard players set #sleep hbrs.sleepAttempt 1
 #—————————————————— 2 TICKS
 function ticking_functions:tick_2t/call:
     schedule function ticking_functions:tick_2t/call 2t replace
@@ -114,7 +114,6 @@ function ticking_functions:tick_1s/call:
 function ticking_functions:tick_1s/universal:
     function main:cauldron_cooking/tick
     as @e[type=minecraft:skeleton,tag=hbrs.dpsDummy] if score @s hbrs.combatTicks matches 1.. run function utility:dummy/report_dps
-    as @e[type=#hbrs:living_entity,tag=hbrs.lacerated] run function hbrs:enchantment/laceration/tick
     as @e[type=#minecraft:impact_projectiles,tag=hbrs.timed_projectile] run function utility:projectile_tick
     as @e[type=#hbrs:living_entity,tag=hbrs.OnFire] run function hbrs:mob_effect/fire/tick
     as @e[type=#hbrs:living_entity,tag=hbrs.Petrified] run function hbrs:mob_effect/petrified/tick
@@ -155,7 +154,7 @@ function ticking_functions:tick_2s/call:
     as @a at @s run function ticking_functions:tick_2s/players
         
 function ticking_functions:tick_2s/universal:
-    pass
+    as @e[type=#hbrs:living_entity,tag=hbrs.lacerated] run function hbrs:enchantment/laceration/tick
 
 function ticking_functions:tick_2s/players:
     if predicate main:player/has_regen run function main:rose_gold/tick

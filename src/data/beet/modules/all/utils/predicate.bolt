@@ -192,9 +192,7 @@ predicate hbrs:enchantment/hefty {
   }
 }
 
-CHANCES=[50,40,33,30,25,20,10,5]
-
-for chance in CHANCES:
+for chance in [5, 10, 15, 20, 24, 25, 30, 33, 38, 40, 50, 61, 98]:
     value=chance/100
     ctx.data.predicates[f"hbrs:chance/{chance}"] = Predicate ({
     "condition": "minecraft:random_chance",
