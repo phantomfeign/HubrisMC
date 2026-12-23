@@ -68,7 +68,6 @@ entity_type_tag hbrs:spawn_check {
         "minecraft:guardian",
         "minecraft:warden",
         "minecraft:wither",
-        "minecraft:wolf",
         "minecraft:villager",
         "minecraft:wandering_trader",
         "minecraft:area_effect_cloud"
@@ -130,7 +129,7 @@ function hbrs:mob/all/route:
     tag @s add hbrs.spawnChecked
     #prevent trial goons from being modified
     as @s[tag=hbrs.trialChamberSpawn] run return run effect give @s minecraft:glowing 2 0 true
-    for i in [
+    MOBS = [
         "horse",
         "zombie",
         "husk",
@@ -153,6 +152,17 @@ function hbrs:mob/all/route:
         "warden","wither",
         "wandering_trader",
         "area_effect_cloud"
-    ]:
+    ]
+    for i in MOBS:
         if entity @s[type=f"minecraft:{i}"] run function f"hbrs:mob/{i}/spawn"
-    function hbrs:mob/all/equip
+
+function utility:delete_self:
+    #kill with no loot
+    effect give @s invisibility infinite
+    data merge entity @s {NoAI:1b,Silent:1b,DeathLootTable:"hbrs:empty"}
+    tp @s ~ -100 ~
+    as @s[type=!minecraft:slime] run kill @s
+    as @s[type=minecraft:slime]: 
+        tp @s ~ -1000 ~
+        kill @s
+

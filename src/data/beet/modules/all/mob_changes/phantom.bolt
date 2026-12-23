@@ -6,7 +6,7 @@ function hbrs:mob/phantom/spawn:
     attribute @s minecraft:knockback_resistance base set 1
     effect give @s glowing infinite
 
-advancement hbrs:mob/phantom/kill_player {
+advancement temp:mob/phantom/kill_player {
   "criteria": {
     "kill": {
       "trigger": "minecraft:entity_killed_player",
@@ -28,7 +28,7 @@ function hbrs:mob/phantom/kill_player:
     as @e[limit=1,sort=nearest,type=minecraft:phantom] run data merge entity @s {Health:40.0f}
 
 
-advancement hbrs:mob/phantom/hit_player {
+advancement temp:mob/phantom/hit_player {
   "parent": "temp:root",
   "criteria": {
     "requirement": {

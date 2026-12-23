@@ -6,7 +6,7 @@ function hbrs:mob/cave_spider/spawn:
   attribute @s minecraft:fall_damage_multiplier base set 0
   attribute @s minecraft:jump_strength base set 0.5
 
-advancement hbrs:mob/cave_spider/hit_player{
+advancement temp:mob/cave_spider/hit_player{
   "parent":"temp:root",
   "criteria": {
     "requirement": {
@@ -28,7 +28,7 @@ advancement hbrs:mob/cave_spider/hit_player{
 }
 
 function hbrs:mob/cave_spider/hit_player:
-    advancement revoke @s only hbrs:mob/cave_spider/hit_player
+    advancement revoke @s only temp:mob/cave_spider/hit_player
     effect give @s minecraft:poison 2 5    
 
     

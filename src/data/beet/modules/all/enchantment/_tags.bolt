@@ -130,7 +130,7 @@ enchantment_tag minecraft:exclusive_set/leg {
 enchantment_tag minecraft:exclusive_set/damage {
     "replace": true,
     "values": [
-        "minecraft:smite",
+        "#hbrs:exclusive_set/status",
         "minecraft:sharpness",
         "hbrs:cleaving",
         "hbrs:giant_slayer",
@@ -149,6 +149,7 @@ enchantment_tag minecraft:exclusive_set/damage {
 enchantment_tag hbrs:exclusive_set/status {
     "replace": true,
     "values": [        
+        "minecraft:smite",
         "minecraft:fire_aspect",
         "hbrs:frostbite",
         "hbrs:exposure"
